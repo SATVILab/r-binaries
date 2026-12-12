@@ -1,0 +1,50 @@
+name: Check the published StimGate target
+on:
+  push:
+    branches: [codex/live-cytoml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          repository: MiguelRodo/renvvv
+          ref: ea37261787db3fc6e0927f2546d23bca62c646aa
+          path: renvvv
+      - name: Build the dependency image without CytoML
+        run: bash stimgate/build.sh
+      - name: Wait for the first approved index entry to propagate
+        run: |
+          for i in {1..45}; do
+            if curl -qfsSL https://raw.githubusercontent.com/SATVILab/r-binaries/HEAD/releases.json | jq -e '.assets[]|select(.package=="CytoML" and .version=="2.18.3")'; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - name: Discover, install and load with compiler guards
+        run: |
+          docker run --rm -v "$PWD/renvvv:/r3:ro" -v "$PWD/stimgate/live.R:/live.R:ro" \
+            -e R_LIBS_USER=/opt/tools:/opt/stimgate/library -e RENV_CONFIG_CONSENT=TRUE \
+            -e RENV_PATHS_CACHE=/tmp/cache -e RENV_PATHS_ROOT=/tmp/renv \
+            --entrypoint bash stimgate-deps -euc '
+              cd /tmp
+              cp -r /r3 /tmp/r3
+              R CMD INSTALL -l /opt/tools /tmp/r3
+              mkdir /tmp/block /tmp/project
+              cd /tmp/project
+              for tool in make cc gcc c++ g++ clang clang++ gfortran; do
+                printf "%s\n" "#!/bin/sh" "touch /tmp/attempted-build" "exit 71" > "/tmp/block/$tool"
+                chmod +x "/tmp/block/$tool"
+              done
+              export MAKE=/tmp/block/make PATH="/tmp/block:$PATH"
+              Rscript --vanilla /live.R
+              test ! -e /tmp/attempted-build
+            '
+
