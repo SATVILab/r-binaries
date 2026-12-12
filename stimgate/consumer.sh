@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 # Run from the r-binaries checkout after staging. Never publish the candidate.
 set -euo pipefail
+# A private trial must remain explicitly unapproved. Only the release
+# workflow supplies --approved and the exact builder image ID.
+image=$(docker image inspect --format '{{.Id}}' stimgate-deps)
+approved=false
+if [[ $# -gt 0 ]]; then
+  [[ $# == 2 && $1 == --approved && $2 == "$image" ]]
+  approved=true
+fi
+jq -e --argjson approved "$approved" --arg builder "stimgate-deps@$image" '
+  .package=="CytoML" and .version=="2.18.3" and .outcome=="tested" and
+  .builder==$builder and .redistribution_approved==$approved and
+  (if $approved then (has("private_trial") | not) else .private_trial==true end)
+' output/stage/build.json
 mkdir -p output/consumer
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -12,7 +25,6 @@ for phase in cold warm; do
   mounts=()
   if [[ $phase == cold ]]; then
     mounts=(-v "$PWD/output/stage:/stage:ro")
-    jq -e '.package=="CytoML" and .version=="2.18.3" and .outcome=="tested" and .redistribution_approved==false' output/stage/build.json
     echo "$(jq -er .sha256 output/stage/build.json)  output/stage/src/contrib/CytoML_2.18.3.tar.gz" | sha256sum -c -
   fi
   # Each consumer gets its own empty library. Keep cache and reports owned
@@ -25,7 +37,7 @@ for phase in cold warm; do
     -e PHASE="$phase" -e RENV_PATHS_CACHE=/cache -e RENV_PATHS_ROOT=/tmp/consumer \
     -e R_LIBS_USER=/opt/cytometry/library:/opt/tools \
     -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e CYTOMETRY_FIXTURE=/fixture \
-    --entrypoint bash stimgate-deps -euc '
+    --entrypoint bash "$image" -euc '
       echo "3b9d7f58c1294f8454ca60f7eeb7d074d55dfa73b56ee5de20fbd741babf7ff1  /opt/stimgate/renv.lock" | sha256sum -c -
       mkdir -p /opt/cytometry/library /tmp/block
       cd /opt/cytometry

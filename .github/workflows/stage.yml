@@ -6,6 +6,10 @@ on:
         description: Reviewed JSON path relative to the default branch
         required: true
         type: string
+      upload:
+        description: Retain the verified binary and corresponding source after redistribution review
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -19,6 +23,7 @@ jobs:
       - name: Build a single target with no publishing credentials
         env:
           MANIFEST: ${{ inputs.manifest }}
+          UPLOAD: ${{ inputs.upload }}
         shell: bash
         run: |
           set -euo pipefail
@@ -29,14 +34,51 @@ jobs:
           url=$(jq -er '.source_url | select(startswith("https://"))' "$MANIFEST")
           mkdir input output
           cp -- *.py *.R *.csv pins.json releases.json input/
-          cp -- "$MANIFEST" input/reviewed.json
-          curl -qfsSL --proto '=https' --max-time 300 "$url" -o input/source.tar.gz
+          curl -qfsSL --retry 2 --proto '=https' --max-time 300 "$url" -o input/source.tar.gz
+          if jq -e '.package=="CytoML" and .version=="2.18.3"' "$MANIFEST" >/dev/null; then
+            [[ $MANIFEST == stimgate/approved-CytoML-2.18.3.json ]]
+            bash stimgate/approved-builder.sh
+            image=$(jq -er '.builder | split("@")[1]' input/reviewed.json)
+          else
+            cp -- "$MANIFEST" input/reviewed.json
+          fi
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$PWD/input:/producer:ro" -v "$PWD/output:/out" -w /producer \
-            "$image" python3 stage.py reviewed.json source.tar.gz /out/stage
-          python3 promotion.py prepare "$MANIFEST" output/stage "$GITHUB_REPOSITORY" verified
+            --entrypoint python3 "$image" stage.py reviewed.json source.tar.gz /out/stage \
+            2>&1 | tee output/build.log
+          if [[ $MANIFEST == stimgate/approved-CytoML-2.18.3.json ]]; then
+            jq -e --slurpfile review input/reviewed.json '
+              . as $record | $review[0] | to_entries | all(.[]; .value == $record[.key])
+            ' output/stage/build.json
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              -v "$PWD/output/stage:/stage:ro" -v "$PWD/stimgate/linkage.sh:/linkage.sh:ro" \
+              --entrypoint bash "$image" /linkage.sh | tee output/linkage.txt
+            bash stimgate/consumer.sh --approved "$image"
+          fi
+          python3 promotion.py prepare input/reviewed.json output/stage "$GITHUB_REPOSITORY" verified
+          cp input/source.tar.gz verified/source.tar.gz
+          echo "$(jq -er .source_sha256 verified/verified.json)  verified/source.tar.gz" | sha256sum -c -
+          if [[ $MANIFEST == stimgate/approved-CytoML-2.18.3.json ]]; then
+            python3 stimgate/sources.py --image "$image"
+            test -s verified/corresponding-source.tar.gz
+            if [[ $UPLOAD == true ]]; then
+              jq -e '.public_release_ready == true' verified/source-review.json
+            fi
+          fi
           jq '{package,version,source,r_patch,bioc,distro,arch,sha256,checked}' verified/verified.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Retain test evidence only
+        if: always() && inputs.manifest == 'stimgate/approved-CytoML-2.18.3.json'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stimgate-evidence
+          path: |
+            output/linkage.txt
+            output/dependencies.csv
+            output/consumer/*.csv
+          if-no-files-found: warn
+          retention-days: 7
+      - if: inputs.upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified
           path: verified/
