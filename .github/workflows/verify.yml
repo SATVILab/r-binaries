@@ -17,6 +17,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: r-lib/actions/setup-r@465b7d8e732ca3921382b1674c59bada9cbf3399
       - run: Rscript --vanilla test.R
+      - name: Verify origin checks and offline cache reuse through renvvv
+        if: runner.os == 'Linux'
+        env:
+          TEST_RENVVV: 'true'
+        run: |
+          Rscript --vanilla -e 'install.packages(c("renv", "cli"), repos = "https://cloud.r-project.org")'
+          curl -fsSL --retry 2 https://github.com/MiguelRodo/renvvv/archive/a7517d80e2e30e71abb653c373c158657e05aef2.tar.gz -o "$RUNNER_TEMP/renvvv.tar.gz"
+          R CMD INSTALL "$RUNNER_TEMP/renvvv.tar.gz"
+          Rscript --vanilla test.R
   container:
     runs-on: ubuntu-latest
     steps:

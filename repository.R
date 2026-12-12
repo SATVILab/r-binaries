@@ -42,7 +42,7 @@ stage <- function(archive, root, package, version, license, origin = NULL) {
       system2("python3", c("-c", shQuote(script), shQuote(dest)), stdout = TRUE)
     }
     stopifnot(length(sha) == 1L, grepl("^[0-9a-f]{64}$", sha))
-    db <- cbind(db, SATVIOrigin = origin, SHA256 = sha, Platform = R.version$platform)
+    db <- cbind(db, BinaryOrigin = origin, SHA256 = sha, Platform = R.version$platform)
     saveRDS(db, file.path(directory, "PACKAGES.rds"))
     write.dcf(db, file.path(directory, "PACKAGES"))
     con <- gzfile(file.path(directory, "PACKAGES.gz"), "wt")
@@ -68,7 +68,7 @@ verify <- function(url, package, version) {
   install.packages(package, lib = lib, repos = repos, dependencies = FALSE,
                    type = type, quiet = TRUE)
   ns <- loadNamespace(package, lib.loc = lib)
-  stopifnot(as.character(packageVersion(package, lib.loc = lib)) == version,
+  stopifnot(read.dcf(file.path(lib, package, "DESCRIPTION"), "Version")[1, 1] == version,
             normalizePath(getNamespaceInfo(ns, "path")) == normalizePath(file.path(lib, package)))
   invisible(ns)
 }
