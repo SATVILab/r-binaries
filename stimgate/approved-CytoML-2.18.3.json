@@ -1,0 +1,26 @@
+{
+  "package": "CytoML",
+  "version": "2.18.3",
+  "r_patch": "4.4.2",
+  "bioc": "3.20",
+  "os": "linux",
+  "arch": "x86_64",
+  "distro": "noble",
+  "source": "Bioconductor",
+  "source_url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+  "source_sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+  "revision": "fee1f6f77fb66a28f90bacb007f62713f1166ff9",
+  "authors": "Mike Jiang, Jake Wagner",
+  "license": "AGPL-3.0-only",
+  "patch_authors": [],
+  "justification": "Comp24StimGate requires the exact version missing from the Bioconductor 3.20 Linux index. Posit delivered source.",
+  "reviewer": "MiguelRodo",
+  "builder": "docker.io/bioconductor/bioconductor_docker:RELEASE_3_20@sha256:5053f59de1c1a79b5a05d820ba722bae62ded0c1042e547189aa0226f111ea7e",
+  "redistribution_terms": "MiguelRodo approved public redistribution of this exact unpatched target under AGPL-3.0-only. Retain upstream attribution and notices. Provide the AGPLv3 licence and complete corresponding source alongside the binary in the same release, including the exact original CytoML archive and build scripts.",
+  "redistribution_approved": true,
+  "builder_files": {
+    "Dockerfile": "257ead58ee1518c4012d0f9157a4c0e0aa047fda00b431f7a2ba252a00ec2590",
+    "build.sh": "7ac12b3fb8d5b3b9eac9f63e4740440ae56598c0c1b0f8bc1c5c36956e59adbc",
+    "build-deps.sh": "8a70859d6007b7bd9187b3724599567a1709fd5608405e5e5a4d1b0a0f43ba03"
+  }
+}

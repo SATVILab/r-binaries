@@ -33,7 +33,7 @@ lock$Packages <- records[c(pkg, deps)]
 Sys.setenv(RENVVV_PROVIDER_PROFILE = if (cold) "custom" else "none",
            RENVVV_PROVIDER_URLS = if (cold) "file:///stage" else "")
 options(renvvv.providers = function() {
-  # Limit discovery to the private staged index in this disconnected test.
+  # Limit discovery to the staged index in this disconnected test.
   providers <- renvvv::renvvv_providers(repos = character(), bioc = NA_character_)
   print(providers$providers)
   providers
@@ -42,7 +42,7 @@ start <- proc.time()[["elapsed"]]
 dir.create("downloads")
 plan <- renvvv:::.policy_plan(lock, lib, "exact", cold, character(), normalizePath("downloads"))
 method <- plan$acquisition[[pkg]]
-cat("Private staging test:", Sys.getenv("PHASE"), pkg, method, "\n")
+cat("Staging test:", Sys.getenv("PHASE"), pkg, method, "\n")
 target <- lock
 if (cold) {
   candidate <- plan$records[[pkg]]
