@@ -1,0 +1,38 @@
+name: Verify selected historical binaries
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['historical/**', '.github/workflows/historical.yml']
+permissions:
+  contents: read
+jobs:
+  restore:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lock: L4
+            image: bioconductor/bioconductor_docker:RELEASE_3_16@sha256:97f41989b513f63605df6ee5913712288fb6722e6327faf5fb93fde2ff62ae76
+          - lock: L7
+            image: bioconductor/bioconductor_docker:RELEASE_3_20@sha256:5053f59de1c1a79b5a05d820ba722bae62ded0c1042e547189aa0226f111ea7e
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check upstream and verify the original lock
+        run: python3 -m historical.select "${{ matrix.lock }}" "${{ matrix.image }}"
+      - name: Restore dependencies and test the selected binaries
+        run: bash historical/trial.sh "${{ matrix.image }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v7
+        if: always()
+        with:
+          name: private-${{ matrix.lock }}-review
+          path: |
+            trial/report.json
+            trial/packages.csv
+            trial/stage/
+            trial/*.log
+          retention-days: 7
