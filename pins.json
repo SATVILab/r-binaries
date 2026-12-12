@@ -1,0 +1,646 @@
+{
+  "utc": "2026-12-12T10:55:04.572962+00:00",
+  "locks": {
+    "L1": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/AnalysisACSCyTOFCytokinesTCells-flowsom_branch/renv.lock",
+      "sha256": "e26156092ee07816ce86e2c788ee30eec2a281a4813ac6fe967c94944d89cc25",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "marker": "3.16.0",
+      "compatible": true
+    },
+    "L2": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/DataTidyACSCyTOFCytokinesTCells-flowsom_renv_profile/renv.lock",
+      "sha256": "9795fc72bd343e32b2398ad88afd1cd016b9e1960102b6c396f45df186837d57",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "marker": "3.16.0",
+      "compatible": true
+    },
+    "L3": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/DataTidyACSCyTOFCytokinesTCells-main_renv_profile/renv.lock",
+      "sha256": "b4e4ecb67fdbe9c802088eeb5cb562dfa32f568b5d79b9241841ee81926e47ec",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "marker": "3.16.0",
+      "compatible": true
+    },
+    "L4": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/DataTidyACSCyTOFFAUST-flowsom_branch/renv.lock",
+      "sha256": "008c7f9e8da1e1d78085cca710ba1f5c37b50504dadf289d8c6a74786f4a272a",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "marker": "3.16.0",
+      "compatible": true
+    },
+    "L5": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/PipelineDataACSCytokines-primary_branch/renv.lock",
+      "sha256": "3d3fab033ad6b34ed7af334380f459d5d219ea6169d3f302bf21897e28dd4945",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "marker": "3.16.0",
+      "compatible": true
+    },
+    "L6": {
+      "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/ReportACSCyTOFTCells/renv.lock",
+      "sha256": "50d8a7321d12f0fb58ebc1f06427de956ace20ccca549b4442538d625a9b018a",
+      "r": "4.2.3",
+      "bioc": "3.15",
+      "marker": "3.16.0",
+      "compatible": false
+    },
+    "L7": {
+      "url": "https://raw.githubusercontent.com/SATVILab/Comp24StimGate/3c8376fbd7abbc45b0d2cf5c6debb70652140952/renv.lock",
+      "sha256": "3b9d7f58c1294f8454ca60f7eeb7d074d55dfa73b56ee5de20fbd741babf7ff1",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "marker": "3.20.0",
+      "compatible": true
+    }
+  },
+  "pins": [
+    {
+      "package": "flowCore",
+      "version": "2.10.0",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.15",
+      "locks": [
+        "L6"
+      ],
+      "compatible": false,
+      "outcome": "review"
+    },
+    {
+      "package": "cytolib",
+      "version": "2.10.1",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.15",
+      "locks": [
+        "L6"
+      ],
+      "compatible": false,
+      "outcome": "review"
+    },
+    {
+      "package": "COMPASS",
+      "version": "1.36.2",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.15",
+      "locks": [
+        "L6"
+      ],
+      "compatible": false,
+      "outcome": "review"
+    },
+    {
+      "package": "CytoML",
+      "version": "2.10.0",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L2",
+        "L3"
+      ],
+      "compatible": true,
+      "revision": "a073fe2",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "2.10.0",
+          "2.9.0",
+          "2.9.1",
+          "2.9.3"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/CytoML_2.10.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 26797071,
+        "sha256": "07aac568db096d55cc7d9a74a5d580dc74e6115c04f43fac1d8198ef6aad794e",
+        "metadata": {
+          "Package": "CytoML",
+          "Version": "2.10.0",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 08:32:31 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "a073fe2",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "d279d10c922fe0eecd6958ecd4da8526"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "flowWorkspace",
+      "version": "4.10.1",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "compatible": true,
+      "revision": "af121c6",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "4.10.0",
+          "4.10.1",
+          "4.9.0",
+          "4.9.1",
+          "4.9.3"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "4.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/flowWorkspace_4.10.1_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 25928822,
+        "sha256": "0d267b7999c383d1c581019f011fa6d6d420dfb1e9c25eff7a33ca53ca011fe2",
+        "metadata": {
+          "Package": "flowWorkspace",
+          "Version": "4.10.1",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 08:02:08 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "af121c6",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "de27959e159f2de1b9b149201efbe6b6"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "ncdfFlow",
+      "version": "2.44.0",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "compatible": true,
+      "revision": "9d6dbfa",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "2.43.0",
+          "2.43.1",
+          "2.43.2",
+          "2.44.0"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "2.60.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/ncdfFlow_2.44.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 5960390,
+        "sha256": "f39679eacfa63e930ce46d514bc8b92e8ab1123849ad71790471521fe408b2dc",
+        "metadata": {
+          "Package": "ncdfFlow",
+          "Version": "2.44.0",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 07:51:41 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "9d6dbfa",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "253129a3ca0e25ce3e1d9df20aa6400e"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "flowCore",
+      "version": "2.10.0",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "compatible": true,
+      "revision": "2bb3556",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "2.10.0",
+          "2.9.0",
+          "2.9.1",
+          "2.9.2"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/flowCore_2.10.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 11224398,
+        "sha256": "5d7c4a3e3ed17e05b54c0ebc473922670217401cb5768fd552de89fbd221a7a4",
+        "metadata": {
+          "Package": "flowCore",
+          "Version": "2.10.0",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 06:10:14 UTC; unix",
+          "License": "Artistic-2.0",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "2bb3556",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "58d600f93eedd63b96c47d1025813973"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "cytolib",
+      "version": "2.10.1",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "compatible": true,
+      "revision": "b293526",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "2.10.0",
+          "2.10.1",
+          "2.9.0",
+          "2.9.1",
+          "2.9.2"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/cytolib_2.10.1_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 16945866,
+        "sha256": "fedd5a4b473422bf62d4dd8c76330f41cf5f52ee885d76bbe252b702908c92b7",
+        "metadata": {
+          "Package": "cytolib",
+          "Version": "2.10.1",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 03:37:14 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "b293526",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "58d3051fd149a730e1796a17997b6a95"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "COMPASS",
+      "version": "1.36.2",
+      "source": "Bioconductor",
+      "r": "4.2.3",
+      "bioc": "3.16",
+      "locks": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "compatible": true,
+      "revision": "920d377",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": [
+          "1.35.0",
+          "1.36.0",
+          "1.36.2"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib/COMPASS_1.36.2_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 3441921,
+        "sha256": "1d5797d2ba437bf2ea9ba267218f936e32ef6d2b19225d68b0f6a744b4a312e4",
+        "metadata": {
+          "Package": "COMPASS",
+          "Version": "1.36.2",
+          "Built": "R 4.2.3; x86_64-pc-linux-gnu; 2023-05-27 03:34:12 UTC; unix",
+          "License": "Artistic-2.0",
+          "git_branch": "RELEASE_3_16",
+          "git_last_commit": "920d377",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "0f836b6324668e4e2fb4d6bc389d1e6e"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "CytoML",
+      "version": "2.18.3",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "fee1f6f",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "2.18.1"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 404,
+        "index_md5": null
+      },
+      "plain_filename": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3.tar.gz",
+        "status": 404
+      },
+      "ppm": {
+        "url": "https://packagemanager.posit.co/bioconductor/__linux__/noble/latest/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+        "status": 200,
+        "bytes": 8435565,
+        "sha256": "0a187d2c0c1f461d1ef1aea37dedca0371edfbeac531b98c38659d71f7a3e079",
+        "metadata": {
+          "Package": "CytoML",
+          "Version": "2.18.3",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "fee1f6f",
+          "NeedsCompilation": "yes"
+        }
+      },
+      "source_archives": [
+        {
+          "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+          "status": 200,
+          "bytes": 8445817,
+          "sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+          "metadata": {
+            "Package": "CytoML",
+            "Version": "2.18.3",
+            "License": "AGPL-3.0-only",
+            "git_branch": "RELEASE_3_20",
+            "git_last_commit": "fee1f6f",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ],
+      "outcome": "gap with source"
+    },
+    {
+      "package": "flowWorkspace",
+      "version": "4.18.0",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "58cdf1d",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "4.18.0"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "4.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/flowWorkspace_4.18.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 26111622,
+        "sha256": "dfca6bcb5e6414125d96284d74281983dd32fff96b3addd7ff062068b37a747e",
+        "metadata": {
+          "Package": "flowWorkspace",
+          "Version": "4.18.0",
+          "Built": "R 4.4.2; x86_64-pc-linux-gnu; 2025-03-08 02:03:34 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "58cdf1d",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "1c2254c5b22d09b3abac6dac9e3f9e18"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "ncdfFlow",
+      "version": "2.52.1",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "e9b6fb5",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "2.52.1"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.60.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/ncdfFlow_2.52.1_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 5830976,
+        "sha256": "61955d8e5db3d663bc985486b603c18b408eaf228bd19be41a2c4fbebe933324",
+        "metadata": {
+          "Package": "ncdfFlow",
+          "Version": "2.52.1",
+          "Built": "R 4.4.2; x86_64-pc-linux-gnu; 2025-03-08 01:54:40 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "e9b6fb5",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "844bf6ed6b6ca2fbd256bcdd03d34fb8"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "flowCore",
+      "version": "2.18.0",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "b94a145",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "2.18.0"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/flowCore_2.18.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 11224663,
+        "sha256": "6fae1978b4b4a3f9932c4a61ebc90ad6b3b4f4a73cc4cebeb26d9137011d4db0",
+        "metadata": {
+          "Package": "flowCore",
+          "Version": "2.18.0",
+          "Built": "R 4.4.2; x86_64-pc-linux-gnu; 2025-03-08 01:49:43 UTC; unix",
+          "License": "Artistic-2.0",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "b94a145",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "9009e372546ad6dd99c6765deb19a643"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "cytolib",
+      "version": "2.18.2",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "77ce963",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "2.18.2"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/cytolib_2.18.2_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 16570613,
+        "sha256": "e7f514fa6ba2ebdc756444c38f888dc4bf89c1003e2a82ba44f614c919cca44a",
+        "metadata": {
+          "Package": "cytolib",
+          "Version": "2.18.2",
+          "Built": "R 4.4.2; x86_64-pc-linux-gnu; 2025-03-08 00:45:57 UTC; unix",
+          "License": "AGPL-3.0-only",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "77ce963",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "229c060d9cb1045a75c29ecbba9cfcfa"
+      },
+      "outcome": "binary candidate"
+    },
+    {
+      "package": "COMPASS",
+      "version": "1.44.0",
+      "source": "Bioconductor",
+      "r": "4.4.2",
+      "bioc": "3.20",
+      "locks": [
+        "L7"
+      ],
+      "compatible": true,
+      "revision": "865b5b9",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "indexes": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "1.44.0"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "binary": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/COMPASS_1.44.0_R_x86_64-pc-linux-gnu.tar.gz",
+        "status": 200,
+        "bytes": 3723846,
+        "sha256": "6fbd57fded8a6ebfb48b6bcc27ddabeed159177e2b6e026b20b4426b8f3c4ed3",
+        "metadata": {
+          "Package": "COMPASS",
+          "Version": "1.44.0",
+          "Built": "R 4.4.2; x86_64-pc-linux-gnu; 2025-03-08 01:09:01 UTC; unix",
+          "License": "Artistic-2.0",
+          "git_branch": "RELEASE_3_20",
+          "git_last_commit": "865b5b9",
+          "NeedsCompilation": "yes"
+        },
+        "index_md5": "474ab4f78151abd3834e5019cbd66af8"
+      },
+      "outcome": "binary candidate"
+    }
+  ]
+}

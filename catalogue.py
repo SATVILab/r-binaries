@@ -50,7 +50,8 @@ def index(url):
             fields = dict(re.findall(r"^([\w.]+): (.*)$", entry, re.M))
             if "Version" not in fields or "Package" not in fields:
                 return None
-            records[fields["Package"]] = fields
+            key = (fields["Package"], fields["Version"])
+            records[key] = fields
         return records or None
     except (subprocess.CalledProcessError, OSError, EOFError, UnicodeError):
         return None
@@ -79,7 +80,7 @@ def assess(req, platform, indexes):
         if records is None:
             unavailable = True
             continue
-        entry = records.get(name, {})
+        entry = records.get((name, version), {})
         if entry.get("Version") != version:
             continue
         if platform.startswith("linux"):
@@ -97,8 +98,7 @@ def assess(req, platform, indexes):
             review = dict(outcome="review", provider=url, reason="Verify source identity")
             continue
         if "bioc-release.r-universe" in url:
-            marker = records.get("BiocVersion", {}).get("Version", "")
-            if not marker.startswith(req["bioc"] + "."):
+            if not any(pkg == "BiocVersion" and v.startswith(req["bioc"] + ".") for pkg, v in records):
                 continue
         return dict(outcome="indexed", provider=url,
                     sha256=entry.get("SHA256"), md5=entry.get("MD5sum"),

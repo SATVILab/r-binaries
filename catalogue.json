@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-12T10:09:45.477524+00:00",
+  "utc": "2026-12-12T10:52:40.116344+00:00",
   "indexes": {
     "https://bioc-release.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": 2978,
     "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": 2978,
@@ -16,7 +16,7 @@
     "https://bioconductor.org/packages/3.16/bioc/bin/macosx/big-sur-arm64/contrib/4.2": 2086,
     "https://bioconductor.org/packages/3.16/bioc/bin/macosx/contrib/4.2": 2137,
     "https://bioconductor.org/packages/3.16/bioc/bin/windows/contrib/4.2": 2127,
-    "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": 4429,
+    "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib": 9482,
     "https://bioconductor.org/packages/3.20/bioc/bin/macosx/big-sur-arm64/contrib/4.4": 2185,
     "https://bioconductor.org/packages/3.20/bioc/bin/macosx/big-sur-x86_64/contrib/4.4": 2220,
     "https://bioconductor.org/packages/3.20/bioc/bin/windows/contrib/4.4": 2198,
@@ -263,7 +263,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "d279d10c922fe0eecd6958ecd4da8526",
+      "license": null
     },
     {
       "r_patch": "4.2.3",
@@ -604,7 +608,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "d285548f0438256d3592d6698581f727",
+      "license": "BSD_3_clause"
     },
     {
       "r_patch": "4.2.3",
@@ -884,7 +892,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "58d3051fd149a730e1796a17997b6a95",
+      "license": null
     },
     {
       "r_patch": "4.2.3",
@@ -998,7 +1010,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "58d600f93eedd63b96c47d1025813973",
+      "license": "Artistic-2.0"
     },
     {
       "r_patch": "4.2.3",
@@ -1065,7 +1081,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "de27959e159f2de1b9b149201efbe6b6",
+      "license": null
     },
     {
       "r_patch": "4.2.3",
@@ -1274,7 +1294,11 @@
       "os": "linux",
       "arch": "x86_64",
       "distro": "jammy",
-      "outcome": "gap"
+      "outcome": "review",
+      "provider": "https://bioconductor.org/packages/3.16/container-binaries/bioconductor_docker/src/contrib",
+      "reason": "Inspect Built in archive",
+      "md5": "3944dae4519f992f6a75963af60f5024",
+      "license": null
     },
     {
       "r_patch": "4.2.3",
