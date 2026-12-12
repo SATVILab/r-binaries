@@ -1,4 +1,4 @@
-"""Collect source and notices for private review of the Linux CytoML candidate."""
+"""Collect source and notices for the Linux CytoML candidate."""
 import argparse
 import csv
 import gzip
@@ -32,10 +32,38 @@ NOTICES = {
     "cpp11": ["LICENSE"],
 }
 LIBS = ["cytolib/lib/libcytolib.a", "Rhdf5lib/lib/libhdf5_cpp.a", "Rhdf5lib/lib/libhdf5.a"]
-HOLD = ("Private review only. RProtoBufLib 2.18.0 declares BSD_3_clause but its "
-        "LICENSE contains an academic-only Fred Hutch agreement naming Cytolib. "
-        "The wrapper, GatingSet.proto and generated code are excluded pending "
-        "clarification. Do not publish the binary or this incomplete source set.")
+REVIEW = """RProtoBufLib 2.18.0 by Mike Jiang declares BSD_3_clause. Its LICENSE
+also contains a Fred Hutch agreement. Exhibit A identifies the Cytolib C++
+library and associated R package. Keep both notices with this distribution.
+The actual cytolib 2.18.2 archive declares AGPL-3.0-only and explicitly marks
+License_restricts_use: no, following the upstream change at
+https://github.com/RGLab/cytolib/commit/80822f4ab3e2e86c7d65ab326cfb93e5708f6159
+See the unmodified notices for the terms of each component. The source
+tree includes the protobuf schema, generator, headers and implementation.
+The precompiled shared object in the dependency archive is excluded."""
+OMIT = "RProtoBufLib/src/GatingSet_pb_lib/libGatingSet.pb.so"
+
+
+def protocol_sources(tar, fields, files):
+    licence = member(tar, "RProtoBufLib/LICENSE")
+    if (fields["License"] != "BSD_3_clause" or
+            b"Cytolib C++ library and associated R package" not in licence):
+        raise ValueError("Review changed protocol dependency terms")
+    files["notices/RProtoBufLib/LICENSE"] = licence
+    for entry in tar:
+        path = Path(entry.name)
+        if path.is_absolute() or ".." in path.parts or path.parts[0] != "RProtoBufLib":
+            raise ValueError("Unexpected source path")
+        if entry.isdir() or entry.name == OMIT:
+            continue
+        data = member(tar, entry.name)
+        if data.startswith(b"\x7fELF"):
+            raise ValueError("Unexpected compiled object")
+        files["source/" + entry.name] = data
+    for path in ("inst/include/GatingSet.proto", "inst/include/cytolib/GatingSet.pb.h",
+                 "inst/include/generate_pb_code.sh", "src/GatingSet_pb_lib/GatingSet.pb.cc"):
+        if not files.get("source/RProtoBufLib/" + path):
+            raise ValueError("Missing protocol source " + path)
 
 
 def digest(data):
@@ -68,7 +96,7 @@ def builder(image):
       list(version=d[["Version"]], license=d[["License"]],
            commit=if ("git_last_commit" %in% names(d)) d[["git_last_commit"]] else "")
     }
-    licences <- c("MIT", "Artistic-2.0")
+    licences <- c("MIT", "Artistic-2.0", "BSD_3_clause")
     text <- function(x) paste(readLines(file.path(R.home("share"), "licenses", x)), collapse="\n")
     cat(jsonlite::toJSON(list(packages=setNames(lapply(packages, read), packages),
                              notices=setNames(lapply(licences, text), licences)), auto_unbox=TRUE))
@@ -109,7 +137,10 @@ def collect(name, root_source, installed, files):
             raise ValueError("Installed dependency mismatch for " + name)
         if name != "RProtoBufLib":
             files["source/" + filename] = data
-            files["notices/" + name + "/DESCRIPTION"] = desc
+        files["notices/" + name + "/DESCRIPTION"] = desc
+        if name == "cytolib" and (fields["License"].strip() != "AGPL-3.0-only"
+                                  or fields["License_restricts_use"].strip() != "no"):
+            raise ValueError("Review changed cytolib terms")
         for path in NOTICES.get(name, []):
             files["notices/" + name + "/" + path] = member(tar, name + "/" + path)
         if name == "Rhdf5lib":
@@ -118,12 +149,12 @@ def collect(name, root_source, installed, files):
                 for path in ("COPYING", "COPYING_LBNL_HDF5", "libaec-1.0.4/Copyright.txt"):
                     files["notices/hdf5/" + path] = member(inner, "hdf5/" + path)
         if name == "RProtoBufLib":
+            protocol_sources(tar, fields, files)
             pb = member(tar, "RProtoBufLib/src/protobuf-3.8.0.tar.gz")
-            files["source/protobuf-3.8.0.tar.gz"] = pb
             with tarfile.open(fileobj=io.BytesIO(pb)) as inner:
                 files["notices/protobuf/LICENSE"] = member(inner, "protobuf-3.8.0/LICENSE")
     return dict(version=version, commit=commit, url=url, sha256=sha,
-                included=name != "RProtoBufLib", author=fields["Author"], license=fields["License"])
+                included=True, author=fields["Author"], license=fields["License"])
 
 
 def bundle(files, path):
@@ -168,14 +199,17 @@ def main(image):
     for name in ("build.R", "repository.R"):
         files[name] = Path(name).read_bytes()
     report = {k: record[k] for k in ("builder", "builder_base", "builder_commit", "compiler", "sha256")}
-    report.update(public_release_ready=False, hold=HOLD, packages=packages, link=link)
+    ready = (all(p["included"] for p in packages.values()) and
+             all(files.get("notices/" + name) for name in ("BSD_3_clause", "RProtoBufLib/LICENSE",
+                 "cytolib/LICENSE", "CytoML/LICENSE", "protobuf/LICENSE")))
+    report.update(public_release_ready=ready, review=REVIEW, packages=packages, link=link)
     files["review.json"] = json.dumps(report, indent=2).encode()
-    files["README.txt"] = (HOLD + """
+    files["README.txt"] = (REVIEW + """
 
 The original sources retain their authors and notices. See notices/CytoML
 for the AGPLv3 licence and citation. See review.json for revisions, static
 inputs, builder and toolchain. cytolib includes Boost. Rhdf5lib includes HDF5.
-The protobuf archive contains the upstream Google implementation only.
+The embedded protobuf archive is under source/RProtoBufLib/src/.
 cpp11's copyright information accompanies the MIT terms from R.
 
 To rebuild on Linux x86_64 from this directory with Docker and network
@@ -195,7 +229,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \\
     files["SHA256SUMS"] = "".join(f"{digest(v)}  {k}\n" for k, v in sorted(files.items())).encode()
     report["bundle_sha256"] = bundle(files, verified / "corresponding-source.tar.gz")
     (verified / "source-review.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(HOLD)
+    print(REVIEW)
 
 
 if __name__ == "__main__":

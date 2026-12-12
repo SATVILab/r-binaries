@@ -11,8 +11,7 @@ compatible build. This archive fills verified gaps without mirroring upstream.
 For StimGate on R 4.4.2, Bioconductor 3.20 and Ubuntu 24.04 x86_64, the
 [upstream survey](PINS.md) found no matching binary. Use the locked source
 for now. Public distribution of this target has been authorised, but
-[publication is on hold](RELEASES.md#cytoml-publication-status) pending
-the linked-source and licence review and a protected release reviewer.
+[publication](RELEASES.md#cytoml-publication-status) still requires the verified release and index entry.
 
 ## Check for a compatible build
 
