@@ -15,7 +15,11 @@ for phase in cold warm; do
     jq -e '.package=="CytoML" and .version=="2.18.3" and .outcome=="tested" and .redistribution_approved==false' output/stage/build.json
     echo "$(jq -er .sha256 output/stage/build.json)  output/stage/src/contrib/CytoML_2.18.3.tar.gz" | sha256sum -c -
   fi
+  # Each consumer gets its own empty library. Keep cache and reports owned
+  # by the runner even on early failure, so the cleanup trap can remove them.
+  mkdir "$work/$phase"
   docker run --rm --network none --platform linux/amd64 \
+    --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$work/$phase:/opt/cytometry" \
     -v "$PWD/stimgate/consumer.R:/consumer.R:ro" -v "$work/cache:/cache" \
     -v "$work/fixture:/fixture:ro" -v "$PWD/output/consumer:/out" "${mounts[@]}" \
     -e PHASE="$phase" -e RENV_PATHS_CACHE=/cache -e RENV_PATHS_ROOT=/tmp/consumer \
