@@ -1,0 +1,65 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import catalogue
+import stage
+
+
+class Survey(unittest.TestCase):
+    def setUp(self):
+        self.req = dict(package="flowCore", version="2.26.0", r="4.6",
+                        source="Bioconductor", bioc="3.24")
+        self.entry = {"Version": "2.26.0", "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026; unix"}
+        self.index = {"flowCore": self.entry, "BiocVersion": {"Version": "3.24.0"}}
+
+    def test_gate(self):
+        with patch("stage.index", return_value=self.index) as fetch:
+            with self.assertRaisesRegex(ValueError, "indexed"):
+                stage.require_gap(self.req, "linux-x86_64")
+            fetch.return_value = None
+            with self.assertRaisesRegex(ValueError, "unknown"):
+                stage.require_gap(self.req, "linux-x86_64")
+            fetch.return_value = {"other": {"Version": "1"}}
+            self.assertEqual(len(stage.require_gap(self.req, "linux-x86_64")), 3)
+
+    def test_compatibility(self):
+        def outcome():
+            return catalogue.assess(self.req, "linux-x86_64",
+                                    {"https://bioc-release.r-universe.dev": self.index})["outcome"]
+
+        self.assertEqual(outcome(), "indexed")
+        self.req["source"] = "someone/flowCore@revision"
+        self.assertEqual(outcome(), "review")
+        self.req["source"] = "Bioconductor"
+        self.index["BiocVersion"]["Version"] = "3.25.0"
+        self.assertNotEqual(outcome(), "indexed")
+        self.index["BiocVersion"]["Version"] = "3.24.0"
+        self.entry["Platform"] = "aarch64-linux-gnu"
+        self.assertNotEqual(outcome(), "indexed")
+        self.entry.pop("Built")
+        self.assertNotEqual(outcome(), "indexed")
+
+    def test_lock(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "renv.lock"
+            pkg = {"Version": "2.26.0", "Source": "Bioconductor"}
+            path.write_text(json.dumps({"R": {"Version": "4.6.2"}, "Bioconductor": {"Version": "3.24"},
+                                        "Packages": {"flowCore": pkg, "CATALYST": pkg, "flowViz": pkg}}))
+            self.assertEqual(catalogue.demand([path, path]), [
+                ("4.6.2", "3.24", "flowCore", "2.26.0", "Bioconductor", 2)])
+
+    def test_generated(self):
+        data = json.loads(Path("catalogue.json").read_text())
+        refs = catalogue.read_requests("demand.csv") + catalogue.read_requests("current.csv")
+        self.assertEqual(len(data["rows"]), len(refs) * len(catalogue.PLATFORMS))
+        self.assertEqual(catalogue.report(data), Path("COVERAGE.md").read_text())
+        for ref in refs:
+            self.assertIn(ref["package"], catalogue.TARGETS)
+            self.assertEqual(sum(ref.items() <= row.items() for row in data["rows"]), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

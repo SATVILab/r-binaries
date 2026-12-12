@@ -1,0 +1,85 @@
+"""Stage one reviewed gap on the target host. Never upload it."""
+import hashlib
+import json
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from catalogue import DISTRO, PLATFORMS, assess, index, providers, read_requests
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        h = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
+
+
+def review(request, archive):
+    fields = ("r_patch", "bioc", "package", "version", "source", "os", "arch",
+              "source_url", "revision", "authors", "license", "builder", "reviewer",
+              "redistribution_terms", "justification")
+    if any(not isinstance(request.get(k), str) or not request[k].strip() for k in fields):
+        raise ValueError(f"Required strings: {fields}")
+    if request.get("redistribution_approved") is not True or not isinstance(request.get("patch_authors"), list):
+        raise ValueError("Review redistribution terms and record patch authors")
+    if sha256(archive) != request["source_sha256"]:
+        raise ValueError("Source checksum mismatch")
+    pin = request["source"].partition("@")[2]
+    if pin and pin != request["revision"]:
+        raise ValueError("Wrong source revision")
+    refs = read_requests("demand.csv") + read_requests("current.csv")
+    return next(row for row in refs if all(row[k] == request[k] for k in fields[:5]))
+
+
+def require_gap(req, target):
+    urls = providers(req["r"], req["bioc"], target)
+    indexes = {url: index(url) for url in urls}
+    status = assess(req, target, indexes)["outcome"]
+    if status != "gap":
+        raise ValueError(f"No confirmed gap ({status})")
+    return urls
+
+
+def build(request, archive, destination):
+    if destination.exists():
+        raise FileExistsError(destination)
+    req = review(request, archive)
+    host = {"Darwin": "macos", "Windows": "windows", "Linux": "linux"}[platform.system()]
+    machine = platform.machine().lower()
+    arch = {"amd64": "x86_64", "aarch64": "arm64"}.get(machine, machine)
+    target = f"{host}-{arch}"
+    if target not in PLATFORMS or target != request["os"] + "-" + request["arch"]:
+        raise ValueError("Wrong OS or architecture")
+    if host == "linux":
+        codename = platform.freedesktop_os_release().get("VERSION_CODENAME")
+        if codename != DISTRO[req["bioc"]]:
+            raise ValueError("Wrong Linux distribution")
+        request["distro"] = codename
+    request["checked"] = require_gap(req, target)
+    request["utc"] = datetime.now(timezone.utc).isoformat()
+    request["os_release"] = platform.release()
+    request["outcome"] = "failed"
+    with TemporaryDirectory(dir=destination.parent) as temp:
+        staging = Path(temp) / "repo"
+        try:
+            subprocess.run(["Rscript", "--vanilla", "build.R", str(archive), str(staging),
+                            req["package"], req["version"], request["license"],
+                            req["r_patch"], req["bioc"], req["source"]], check=True)
+            binary, = (p for p in staging.rglob("*") if p.name.endswith((".tar.gz", ".zip", ".tgz")))
+            request.update(sha256=sha256(binary), bytes=binary.stat().st_size,
+                           path=binary.relative_to(staging).as_posix(), outcome="tested")
+            (staging / "build.json").write_text(json.dumps(request, indent=2) + "\n")
+            staging.rename(destination)
+        except Exception:
+            print(json.dumps(request), file=sys.stderr)
+            raise
+
+
+if __name__ == "__main__":
+    manifest, source, root = map(Path, sys.argv[1:])
+    build(json.loads(manifest.read_text()), source.resolve(), root.resolve())
