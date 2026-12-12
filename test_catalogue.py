@@ -51,6 +51,22 @@ class Survey(unittest.TestCase):
             self.assertEqual(catalogue.demand([path, path]), [
                 ("4.6.2", "3.24", "flowCore", "2.26.0", "Bioconductor", 2)])
 
+    def test_review(self):
+        archive = Path("example.json")
+        request = json.loads(archive.read_text())
+        request.update(r_patch="4.4.2", bioc="3.20", reviewer="fixture",
+                       redistribution_terms="test only")
+        with self.assertRaisesRegex(ValueError, "redistribution"):
+            stage.review(request, archive)
+        request["redistribution_approved"] = True
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            stage.review(request, archive)
+        request["source_sha256"] = stage.sha256(archive)
+        self.assertEqual(stage.review(request, archive)["package"], "scamp")
+        request["revision"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "revision"):
+            stage.review(request, archive)
+
     def test_generated(self):
         data = json.loads(Path("catalogue.json").read_text())
         refs = catalogue.read_requests("demand.csv") + catalogue.read_requests("current.csv")

@@ -30,7 +30,7 @@ stage <- function(archive, root, package, version, license, origin = NULL) {
   suffix <- switch(type, source = ".tar.gz", win.binary = ".zip", ".tgz")
   dest <- file.path(directory, paste0(package, "_", version, suffix))
   stopifnot(file.copy(binary, dest))
-  tools::write_PACKAGES(directory, fields = c("Built", "Platform"),
+  tools::write_PACKAGES(directory, fields = "Built",
                         type = if (startsWith(type, "mac.binary")) "mac.binary" else type)
   if (!is.null(origin)) {
     db <- readRDS(file.path(directory, "PACKAGES.rds"))

@@ -27,9 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 -m unittest
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'push'
         run: python3 catalogue.py && python3 -m unittest
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'push'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: survey

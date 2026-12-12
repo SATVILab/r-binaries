@@ -33,7 +33,10 @@ def review(request, archive):
     if pin and pin != request["revision"]:
         raise ValueError("Wrong source revision")
     refs = read_requests("demand.csv") + read_requests("current.csv")
-    return next(row for row in refs if all(row[k] == request[k] for k in fields[:5]))
+    for row in refs:
+        if all(row[k] == request[k] for k in fields[:5]):
+            return row
+    raise ValueError("No matching reviewed inventory request")
 
 
 def require_gap(req, target):

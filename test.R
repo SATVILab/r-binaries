@@ -15,6 +15,9 @@ test <- function() {
   origin <- paste0("file://", normalizePath(work, winslash = "/"), "/missing")
   ns <- stage("tiny.tar.gz", "local", "tinyindex", "1.0.0", "CC0", origin)
   stopifnot(ns$double_it(3) == 6)
+  paths <- list.files("local", recursive = TRUE, full.names = TRUE)
+  dcf <- read.dcf(paths[basename(paths) == "PACKAGES"])
+  stopifnot(dcf[1L, "SATVIOrigin"] == origin, grepl("^[0-9a-f]{64}$", dcf[1L, "SHA256"]))
   if (identical(Sys.getenv("TEST_RENVVV"), "true")) {
     unloadNamespace("tinyindex")
     dir.create("cache")
@@ -34,15 +37,13 @@ test <- function() {
       result <- renvvv::renvvv_restore(args_restore = list(lockfile = path, library = lib, project = work),
                                        binary_policy = "exact", details = TRUE)
       row <- result$packages[[1L]]
-      print(row)
+      message(target, " acquisition: ", row$acquisition)
       stopifnot(row$actual_version == "1.0.0", row$usability$loadability == "loadable")
       row$acquisition
     }
     stopifnot(identical(restore("cold"), "binary"))
-    print(list.files("cache", recursive = TRUE))
     stopifnot(file.rename("local", "offline"))
     stopifnot(identical(restore("warm"), "cache"), identical(tools::md5sum(path), before))
   }
-  print(list.files("local", recursive = TRUE))
 }
 test()

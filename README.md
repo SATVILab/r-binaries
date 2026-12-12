@@ -29,7 +29,7 @@ The SATVI profile adds `https://satvilab.r-universe.dev`. Development startup ca
 * **Unknown** means at least one relevant index could not be read. Zero in the indexes map signals that condition. Historical Linux container URLs redirected to inaccessible storage during this survey.
 * **Gap** means all surveyed indexes were readable and no match was identified. Check other providers and source provenance before planning a build. Linux targets are Ubuntu jammy, noble and resolute respectively. Other distributions, Linux arm64, and platforms outside the table remain unverified. Index coverage alone does not establish installability.
 
-With Python 3.10+ and curl, run `python3 catalogue.py path/to/renv.lock ... > new.csv`, inspect the aggregate and replace demand.csv after review. Include only shareable lockfiles. Run `python3 catalogue.py` to regenerate both reports. The manual CI survey uploads metadata only. The catalogue records upstream checksums and licences where reported. Null or absent values mean unavailable. No upstream package archives are mirrored. Cite each original package using `citation("packageName")`.
+With Python 3.10+ and curl, run `python3 catalogue.py path/to/renv.lock ... > new.csv`, inspect the aggregate and replace demand.csv after review. Include only shareable lockfiles. Run `python3 catalogue.py` to regenerate both reports. PRs and manual runs refresh the survey and upload metadata only. The catalogue records upstream checksums and licences where reported. Null or absent values mean unavailable. No upstream package archives are mirrored. Cite each original package using `citation("packageName")`.
 
 ## Request and stage a missing build
 
@@ -42,6 +42,6 @@ With Python 3.10+ and curl, run `python3 catalogue.py path/to/renv.lock ... > ne
 
 ## Verification
 
-Run `python3 -m unittest` and `Rscript --vanilla test.R`. The same offline R test runs in the official Bioconductor container and on native CI runners. It calls the candidate provider API when installed, otherwise exercises base R repository installation.
+Run `python3 -m unittest` and `Rscript --vanilla test.R`. With renv and the policy-enabled renvvv installed on Linux, set `TEST_RENVVV=true` to test exact restoration with a missing source index, a custom mirror carrying SHA256 and SATVIOrigin, and a fresh library after taking the mirror offline. The same offline R test runs in the official Bioconductor container and on native CI runners. It calls the candidate provider API when installed, otherwise exercises base R repository installation.
 
 For a real local test, the scamp 0.5.0 pin shared by both projects was compiled on Debian 13 x86_64, R 4.5.3 conda, Rcpp 1.1.2. Building, indexing, installing and loading took 72.30 s including provider setup. A fresh session using the local custom provider took 0.96 s to discover, install and load the binary in an empty library, excluding provider setup. One compilation, two binary installations, zero deviations or failures in that completed run. This measures local repository reuse, not a renv cache hit. An earlier attempt exhausted disk space. The [test record](example.json) accounts for 1,618,152 archive bytes and 890 index bytes. No Bioconductor compatibility is asserted for that standalone package test. No binary was published.
