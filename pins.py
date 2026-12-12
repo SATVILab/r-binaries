@@ -107,12 +107,18 @@ def audit(pin, indexes):
     file = f"/{pkg}_{version}.tar.gz"
     entry = (indexes[binary] or {}).get((pkg, version), {})
     digest = entry.get("MD5sum") if entry.get("Version") == version else None
-    filename = entry.get("File", file.lstrip("/"))
+    # Historical container archives have platform-qualified filenames.
+    filename = entry.get("File", file.lstrip("/") if entry else
+                         f"{pkg}_{version}_R_x86_64-pc-linux-gnu.tar.gz")
     if not re.fullmatch(r"[a-zA-Z0-9._+-]+[.]tar[.]gz", filename):
         raise ValueError(f"Unexpected archive name {filename}")
     archive = inspect(pin, binary + "/" + filename, digest)
     archive["index_md5"] = digest
     row = dict(pin, indexes=evidence, binary=archive)
+    if not entry and archive["status"] in (404, 410):
+        row["plain_filename"] = inspect(pin, binary + file)
+        if row["plain_filename"]["status"] not in (404, 410):
+            return dict(row, outcome="review")
     if archive["status"] == 200:
         built = archive.get("metadata", {}).get("Built", "")
         if not re.match(rf"^R {re.escape(r)}\.\d+; x86_64-[\w-]*linux-gnu; .*; unix$", built):
@@ -149,20 +155,23 @@ def report(data):
              "", "Each row combines lockfiles requesting the same pin on the same target. "
              "A candidate passed archive checks only. A gap requires an absent exact binary, readable indexes "
              "and an exact source archive. This audit performs no installs, compilation or publication.",
-             "", "| R | Bioc | Ubuntu amd64 | Pin | Locks | Binary HTTP | Outcome |",
-             "|---|---|---|---|---|---|---|"]
+             "", "| R | Bioc | Ubuntu amd64 | Pin | Revision | Locks | Bioc binary HTTP | Outcome |",
+             "|---|---|---|---|---|---|---|---|"]
     for p in data["pins"]:
         cells = [p["r"], p["bioc"], p.get("distro", "unresolved"),
-                 p["package"] + " " + p["version"], ", ".join(p["locks"]),
+                 p["package"] + " " + p["version"], p.get("revision", "—"), ", ".join(p["locks"]),
                  str(p.get("binary", {}).get("status", "—")), p["outcome"]]
         lines.append("| " + " | ".join(cells) + " |")
-    lines.extend(["", "## Inputs", ""])
+    lines.extend(["", "See [pins.json](pins.json) for source and binary URLs, HTTP results, "
+                  "checksums, byte counts, release branches and platform metadata. "
+                  "See [validation and publication notes](README.md#historical-cytometry-pins) "
+                  "before considering a build.", "", "## Inputs", ""])
     for label, lock in data["locks"].items():
-        url = lock["url"].replace("raw.githubusercontent.com", "github.com").replace(
-            "Cells/", "Cells/blob/", 1).replace("StimGate/", "StimGate/blob/", 1)
+        repo, revision, path = lock["url"].split("/", 6)[4:]
+        url = f"https://github.com/SATVILab/{repo}/blob/{revision}/{path}"
         note = "" if lock["compatible"] else (
             f" — **review** declares {lock['bioc']}, pins BiocVersion {lock['marker']}. No host selected.")
-        lines.append(f"- [{label}]({url}) {url.split('/')[4]} / {url.split('/')[-2]}{note}")
+        lines.append(f"- [{label}]({url}) {repo} / {path}{note}")
     return "\n".join(lines) + "\n"
 
 

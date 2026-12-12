@@ -1,10 +1,10 @@
 # Exact binary survey
 
-Checked 2026-12-12T10:09:45.477524+00:00. See [definitions](README.md#coverage).
+Checked 2026-12-12T10:52:40.116344+00:00. See [definitions](README.md#coverage).
 
 | R | Bioc | OS | Arch | Indexed | Review | Unknown | Gap |
 |---|---|---|---|---:|---:|---:|---:|
-| 4.2 | 3.16 | linux | x86_64 | 0 | 12 | 0 | 8 |
+| 4.2 | 3.16 | linux | x86_64 | 0 | 18 | 0 | 2 |
 | 4.2 | 3.16 | macos | arm64 | 15 | 0 | 5 | 0 |
 | 4.2 | 3.16 | macos | x86_64 | 16 | 0 | 4 | 0 |
 | 4.2 | 3.16 | windows | x86_64 | 18 | 0 | 2 | 0 |

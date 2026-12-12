@@ -39,13 +39,30 @@ def review(request, archive):
     raise ValueError("No matching reviewed inventory request")
 
 
-def require_gap(req, target):
+def require_gap(req, target, request=None):
     urls = providers(req["r"], req["bioc"], target)
     indexes = {url: index(url) for url in urls}
     status = assess(req, target, indexes)["outcome"]
     if status != "gap":
         raise ValueError(f"No confirmed gap ({status})")
+    if target == "linux-x86_64" and request is not None:
+        urls.extend(verify_historical_gap(req, request, indexes))
     return urls
+
+
+def verify_historical_gap(req, request, indexes):
+    from pins import audit
+    for pin in json.loads(Path("pins.json").read_text())["pins"]:
+        if pin["compatible"] and pin["r"] == req["r_patch"] and all(
+                pin[k] == req[k] for k in ("bioc", "package", "version", "source")):
+            evidence = audit(pin, indexes)
+            if evidence["outcome"] != "gap with source":
+                raise ValueError("No verified historical gap")
+            source = evidence["source_archives"][-1]
+            if request["source_sha256"] != source["sha256"] or not request["revision"].startswith(pin["revision"]):
+                raise ValueError("Historical archive or revision mismatch")
+            return [evidence["ppm"]["url"], source["url"]]
+    return []
 
 
 def build(request, archive, destination):
@@ -63,7 +80,7 @@ def build(request, archive, destination):
         if codename != DISTRO[req["bioc"]]:
             raise ValueError("Wrong Linux distribution")
         request["distro"] = codename
-    request["checked"] = require_gap(req, target)
+    request["checked"] = require_gap(req, target, request)
     request["utc"] = datetime.now(timezone.utc).isoformat()
     request["os_release"] = platform.release()
     request["outcome"] = "failed"
