@@ -15,8 +15,8 @@ TARGETS = ("CytoML", "flowWorkspace", "ncdfFlow", "flowCore", "cytolib", "COMPAS
 HOSTS = {"4.2.3": "3.16", "4.4.2": "3.20"}
 
 
-def get(url):
-    data = subprocess.check_output(["curl", "-sSL", "--proto", "=https", "--max-time", "90",
+def get(url, agent="curl"):
+    data = subprocess.check_output(["curl", "-sSL", "-A", agent, "--proto", "=https", "--max-time", "90",
                                     "--retry", "2", "--write-out", "%{http_code}", url])
     return data[:-3], int(data[-3:])
 
@@ -61,10 +61,10 @@ def inventory():
     return locks, sorted(pins.values(), key=lambda p: (p["bioc"], TARGETS.index(p["package"])))
 
 
-def inspect(pin, url, md5=None):
+def inspect(pin, url, md5=None, agent="curl"):
     result = dict(url=url)
     try:
-        data, status = get(url)
+        data, status = get(url, agent)
         if status != 200:
             return dict(result, status=status)
     except (subprocess.CalledProcessError, OSError):
@@ -121,6 +121,19 @@ def audit(pin, indexes):
             return dict(row, outcome="binary candidate")
     missing = archive["status"] in (404, 410) and all(
         actual is not None and version not in actual for actual in evidence.values())
+    if missing:
+        # PPM may return source from a Linux binary URL. Check the delivered archive.
+        ppm = (f"https://packagemanager.posit.co/bioconductor/__linux__/{pin['distro']}"
+               f"/latest/packages/{bioc}/bioc/src/contrib")
+        release = pin["r"]
+        agent = f"R/{release} R ({release} x86_64-pc-linux-gnu x86_64 linux-gnu)"
+        other = row["ppm"] = inspect(pin, ppm + file, agent=agent)
+        built = other.get("metadata", {}).get("Built", "")
+        if other["status"] == 200 and "issue" not in other and built:
+            if re.match(rf"^R {re.escape(r)}\.\d+; x86_64-[\w-]*linux-gnu; .*; unix$", built):
+                return dict(row, outcome="PPM binary candidate")
+        missing = other["status"] in (404, 410) or (
+            other["status"] == 200 and not built and "issue" not in other)
     source = f"https://bioconductor.org/packages/{bioc}/bioc/src/contrib"
     row["source_archives"] = [inspect(pin, source + file)]
     if row["source_archives"][0]["status"] in (404, 410):
