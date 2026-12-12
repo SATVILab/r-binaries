@@ -59,6 +59,10 @@ gh workflow run publish.yml -R OWNER/REPO -f run=STAGE_RUN_ID -f sha256=APPROVED
 
 The first tag is `PACKAGE-VERSION`. Mutable releases can receive another target. An immutable release gets a successor such as `PACKAGE-VERSION-r2`. Existing URLs and digests stay fixed. Asset names encode OS, distribution, architecture, R patch and Bioconductor or plain R. No asset replacement is permitted. If upload succeeds but anonymous verification fails, stop and review the existing asset before attempting recovery. Never overwrite a published asset.
 
+Each release gets a provenance section per target from the verified promotion receipt. It names the original source, archive URL, revision and source SHA-256 alongside the binary filename, size, SHA-256, R patch, Bioconductor release (or plain R), distribution and architecture. The section preserves upstream attribution, patch credits, licence and redistribution terms. Check these public fields before approval.
+
+For a mutable release the publisher verifies the new download, then appends its section to the existing notes. It checks the release again before editing and stops if the notes or release state changed. Avoid editing a release while publication runs. If the notes update fails after upload, reconcile the existing asset and its notes before indexing. Immutable predecessors keep their original notes and assets.
+
 After anonymous HTTPS download and byte-count and SHA256 verification, the publisher writes `receipt.json`. It derives a proposed `releases.json` solely by appending this receipt. In a fresh branch from the latest default branch, regenerate the diff using the same receipt and submit a PR. CI checks prior entries for exact equality and re-downloads additions anonymously.
 
 ```sh

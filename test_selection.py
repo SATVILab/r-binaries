@@ -27,6 +27,20 @@ class Selection(unittest.TestCase):
             self.request = next(csv.DictReader(stream))
         self.pin = dict(self.request, version="2.26.0")
 
+    def test_bioc_release_notes_keep_notices_literal(self):
+        record = json.loads(Path("pins-CytoML-2.18.3.json").read_text())
+        record.update(sha256="b" * 64, bytes=1024, patch_authors=["A", "B"],
+                      redistribution_terms="Retain notice\n# Original terms",
+                      justification="Private deliberations")
+        notes = publish.release_notes(record)
+        self.assertIn("Bioconductor 3.20", notes)
+        self.assertIn("linux noble x86_64", notes)
+        self.assertIn("Patch authors: A, B", notes)
+        self.assertIn("\n    # Original terms", notes)
+        self.assertNotIn(record["justification"], notes)
+        for key in ("authors", "license", "source_url", "source_sha256", "revision"):
+            self.assertIn(record[key], notes)
+
     def test_prior_release(self):
         asset = dict(self.pin, status="published", url="fixture", sha256="a" * 64)
         with patch("lookup.releases", return_value=dict(assets=[asset])), \
@@ -195,10 +209,33 @@ License: CC0
                 receipt = publish.upload(output, "example/fixture", record["sha256"], [])
                 self.assertEqual(cli.call_args_list[0].args[0][:4],
                                  ["gh", "release", "create", tag + "-r2"])
+                notes = cli.call_args_list[0].kwargs["input"]
+                for value in (record["source_url"], record["source_sha256"], record["sha256"],
+                              archive.name, "plain R", "R " + r, "Authors: Test", "Licence: CC0"):
+                    self.assertIn(value, notes)
+                self.assertEqual(cli.call_count, 2)  # create and verify, no edits
                 self.assertIn("/testasset-1.0-r2/", receipt["url"])
                 self.assertEqual(receipt["status"], "published")
                 existing[tag]["immutable"] = False
                 self.assertEqual(publish.choose_tag(record, existing), tag)
+                original = "Earlier target and its notices.\n"
+                mutable = dict(existing[tag], id=73, draft=False, tag_name=tag, body=original)
+                api.return_value = json.dumps([[mutable]])
+                with patch("publish.github", side_effect=[{"visibility": "public"}, mutable]):
+                    cli.reset_mock()
+                    publish.upload(output, "example/fixture", record["sha256"], [])
+                    upload, download, edit = cli.call_args_list
+                    self.assertEqual(upload.args[0][:4], ["gh", "release", "upload", tag])
+                    self.assertNotIn("--clobber", upload.args[0])
+                    self.assertEqual(download.args[0][0], "curl")
+                    self.assertIn("repos/example/fixture/releases/73", edit.args[0])
+                    self.assertEqual(json.loads(edit.kwargs["input"]), {"body": original + "\n\n" + notes})
+                changed = dict(mutable, body="Concurrent user edit")
+                with patch("publish.github", side_effect=[{"visibility": "public"}, changed]):
+                    cli.reset_mock()
+                    with self.assertRaisesRegex(ValueError, "Release changed"):
+                        publish.upload(output, "example/fixture", record["sha256"], [])
+                    self.assertEqual(cli.call_count, 2)  # no edit after conflict
                 existing[tag]["assets"].append(dict(name=archive.name))
                 with self.assertRaisesRegex(ValueError, "Existing"):
                     publish.choose_tag(record, existing)
