@@ -22,7 +22,7 @@ Each row combines lockfiles requesting the same pin on the same target. A candid
 | 4.4.2 | 3.20 | noble | cytolib 2.18.2 | 77ce963 | L7 | 200 | binary candidate |
 | 4.4.2 | 3.20 | noble | COMPASS 1.44.0 | 865b5b9 | L7 | 200 | binary candidate |
 
-See [pins.json](pins.json) for source and binary URLs, HTTP results, checksums, byte counts, release branches and platform metadata. See [validation and publication notes](README.md#historical-cytometry-pins) before considering a build.
+See [pins.json](pins.json) for source and binary URLs, HTTP results, checksums, byte counts, release branches and platform metadata. See [validation and publication notes](AUDIT.md#historical-cytometry-pins) before considering a build.
 
 ## Inputs
 

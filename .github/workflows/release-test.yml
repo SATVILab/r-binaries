@@ -1,0 +1,70 @@
+name: Check selected releases
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE"
+          if git cat-file -e "$BASE:releases.json"; then
+            git show "$BASE:releases.json" > "$RUNNER_TEMP/base.json"
+          else
+            echo '{"schema":1,"assets":[]}' > "$RUNNER_TEMP/base.json"
+          fi
+          python3 promotion.py verify "$RUNNER_TEMP/base.json"
+      - run: python3 monthly.py
+      - run: python3 triage.py | tee triage.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-only
+          path: triage.jsonl
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build, reinstall and probe an offline C fixture
+        run: |
+          mkdir -p "$RUNNER_TEMP/fixture"
+          docker build --tag local-builder - <<'EOF'
+          FROM docker.io/rocker/r-ver:4.5.3@sha256:f5a72ffeea7ed592b2a5990f87101beef8ef3cae0e4ff7327088e80368f0aef9
+          RUN apt-get update && apt-get install -y --no-install-recommends python3
+          EOF
+          docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/fixture:/output" \
+            -w /producer local-builder python3 fixture.py /output/review
+      - name: Test provisional CRAN and Git releases with simulated public downloads
+        run: docker run --rm --network none -v "$PWD:/producer:ro" -w /producer local-builder python3 -m unittest -v test_selection
+      - name: Add a second target to an immutable fixture release
+        run: |
+          mkdir -p "$RUNNER_TEMP/second"
+          docker build --tag second-builder - <<'EOF'
+          FROM docker.io/rocker/r-ver:4.4.3@sha256:3dae5d2eeddf74f10e0a81fb6b7ae350295e288000304f438b844b2c1e00fe2c
+          RUN apt-get update && apt-get install -y --no-install-recommends python3
+          EOF
+          docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/second:/output" \
+            -v "$RUNNER_TEMP/fixture/review:/first:ro" -w /producer second-builder \
+            python3 fixture.py /output/review --extend /first
+          jq -e --slurpfile old "$RUNNER_TEMP/fixture/review/releases.json" \
+            '.assets[0] == $old[0].assets[0] and (.assets | length) == 2' "$RUNNER_TEMP/second/review/releases.json"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: SATVILab/devcontainers
+          ref: 432612d213c02c3d737686377217bed40ed2a188
+          path: consumer
+          persist-credentials: false
+      - name: Exercise the normal image consumer
+        working-directory: consumer
+        run: bash approved-binaries/check.sh "$RUNNER_TEMP/second/review"

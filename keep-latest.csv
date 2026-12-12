@@ -1,0 +1,2 @@
+r_patch,bioc,package,source,os,distro,arch,benchmark,reuse
+4.6.2,3.24,CytoML,Bioconductor,linux,resolute,x86_64,https://github.com/SATVILab/devcontainers/actions/runs/48980338233/job/150651465759,Repeated fresh cytometry image builds. Historical compile took 1.1 minutes. Measure this release before approval.

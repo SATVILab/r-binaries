@@ -1,0 +1,68 @@
+name: Publish a separately approved binary
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful stage.yml run ID on this exact default-branch revision
+        type: string
+        required: true
+      sha256:
+        description: SHA256 of the separately approved binary
+        type: string
+        required: true
+permissions: {}
+concurrency: release-publisher
+jobs:
+  preflight:
+    if: github.event.repository.visibility == 'public' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require reviewers and a successful trusted stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+          APPROVED: ${{ inputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ && "$APPROVED" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/environments/approved-binary-publication" |
+            jq -e 'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length) > 0)'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" |
+            jq -e '.event == "workflow_dispatch" and .path == ".github/workflows/stage.yml" and
+                   .head_branch == env.GITHUB_REF_NAME and .head_sha == env.GITHUB_SHA and
+                   .head_repository.full_name == env.GITHUB_REPOSITORY and .conclusion == "success"'
+  publish:
+    needs: preflight
+    environment: approved-binary-publication
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          name: verified
+          run-id: ${{ inputs.run }}
+          path: ${{ runner.temp }}/verified
+      - name: Check the approved digest and upload without replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ inputs.sha256 }}
+        run: python3 publish.py "$RUNNER_TEMP/verified" "$GITHUB_REPOSITORY" "$APPROVED"
+      - name: Derive the proposed index only from the verified receipt
+        run: python3 promotion.py record receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: promotion
+          path: |
+            receipt.json
+            releases.json
+          if-no-files-found: error

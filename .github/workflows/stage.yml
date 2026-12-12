@@ -1,0 +1,44 @@
+name: Stage one reviewed target
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Reviewed JSON path relative to the default branch
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build a single target with no publishing credentials
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST" =~ ^[A-Za-z0-9_./-]+\.json$ ]]
+          git ls-files --error-unmatch -- "$MANIFEST"
+          test ! -L "$MANIFEST"
+          image=$(jq -er '.builder | select(test("^[A-Za-z0-9_./:-]+@sha256:[0-9a-f]{64}$"))' "$MANIFEST")
+          url=$(jq -er '.source_url | select(startswith("https://"))' "$MANIFEST")
+          mkdir input output
+          cp -- *.py *.R *.csv pins.json releases.json input/
+          cp -- "$MANIFEST" input/reviewed.json
+          curl -qfsSL --proto '=https' --max-time 300 "$url" -o input/source.tar.gz
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD/input:/producer:ro" -v "$PWD/output:/out" -w /producer \
+            "$image" python3 stage.py reviewed.json source.tar.gz /out/stage
+          python3 promotion.py prepare "$MANIFEST" output/stage "$GITHUB_REPOSITORY" verified
+          jq '{package,version,source,r_patch,bioc,distro,arch,sha256,checked}' verified/verified.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified
+          path: verified/
+          if-no-files-found: error
+          retention-days: 7

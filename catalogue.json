@@ -4223,6 +4223,45 @@
       "arch": "x86_64",
       "distro": "",
       "outcome": "gap"
+    },
+    {
+      "package": "igraph",
+      "version": "2.2.1",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.3.4"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/igraph_2.2.1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/igraph/igraph_2.2.1.tar.gz",
+          "status": 200,
+          "bytes": 5845419,
+          "sha256": "401cca1eefed9040686b984215067b05426634ad3157235316dd0bdc660488ec",
+          "metadata": {
+            "Package": "igraph",
+            "Version": "2.2.1",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-10-28 18:28:28 UTC; unix",
+            "License": "GPL (>= 2)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ],
+      "r": "4.4",
+      "locks": "1",
+      "observed": "2026-12-12T15:36:24Z"
     }
   ]
 }

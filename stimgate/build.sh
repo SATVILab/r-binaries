@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Only the disposable input directory is sent to the daemon.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+context=$(mktemp -d)
+trap 'rm -rf "$context"' EXIT
+revision=680e0500055577e223fd6c29328701837a0b26b0
+upstream="https://raw.githubusercontent.com/SATVILab/devcontainers/$revision/cytometry"
+for path in restore.R validate.R replay/reference.R; do
+  curl -qfsSL --retry 3 "$upstream/$path" -o "$context/$(basename "$path")"
+done
+cp "$here/Dockerfile" "$here/build-deps.sh" "$context/"
+cd "$context"
+echo '1fb80e68a0ece1a419625d881ce1032c22d78171ef9a0b4f1f32ed49118c9cb1  restore.R' | sha256sum -c -
+# Keep the upstream dependency and snapshot checks. Drop ONLY the root
+# before planning and verify the separately locked release marker.
+# shellcheck disable=SC2016  # R field expressions are literal.
+sed -i '/^lib <- "\/tmp\/restore\/library"$/i\
+stopifnot(length(pkgs) == 73L, records$CytoML$Version == "2.18.3", records$CytoML$git_last_commit == "fee1f6f")\
+pkgs <- union(setdiff(pkgs, "CytoML"), "BiocVersion")' restore.R
+grep -Fxq 'pkgs <- union(setdiff(pkgs, "CytoML"), "BiocVersion")' restore.R
+docker build --platform linux/amd64 --progress=plain --tag stimgate-deps:latest .
