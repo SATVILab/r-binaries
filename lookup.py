@@ -100,7 +100,7 @@ def git_indexes(req, indexes, evidence):
             indexes[url] = {k: v for k, v in records.items() if k != key}
 
 
-def check(req):
+def check(req, fetch=None):
     validate(req)
     result = {k: req[k] for k in TARGET}
     for asset in releases()["assets"]:
@@ -108,7 +108,7 @@ def check(req):
             return dict(result, outcome="published", provider=asset["url"], sha256=asset["sha256"])
     r = req["r_patch"].rsplit(".", 1)[0]
     urls = upstream(req, r)
-    indexes = {url: index(url) for url in urls}
+    indexes = {url: (fetch or index)(url) for url in urls}
     result["evidence"] = {url: None if db is None else
                           sorted(v for p, v in db if p == req["package"]) for url, db in indexes.items()}
     if GIT.fullmatch(req["source"]):
