@@ -1,0 +1,75 @@
+name: Approved CytoML 2.18.3 single-target release
+on:
+  push:
+    branches: [codex/approved-49012052121]
+permissions: {}
+concurrency: release-publisher
+env:
+  APPROVED: 90e4bed940a752d1f97976a5bee6569e9268dbb984a474293335ca9825a12e24
+  STAGE: '49012052121'
+  REVIEW: 'e1815aa7269c8b70d71304bf86867637c819a07d'
+jobs:
+  verify:
+    if: github.repository == 'SATVILab/r-binaries' && github.actor == 'MiguelRodo' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Verify stage and initial release state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STAGE" | jq -e '
+            .event=="workflow_dispatch" and .path==".github/workflows/stage.yml" and
+            .head_branch=="main" and .head_sha==env.REVIEW and .conclusion=="success" and
+            .head_repository.full_name==env.GITHUB_REPOSITORY and .actor.login=="MiguelRodo"'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$REVIEW"
+          gh api "repos/$GITHUB_REPOSITORY/releases" | jq -e 'length==0'
+          gh api "repos/$GITHUB_REPOSITORY/environments" | jq -e '.total_count==0'
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'e1815aa7269c8b70d71304bf86867637c819a07d'
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          name: verified
+          run-id: '49012052121'
+          path: ${{ runner.temp }}/verified
+      - name: Check the one reviewed target and its corresponding source
+        run: |
+          cd "$RUNNER_TEMP/verified"
+          sha256sum -c corresponding-source.sha256
+          jq -e --slurpfile manifest "$GITHUB_WORKSPACE/stimgate/approved-CytoML-2.18.3.json" '
+            . as $r | .builder_commit==env.REVIEW and .sha256==env.APPROVED and
+            .builder_base==$manifest[0].builder and
+            ($manifest[0] | del(.builder) | to_entries | all(.[]; .value==$r[.key]))
+          ' verified.json
+          jq -e --arg sha "$(sha256sum corresponding-source.tar.gz | cut -d" " -f1)" '
+            .public_release_ready and .builder_commit==env.REVIEW and
+            .sha256==env.APPROVED and .bundle_sha256==$sha
+          ' source-review.json
+      - name: Publish the approved binary and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 publish.py "$RUNNER_TEMP/verified" "$GITHUB_REPOSITORY" "$APPROVED"
+          python3 promotion.py record receipt.json
+          echo "RECEIPT=$(base64 -w0 receipt.json)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: promotion
+          path: |
+            receipt.json
+            releases.json
+          if-no-files-found: error
+
