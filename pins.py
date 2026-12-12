@@ -86,7 +86,7 @@ def inspect(pin, url, md5=None, agent="curl"):
                           if k in fields}
     if fields.get("Package") != pin["package"] or fields.get("Version") != pin["version"]:
         return dict(result, issue="package or version mismatch")
-    if fields.get("git_branch") != "RELEASE_" + pin["bioc"].replace(".", "_"):
+    if pin["source"] == "Bioconductor" and fields.get("git_branch") != "RELEASE_" + pin["bioc"].replace(".", "_"):
         return dict(result, issue="unverified Bioconductor release")
     if "revision" in pin and not fields.get("git_last_commit", "").startswith(pin["revision"]):
         return dict(result, issue="unverified revision")

@@ -24,10 +24,14 @@ Author: Test
 Maintainer: Test <test@example.org>
 License: CC0
 """)
-        (package / "NAMESPACE").write_text("export(double_it)\n")
-        (package / "R/f.R").write_text("double_it <- function(x) x * 2\n")
+        (package / "NAMESPACE").write_text("useDynLib(tinyindex)\nexport(double_it)\n")
+        (package / "src").mkdir()
+        (package / "src/double.c").write_text("""#include <Rinternals.h>
+SEXP double_it(SEXP x) { return ScalarReal(2 * asReal(x)); }
+""")
+        (package / "R/f.R").write_text('double_it <- function(x) .Call("double_it", x, PACKAGE = "tinyindex")\n')
         source = work / "tinyindex_1.0-0.tar.gz"
-        with tarfile.open(source, "w:gz") as tar:
+        with tarfile.open(source, "w:gz", format=tarfile.GNU_FORMAT) as tar:
             tar.add(package, arcname="tinyindex")
         version = subprocess.check_output(["Rscript", "--vanilla", "-e",
                                            "cat(as.character(getRversion()))"], text=True)

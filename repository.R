@@ -24,7 +24,11 @@ stage <- function(archive, root, package, version, license, origin = NULL, prove
     # DESCRIPTION fields intact, including any upstream repository metadata.
     setwd(build)
     path <- file.path(package, "DESCRIPTION")
-    stopifnot(!any(names(provenance) %in% colnames(read.dcf(path))))
+    old_fields <- read.dcf(path)[1, ]
+    common <- intersect(names(provenance), names(old_fields))
+    stopifnot(!any(startsWith(common, "X-Binary-")),
+              all(old_fields[common] == provenance[common]))
+    provenance <- provenance[!names(provenance) %in% common]
     cat(paste(names(provenance), provenance, sep = ": "), file = path,
         sep = "\n", append = TRUE)
     meta <- file.path(package, "Meta", "package.rds")

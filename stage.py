@@ -2,6 +2,9 @@
 import hashlib
 import json
 import platform
+import re
+
+from lookup import GIT, check, validate
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -19,11 +22,28 @@ def sha256(path):
         return h.hexdigest()
 
 
+def validate_source(request):
+    git = GIT.fullmatch(request["source"])
+    if git:
+        repo, sha = git.groups()
+        if request["revision"] != sha or request["source_url"] not in (
+                f"https://codeload.github.com/{repo}/tar.gz/{sha}",
+                f"https://github.com/{repo}/archive/{sha}.tar.gz"):
+            raise ValueError("Review exact Git URL and revision")
+    elif (request["source"] not in ("CRAN", "Bioconductor")
+          or request["revision"] not in (request["version"], request["source_sha256"])
+          and not re.fullmatch("[a-f0-9]{40}", request["revision"])):
+        raise ValueError("Wrong repository revision")
+    if not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s?#]+", request["source_url"]):
+        raise ValueError("Review source URL")
+
+
 def review(request, archive):
     fields = ("r_patch", "bioc", "package", "version", "source", "os", "arch",
               "source_url", "revision", "authors", "license", "builder", "reviewer",
               "redistribution_terms", "justification")
-    if any(not isinstance(request.get(k), str) or not request[k].strip() for k in fields):
+    if any(not isinstance(request.get(k), str) or not request[k].strip()
+           for k in fields if not (k == "bioc" and request[k] is None)):
         raise ValueError(f"Required strings: {fields}")
     if request.get("redistribution_approved") is not True or not isinstance(request.get("patch_authors"), list):
         raise ValueError("Review redistribution terms and record patch authors")
@@ -32,9 +52,10 @@ def review(request, archive):
     pin = request["source"].partition("@")[2]
     if pin and pin != request["revision"]:
         raise ValueError("Wrong source revision")
+    validate_source(request)
     refs = read_requests("demand.csv") + read_requests("current.csv")
     for row in refs:
-        if all(row[k] == request[k] for k in fields[:5]):
+        if all((row[k] or None) == request[k] for k in fields[:5]):
             return row
     raise ValueError("No matching reviewed inventory request")
 
@@ -45,24 +66,20 @@ def require_gap(req, target, request=None):
     status = assess(req, target, indexes)["outcome"]
     if status != "gap":
         raise ValueError(f"No confirmed gap ({status})")
-    if target == "linux-x86_64" and request is not None:
-        urls.extend(verify_historical_gap(req, request, indexes))
     return urls
 
 
-def verify_historical_gap(req, request, indexes):
-    from pins import audit
-    for pin in json.loads(Path("pins.json").read_text())["pins"]:
-        if pin["compatible"] and pin["r"] == req["r_patch"] and all(
-                pin[k] == req[k] for k in ("bioc", "package", "version", "source")):
-            evidence = audit(pin, indexes)
-            if evidence["outcome"] != "gap with source":
-                raise ValueError("No verified historical gap")
-            source = evidence["source_archives"][-1]
-            if request["source_sha256"] != source["sha256"] or not request["revision"].startswith(pin["revision"]):
-                raise ValueError("Historical archive or revision mismatch")
-            return [evidence["ppm"]["url"], source["url"]]
-    return []
+def confirmed_gap(request):
+    proof = check(request)
+    if proof["outcome"] != "gap":
+        raise ValueError("No confirmed gap: " + json.dumps(proof))
+    if "archive" in proof:
+        evidence = proof["archive"]
+        source = evidence["source_archives"][-1]
+        if request["source_sha256"] != source["sha256"] or not request["revision"].startswith(
+                evidence.get("revision", "")):
+            raise ValueError("Historical archive or revision mismatch")
+    return proof
 
 
 def build(request, archive, destination):
@@ -77,10 +94,15 @@ def build(request, archive, destination):
         raise ValueError("Wrong OS or architecture")
     if host == "linux":
         codename = platform.freedesktop_os_release().get("VERSION_CODENAME")
-        if codename != DISTRO[req["bioc"]]:
+        if codename != request.get("distro", DISTRO.get(req["bioc"])):
             raise ValueError("Wrong Linux distribution")
         request["distro"] = codename
-    request["checked"] = require_gap(req, target, request)
+        validate(request)
+        if not re.fullmatch(r"[a-zA-Z0-9._/:+-]+@sha256:[0-9a-f]{64}", request["builder"]):
+            raise ValueError("Record the pinned builder image digest")
+        request["checked"] = confirmed_gap(request)
+    else:
+        request["checked"] = require_gap(req, target)
     compile_verified(request, archive, destination)
 
 
