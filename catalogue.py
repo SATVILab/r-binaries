@@ -73,7 +73,7 @@ def providers(r, bioc, platform):
 
 def assess(req, platform, indexes):
     name, version = req["package"], req["version"]
-    review = False
+    review = None
     unavailable = False
     for url, records in indexes.items():
         if records is None:
@@ -85,14 +85,16 @@ def assess(req, platform, indexes):
         if platform.startswith("linux"):
             built = entry.get("Built", "").split(";")
             if len(built) < 2 or not built[0].startswith("R " + req["r"] + "."):
-                unavailable |= "r-universe.dev" not in url
+                if "container-binaries" in url and not entry.get("Built"):
+                    review = dict(outcome="review", provider=url, reason="Inspect Built in archive",
+                                  md5=entry.get("MD5sum"), license=entry.get("License"))
                 continue
             arch = entry.get("Platform") or built[1].strip()
             if not arch.startswith("x86_64-") or "linux" not in arch:
-                review = True
+                review = dict(outcome="review", provider=url, reason="Inspect archive architecture")
                 continue
         if req["source"] != "Bioconductor" or "satvilab.r-universe" in url:
-            review = True
+            review = dict(outcome="review", provider=url, reason="Verify source identity")
             continue
         if "bioc-release.r-universe" in url:
             marker = records.get("BiocVersion", {}).get("Version", "")
@@ -101,7 +103,7 @@ def assess(req, platform, indexes):
         return dict(outcome="indexed", provider=url,
                     sha256=entry.get("SHA256"), md5=entry.get("MD5sum"),
                     license=entry.get("License"), bytes=entry.get("Filesize"))
-    return dict(outcome="review" if review else "unknown" if unavailable else "gap")
+    return review or dict(outcome="unknown" if unavailable else "gap")
 
 
 def survey(requests):

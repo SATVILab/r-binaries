@@ -41,6 +41,9 @@ class Survey(unittest.TestCase):
         self.assertNotEqual(outcome(), "indexed")
         self.entry.pop("Built")
         self.assertNotEqual(outcome(), "indexed")
+        self.assertEqual(catalogue.assess(self.req, "linux-x86_64",
+                                         {"https://bioconductor.org/container-binaries": self.index})["outcome"],
+                         "review")
 
     def test_lock(self):
         with tempfile.TemporaryDirectory() as d:
