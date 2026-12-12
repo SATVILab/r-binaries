@@ -39,3 +39,102 @@ def candidate(stage, repository, destination):
     record.update(url=f"https://github.com/{repository}/releases/download/{tag}/{name}",
                   status="verified")
     return record
+
+def check_release(record):
+    from lookup import validate
+    from stage import validate_source
+    validate(record)
+    validate_source(record)
+    tag = record["package"] + "-" + record["version"]
+    if not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/"
+                        + re.escape(tag + "/" + asset_name(record)), record["url"]):
+        raise ValueError("Unexpected release URL")
+    for field in ("authors", "reviewer", "license", "redistribution_terms", "justification"):
+        if not isinstance(record.get(field), str) or not record[field].strip():
+            raise ValueError("Missing approval or provenance: " + field)
+    if (record.get("fixture") or record["outcome"] != "tested"
+            or record["redistribution_approved"] is not True
+            or not isinstance(record["patch_authors"], list)
+            or not re.fullmatch(r"[a-zA-Z0-9._/:+-]+@sha256:[0-9a-f]{64}", record["builder"])
+            or not all(re.fullmatch("[a-f0-9]{64}", record[k]) for k in ("source_sha256", "sha256"))
+            or record["checked"]["outcome"] != "gap"):
+        raise ValueError("Incomplete or unapproved release")
+
+
+def unique_asset(record, previous):
+    from lookup import same
+    for asset in previous:
+        if same(asset, record) or asset["url"] == record["url"]:
+            raise ValueError("Existing asset or pin must not be replaced")
+
+
+def verify_download(record):
+    import subprocess
+    import tempfile
+    # Deliberately omit API authentication. The asset must be publicly readable.
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / asset_name(record)
+        subprocess.run(["curl", "-q", "-fsSL", "--proto", "=https", "--max-time", "180",
+                        "--output", str(archive), record["url"]], check=True)
+        if sha256(archive) != record["sha256"] or archive.stat().st_size != record["bytes"]:
+            raise ValueError("Public bytes do not match the reviewed archive")
+
+
+def verify_append(data, base):
+    if data["assets"][:len(base)] != base:
+        raise ValueError("Existing releases are immutable")
+    for i, record in enumerate(data["assets"]):
+        check_release(record)
+        if record["status"] != "published":
+            raise ValueError("Only published entries belong in releases.json")
+        unique_asset(record, data["assets"][:i])
+        if i >= len(base):
+            verify_download(record)
+
+
+def main():
+    import argparse
+    from lookup import releases, validate
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    verify = commands.add_parser("verify")
+    verify.add_argument("base", type=Path, help="Base branch releases.json")
+    for name in ("prepare", "record"):
+        command = commands.add_parser(name)
+        command.add_argument("manifest", type=Path)
+        command.add_argument("stage", type=Path)
+        command.add_argument("repository")
+        command.add_argument("directory", type=Path, help="A new directory for the reviewed asset")
+    args = parser.parse_args()
+    data = releases()
+    if args.command == "verify":
+        verify_append(data, releases(args.base)["assets"])
+        return
+    reviewed = json.loads(args.manifest.read_text())
+    evidence = json.loads((args.stage / "build.json").read_text())
+    validate(evidence)
+    for key in ("package", "version", "source", "revision", "source_url", "source_sha256",
+                "authors", "license", "patch_authors", "builder", "redistribution_approved",
+                "reviewer", "redistribution_terms", "justification", "os", "arch", "distro",
+                "r_patch", "bioc"):
+        if reviewed[key] != evidence[key]:
+            raise ValueError(f"Review and stage disagree on {key}")
+    record = candidate(args.stage, args.repository, args.directory)
+    check_release(record)
+    unique_asset(record, data["assets"])
+    if args.command == "record":
+        verify_download(record)
+        record["status"] = "published"
+        data["assets"].append(record)
+        pending = Path("releases.json.new")
+        with pending.open("x") as stream:
+            json.dump(data, stream, indent=2)
+            stream.write("\n")
+        pending.replace("releases.json")
+    (args.directory / "verified.json").write_text(json.dumps(record, indent=2) + "\n")
+    print(json.dumps(record))
+
+
+if __name__ == "__main__":
+    main()
+

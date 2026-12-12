@@ -11,6 +11,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:releases.json" > "$RUNNER_TEMP/base.json" || echo '{"schema":1,"assets":[]}' > "$RUNNER_TEMP/base.json"
+          python3 promotion.py verify "$RUNNER_TEMP/base.json"
+      - run: python3 monthly.py
       - run: python3 triage.py | tee triage.jsonl
         shell: bash
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -25,6 +33,19 @@ jobs:
           persist-credentials: false
       - name: Build, reinstall and probe an offline C fixture
         run: |
-          docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP:/output" -w /producer \
-            docker.io/rocker/r-ver:4.5.3@sha256:f5a72ffeea7ed592b2a5990f87101beef8ef3cae0e4ff7327088e80368f0aef9 \
-            python3 fixture.py /output/review
+          mkdir -p "$RUNNER_TEMP/fixture"
+          docker build --tag local-builder - <<'EOF'
+          FROM docker.io/rocker/r-ver:4.5.3@sha256:f5a72ffeea7ed592b2a5990f87101beef8ef3cae0e4ff7327088e80368f0aef9
+          RUN apt-get update && apt-get install -y --no-install-recommends python3
+          EOF
+          docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/fixture:/output" \
+            -w /producer local-builder python3 fixture.py /output/review
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: SATVILab/devcontainers
+          ref: 3a95885bbd529ee824baf26ee3300188e6f579b2
+          path: consumer
+          persist-credentials: false
+      - name: Exercise the normal image consumer
+        working-directory: consumer
+        run: bash approved-binaries/check.sh "$RUNNER_TEMP/fixture/review"

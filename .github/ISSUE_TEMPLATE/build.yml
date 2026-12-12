@@ -1,0 +1,25 @@
+name: Request one exact binary
+description: One package, source and image target per review
+title: 'Review binary for '
+body:
+  - type: input
+    id: pin
+    attributes:
+      label: Package, version and origin
+      placeholder: CytoML 2.18.3 Bioconductor, CRAN or owner/repo@40-character-commit
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: R patch, Bioconductor release or plain, distro, OS and architecture
+      placeholder: 4.4.2 3.20 noble Linux x86_64
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public restore log, build cost and expected reuse
+      description: Include lookup.py output. Omit private data, paths and credentials.
+    validations:
+      required: true
