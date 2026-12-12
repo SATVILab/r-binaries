@@ -1,0 +1,23 @@
+name: Review compiled source installs
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['compiled*.py', 'compiled*.tsv', 'compiled-observed.json', '.github/workflows/compiled.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Probe only measured native source installations
+        run: |
+          python3 compiled.py --probe
+          git diff --exit-code -- compiled.csv
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: upstream-observations
+          path: compiled-upstream.json
