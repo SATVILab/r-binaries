@@ -21,6 +21,10 @@ for (p in deps) {
   stopifnot(d["Package"] == p, d["Version"] == records[[p]]$Version,
             file.symlink(path, file.path(lib, p)))
 }
+# renv bootstraps BiocManager if absent from this exact library, even when
+# it is in the ambient site library. Check the L7 pin before going further.
+stopifnot("BiocManager" %in% deps,
+          as.character(packageVersion("BiocManager", lib.loc = lib)) == records$BiocManager$Version)
 lock$Packages <- records[c(pkg, deps)]
 Sys.setenv(RENVVV_PROVIDER_PROFILE = if (cold) "custom" else "none",
            RENVVV_PROVIDER_URLS = if (cold) "file:///stage" else "")
