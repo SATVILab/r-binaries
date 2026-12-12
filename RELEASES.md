@@ -4,15 +4,17 @@
 
 SATVILab/r-binaries is public. The [catalogue](releases.json) is empty.
 Public distribution is authorised for CytoML 2.18.3 on R 4.4.2,
-Bioconductor 3.20 and Ubuntu noble x86_64. **Hold staging and publication**
-until the following conditions are met.
+Bioconductor 3.20 and Ubuntu noble x86_64. Use the [reviewed build](stimgate/approved-CytoML-2.18.3.json).
+The original request is retained unchanged. Run the workflow with upload disabled
+for a diagnostic build. For the approved target, enable upload to retain the
+verified binary, corresponding source and notices together.
 
-- Complete the source and licence review, including RProtoBufLib and its
-  bundled code. Verify notices and corresponding source for all linked code.
-  Record actual clearance in the [manifest](pins-CytoML-2.18.3.json).
-- Verify that staging delivers the [required source files](#corresponding-source-for-agpl-30-only-builds)
-  alongside the reviewed binary. Public Actions artifacts can be downloaded
-  before a release is published.
+RProtoBufLib 2.18.0 declares BSD_3_clause. Its accompanying agreement names
+Cytolib in Exhibit A. The exact cytolib 2.18.2 source declares AGPL-3.0-only
+after the [upstream licence change](https://github.com/RGLab/cytolib/commit/80822f4ab3e2e86c7d65ab326cfb93e5708f6159).
+Preserve both original notices and the protocol sources. Exclude the prebuilt
+dependency shared library. Reassess any change to these source archives.
+
 - Configure an independent required reviewer for the protected
   `approved-binary-publication` environment. Review the new build and digest
   there before publishing.

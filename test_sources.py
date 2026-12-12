@@ -60,3 +60,24 @@ class SourceReview(unittest.TestCase):
                              f"{sha}  {path.name}\n")
             with tarfile.open(path) as tar:
                 self.assertEqual(sources.member(tar, "CytoML-2.18.3/notice"), b"second")
+
+class ProtocolSources(unittest.TestCase):
+    def test_sources_and_notices_without_dependency_binary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "inputs.tar"
+            with tarfile.open(path, "w") as tar:
+                for name in ("LICENSE", "inst/include/GatingSet.proto", "inst/include/cytolib/GatingSet.pb.h",
+                             "inst/include/generate_pb_code.sh", "src/GatingSet_pb_lib/GatingSet.pb.cc",
+                             "src/GatingSet_pb_lib/libGatingSet.pb.so"):
+                    entry = tarfile.TarInfo("RProtoBufLib/" + name)
+                    data = b"Cytolib C++ library and associated R package" if name == "LICENSE" else b"test"
+                    entry.size = len(data)
+                    tar.addfile(entry, io.BytesIO(data))
+            with tarfile.open(path) as tar:
+                files = {}
+                sources.protocol_sources(tar, {"License": "BSD_3_clause"}, files)
+                self.assertNotIn("source/" + sources.OMIT, files)
+                self.assertIn("notices/RProtoBufLib/LICENSE", files)
+                self.assertIn("source/RProtoBufLib/inst/include/GatingSet.proto", files)
+                with self.assertRaisesRegex(ValueError, "terms"):
+                    sources.protocol_sources(tar, {"License": "changed"}, {})
