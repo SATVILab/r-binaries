@@ -1,9 +1,10 @@
 """Prepare a target-specific release asset, then index its public bytes."""
 import json
+import os
 import re
 import shutil
 import tarfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from stage import sha256
 
@@ -12,6 +13,36 @@ def asset_name(record):
     release = "Bioc" + record["bioc"] if record["bioc"] else "plain"
     return ("{package}_{version}-{os}-{distro}-{arch}-R{r_patch}-".format(**record)
             + release + ".tar.gz")
+
+
+def verify_binary(binary, record):
+    with tarfile.open(binary, "r:gz") as tar:
+        seen = set()
+        for member in tar:
+            path = PurePosixPath(member.name)
+            if (not path.parts or path.parts[0] != record["package"] or ".." in path.parts
+                    or path in seen or not (member.isfile() or member.isdir())):
+                raise ValueError("Unexpected archive contents")
+            seen.add(path)
+        desc = tar.getmember(record["package"] + "/DESCRIPTION")
+        if desc.size > 1024 * 1024 or not desc.isfile():
+            raise ValueError("Wrong DESCRIPTION")
+        raw = tar.extractfile(desc).read().decode()
+    fields = dict(re.findall(r"^([\w.-]+): (.*)$", raw, re.M))
+    expected = {"Package": record["package"], "Version": record["version"],
+                "X-Binary-Source": record["source"], "X-Binary-Revision": record["revision"],
+                "X-Binary-Source-SHA256": record["source_sha256"]}
+    if "@" in record["source"]:
+        owner, repo = record["source"].split("@")[0].split("/")
+        expected.update(RemoteUsername=owner, RemoteRepo=repo, RemoteType="github",
+                        RemoteSha=record["revision"])
+    built = fields.get("Built", "").split(";")
+    if (not expected.items() <= fields.items() or len(built) != 4
+            or built[0] != "R " + record["r_patch"] or built[-1].strip() != "unix"
+            or not (re.fullmatch(r"x86_64-[^;]*linux-gnu", built[1].strip())
+                    or (not built[1].strip() and fields.get("NeedsCompilation") != "yes"
+                        and not any(p.suffix == ".so" for p in seen)))):
+        raise ValueError("Archive does not match the staged source/target")
 
 
 def candidate(stage, repository, destination):
@@ -23,15 +54,7 @@ def candidate(stage, repository, destination):
     binary = (stage / record["path"]).resolve()
     if not binary.is_relative_to(stage.resolve()) or sha256(binary) != record["sha256"]:
         raise ValueError("Wrong staged archive or digest")
-    with tarfile.open(binary, "r:gz") as tar:
-        raw = tar.extractfile(record["package"] + "/DESCRIPTION").read().decode()
-    fields = dict(re.findall(r"^([\w.-]+): (.*)$", raw, re.M))
-    expected = {"Package": record["package"], "Version": record["version"],
-                "X-Binary-Source": record["source"], "X-Binary-Revision": record["revision"],
-                "X-Binary-Source-SHA256": record["source_sha256"]}
-    if not expected.items() <= fields.items() or not fields.get("Built", "").startswith(
-            "R " + record["r_patch"] + ";"):
-        raise ValueError("Archive does not match the staged source/target")
+    verify_binary(binary, record)
     name = asset_name(record)
     tag = record["package"] + "-" + record["version"]
     destination.mkdir()
@@ -80,6 +103,7 @@ def verify_download(record):
                         "--output", str(archive), record["url"]], check=True)
         if sha256(archive) != record["sha256"] or archive.stat().st_size != record["bytes"]:
             raise ValueError("Public bytes do not match the reviewed archive")
+        verify_binary(archive, record)
 
 
 def verify_append(data, base):
@@ -110,6 +134,10 @@ def main():
     args = parser.parse_args()
     data = releases()
     if args.command == "verify":
+        repo = os.getenv("GITHUB_REPOSITORY")
+        if repo and any(not a["url"].startswith(f"https://github.com/{repo}/releases/download/")
+                        for a in data["assets"]):
+            raise ValueError("Publish the index in the repository owning the releases")
         verify_append(data, releases(args.base)["assets"])
         return
     if args.command == "record":

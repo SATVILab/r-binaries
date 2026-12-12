@@ -3,6 +3,7 @@ import contextlib
 import csv
 import io
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -16,6 +17,7 @@ from unittest.mock import patch
 import lookup
 import monthly
 import promotion
+import publish
 import stage
 
 
@@ -105,6 +107,17 @@ License: CC0
                     patch("lookup.index", return_value={("other", "1"): {}}), \
                     patch("lookup.inspect", return_value={"status": 404}):
                 stage.build(req.copy(), source, stage_dir)
+            revision = "f" * 40
+            git = dict(req, source="example/testasset@" + revision, revision=revision,
+                       source_url="https://codeload.github.com/example/testasset/tar.gz/" + revision)
+            with patch("stage.read_requests", return_value=[git]), \
+                    patch("lookup.index", return_value={("other", "1"): {}}):
+                stage.build(git.copy(), source, root / "git")
+            git_asset = promotion.candidate(root / "git", "example/fixture", root / "git-out")
+            promotion.check_release(git_asset)
+            with self.assertRaisesRegex(ValueError, "Archive"):
+                promotion.verify_binary(root / "git-out" / promotion.asset_name(git_asset),
+                                        dict(git_asset, revision="a" * 40))
             output = root / "proposal"
             args = [str(manifest), str(stage_dir), "example/fixture"]
             with patch.object(sys, "argv", ["promotion.py", "prepare", *args, str(output)]), \
@@ -129,3 +142,43 @@ License: CC0
                 promotion.check_release(dict(record, fixture=True))
             with self.assertRaisesRegex(ValueError, "revision"):
                 promotion.check_release(dict(record, revision="wrong"))
+            # This is an isolated simulation. No token or real release endpoint.
+            tag = "testasset-1.0"
+            existing = {tag: dict(immutable=True, assets=[dict(name="other-target.tar.gz")])}
+            with patch("publish.github", return_value={"visibility": "private"}), \
+                    patch("subprocess.run") as command:
+                with self.assertRaisesRegex(ValueError, "Public"):
+                    publish.upload(output, "example/fixture", record["sha256"], [])
+                command.assert_not_called()
+            with patch("publish.github", return_value={"visibility": "public"}), \
+                    patch("subprocess.check_output") as api, patch("subprocess.run") as cli:
+                api.return_value = json.dumps([[dict(tag_name=tag, **existing[tag])]])
+                cli.side_effect = lambda cmd, **kw: (
+                    shutil.copyfile(archive, cmd[-2]) if cmd[0] == "curl" else None)
+                with self.assertRaisesRegex(ValueError, "approved"):
+                    publish.upload(output, "example/fixture", "0" * 64, [])
+                cli.assert_not_called()
+                receipt = publish.upload(output, "example/fixture", record["sha256"], [])
+                self.assertEqual(cli.call_args_list[0].args[0][:4],
+                                 ["gh", "release", "create", tag + "-r2"])
+                self.assertIn("/testasset-1.0-r2/", receipt["url"])
+                self.assertEqual(receipt["status"], "published")
+                existing[tag]["immutable"] = False
+                self.assertEqual(publish.choose_tag(record, existing), tag)
+                existing[tag]["assets"].append(dict(name=archive.name))
+                with self.assertRaisesRegex(ValueError, "Existing"):
+                    publish.choose_tag(record, existing)
+                # The index operation receives no manifest or staged tree.
+                path = root / "receipt.json"
+                path.write_text(json.dumps(receipt))
+                current = Path.cwd()
+                try:
+                    os.chdir(root)
+                    Path("releases.json").write_text('{"schema":1,"assets":[]}')
+                    with patch.object(sys, "argv", ["promotion.py", "record", str(path)]):
+                        promotion.main()
+                        self.assertEqual(lookup.releases()["assets"], [receipt])
+                        with self.assertRaisesRegex(ValueError, "replaced"):
+                            promotion.main()
+                finally:
+                    os.chdir(current)

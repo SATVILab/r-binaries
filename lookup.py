@@ -8,7 +8,7 @@ from catalogue import DISTRO, assess, index, providers
 from pins import audit, inspect
 
 TARGET = ("package", "version", "source", "r_patch", "bioc", "os", "distro", "arch")
-GIT = re.compile(r"([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)@([0-9a-f]{40})")
+GIT = re.compile(r"([a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+)@([0-9a-f]{40})")
 
 
 def validate(req):
@@ -18,7 +18,8 @@ def validate(req):
             raise ValueError(f"Invalid {key}")
     if req["os"] != "linux" or req["arch"] != "x86_64":
         raise ValueError("Only Linux x86_64 release assets are supported")
-    if req["source"] not in ("CRAN", "Bioconductor") and not GIT.fullmatch(req["source"]):
+    if req["source"] not in ("CRAN", "Bioconductor") and (
+            not GIT.fullmatch(req["source"]) or re.search(r"/[.]{1,2}@", req["source"])):
         raise ValueError("Use CRAN, Bioconductor or owner/repo@fullsha")
     if req["bioc"] is not None:
         series = {"3.16": "4.2", "3.20": "4.4", "3.24": "4.6"}

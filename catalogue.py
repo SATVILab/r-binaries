@@ -135,7 +135,7 @@ def survey(requests):
 
 def read_requests(path):
     with open(path) as f:
-        return [dict({k: v for k, v in row.items() if v is not None},
+        return [dict({k: v for k, v in row.items() if v or k == "bioc"},
                      r=".".join(row["r_patch"].split(".")[:2]))
                 for row in csv.DictReader(f)]
 

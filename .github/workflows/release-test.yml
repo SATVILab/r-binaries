@@ -16,7 +16,12 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git show "$BASE:releases.json" > "$RUNNER_TEMP/base.json" || echo '{"schema":1,"assets":[]}' > "$RUNNER_TEMP/base.json"
+          git cat-file -e "$BASE"
+          if git cat-file -e "$BASE:releases.json"; then
+            git show "$BASE:releases.json" > "$RUNNER_TEMP/base.json"
+          else
+            echo '{"schema":1,"assets":[]}' > "$RUNNER_TEMP/base.json"
+          fi
           python3 promotion.py verify "$RUNNER_TEMP/base.json"
       - run: python3 monthly.py
       - run: python3 triage.py | tee triage.jsonl
@@ -31,8 +36,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Test a separate provisional release with mocked public downloads
-        run: python3 -m unittest test_selection
       - name: Build, reinstall and probe an offline C fixture
         run: |
           mkdir -p "$RUNNER_TEMP/fixture"
@@ -42,6 +45,8 @@ jobs:
           EOF
           docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/fixture:/output" \
             -w /producer local-builder python3 fixture.py /output/review
+      - name: Test provisional CRAN and Git releases with simulated public downloads
+        run: docker run --rm --network none -v "$PWD:/producer:ro" -w /producer local-builder python3 -m unittest -v test_selection
       - name: Add a second target to an immutable fixture release
         run: |
           mkdir -p "$RUNNER_TEMP/second"

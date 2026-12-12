@@ -28,7 +28,7 @@ jobs:
           image=$(jq -er '.builder | select(test("^[A-Za-z0-9_./:-]+@sha256:[0-9a-f]{64}$"))' "$MANIFEST")
           url=$(jq -er '.source_url | select(startswith("https://"))' "$MANIFEST")
           mkdir input output
-          cp *.py *.R *.csv pins.json releases.json input/
+          cp -- *.py *.R *.csv pins.json releases.json input/
           cp -- "$MANIFEST" input/reviewed.json
           curl -qfsSL --proto '=https' --max-time 300 "$url" -o input/source.tar.gz
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \

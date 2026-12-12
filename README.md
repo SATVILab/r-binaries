@@ -2,22 +2,25 @@
 
 Look up exact versions in the [coverage table](COVERAGE.md) or [machine-readable catalogue](catalogue.json). Prefer the official Bioconductor repositories and existing R-universe builds. This repository stages missing binaries for review. **No additional public download endpoint or release is active.**
 
+See the [maintainer walkthrough](RELEASES.md) for a one-target request, live lookup, offline test, protected publication and receipt-based indexing. The empty [release index](releases.json) is separate from the upstream survey.
+
 ## Quickstart
 
 Use the R series, Bioconductor release and system dependencies appropriate to your lockfile. This example needs the provider and policy APIs in [renvvv #91](https://github.com/MiguelRodo/renvvv/issues/91) and [#92](https://github.com/MiguelRodo/renvvv/issues/92). Run the same R code natively or inside a [compatible image](https://github.com/SATVILab/devcontainers).
 
 ```r
-Sys.setenv(RENVVV_PROVIDER_PROFILE = "satvi")
+Sys.setenv(RENVVV_PROVIDER_PROFILE = "custom",
+           RENVVV_PROVIDER_URLS = "https://satvilab.r-universe.dev")
 renvvv::renvvv_providers()$providers
 result <- renvvv::renvvv_restore(binary_policy = "exact_or_newer", details = TRUE)
 result$packages
 ```
 
-The SATVI profile adds `https://satvilab.r-universe.dev`. Development startup can accept newer compatible versions. Review all deviations, missing packages and failures. For an archival run use a clean library, the locked R and Bioconductor versions, and `renv::restore(prompt = FALSE)` or explicitly select `binary_policy = "exact"` and check every result. Keep Git pins. Never snapshot just to make a failed restore appear complete.
+This configuration adds `https://satvilab.r-universe.dev`. Development startup can accept newer compatible versions. Review all deviations, missing packages and failures. For an archival run use a clean library, the locked R and Bioconductor versions, and `renv::restore(prompt = FALSE)` or explicitly select `binary_policy = "exact"` and check every result. Keep Git pins. Never snapshot just to make a failed restore appear complete.
 
 * Native R and WSL can use the same variables in the user's environment. WSL needs Linux binaries.
-* Docker and Codespaces can set `"remoteEnv": {"RENVVV_PROVIDER_PROFILE": "satvi"}` in the project's one devcontainer.json. Reuse the existing [renv-cache Feature](https://github.com/MiguelRodo/DevContainerFeatures/tree/main/src/renv-cache).
-* HPC can pass `APPTAINERENV_RENVVV_PROVIDER_PROFILE=satvi` to [apptainermjr](https://github.com/MiguelRodo/apptainermjr) and place its writable runtime on persistent scratch.
+* Docker and Codespaces can set `"remoteEnv": {"RENVVV_PROVIDER_PROFILE": "custom", "RENVVV_PROVIDER_URLS": "https://satvilab.r-universe.dev"}` in the project's one devcontainer.json. Reuse the existing [renv-cache Feature](https://github.com/MiguelRodo/DevContainerFeatures/tree/main/src/renv-cache).
+* HPC can pass `APPTAINERENV_RENVVV_PROVIDER_PROFILE=custom` and `APPTAINERENV_RENVVV_PROVIDER_URLS=https://satvilab.r-universe.dev` to [apptainermjr](https://github.com/MiguelRodo/apptainermjr) and place its writable runtime on persistent scratch.
 * To move institutions, set `RENVVV_PROVIDER_PROFILE=custom` and `RENVVV_PROVIDER_URLS=https://mirror.example.org/repo` (comma-separated trusted repository roots). For no extra providers use `none` and unset the URL variable. Remove any separately configured personal or SATVI repositories from startup settings. A lock explicitly depending on a private source still needs the pinned package or an authenticated cache.
 
 ## Historical cytometry pins
@@ -37,7 +40,7 @@ Run `python3 pins.py` with Python 3.10+ and curl to refresh metadata using [immu
 
 ## Coverage
 
-[Demand](demand.csv) counts matching lockfiles from [CompACSCyTOFTCells](https://github.com/SATVILab/CompACSCyTOFTCells/tree/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv) (five compatible profiles) and [Comp24StimGate](https://github.com/SATVILab/Comp24StimGate/blob/3c8376fbd7abbc45b0d2cf5c6debb70652140952/renv.lock). The report profile declared Bioconductor 3.15 while pinning BiocVersion 3.16.0 and was excluded. Repeated versions across profiles count separately. [Current targets](current.csv) have zero observed locks. These use the 3.24 source index, COMPASS 1.52.0 as an unverified branch target, and candidates in the [SATVI registry review](https://github.com/SATVILab/SATVILab.r-universe.dev/pull/2).
+[Demand](demand.csv) counts matching lockfiles from [CompACSCyTOFTCells](https://github.com/SATVILab/CompACSCyTOFTCells/tree/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv) (five compatible profiles) and [Comp24StimGate](https://github.com/SATVILab/Comp24StimGate/blob/3c8376fbd7abbc45b0d2cf5c6debb70652140952/renv.lock). The report profile declared Bioconductor 3.15 while pinning BiocVersion 3.16.0 and was excluded. Repeated versions across profiles count separately. [Current targets](current.csv) include one additional explicit StimGate Linux igraph pin. The remaining targets have zero observed locks and use the 3.24 source index, COMPASS 1.52.0 as an unverified branch target, and candidates in the [SATVI registry review](https://github.com/SATVILab/SATVILab.r-universe.dev/pull/2).
 
 * **Indexed** means a matching binary index entry. Windows and macOS use platform-specific paths. Linux requires a matching Built field and architecture. R-universe Bioconductor entries also require the release marker. Verify the archive, dependencies, ABI and namespace before use.
 * **Review** means the version alone cannot prove identity or architecture. A matching package name cannot satisfy an unrelated Git pin.
@@ -50,10 +53,10 @@ With Python 3.10+ and curl, run `python3 catalogue.py path/to/renv.lock ... > ne
 
 [Open a request](https://github.com/SATVILab/r-binaries/issues/new) with the public source revision, version, OS and architecture, R patch, Bioconductor release, index evidence, cost of compilation and expected reuse. Omit private lockfiles and credentials. Check the [registry](https://github.com/SATVILab/SATVILab.r-universe.dev) first. Include FlowSOM and ConsensusClusterPlus from upstream when possible.
 
-1. Review the source archive and checksum independently. Audit all bundled code, licences, notices, source provision obligations and patch history. Preserve attribution and document statistical changes separately. Submit a manifest based on [the local test record](example.json) in a PR. Set the requested tuple to one in the inventory. Record the reviewer, redistribution terms, actual builder and explicit approval. The example has no approval.
+1. Review the source archive and checksum independently. Audit all bundled code, licences, notices, source provision obligations and patch history. Preserve attribution and document statistical changes separately. Submit a manifest based on [the local test record](example.json) in a PR. Set the requested tuple to one in the inventory. Record the reviewer, redistribution terms, actual builder image pinned by SHA256 digest and explicit approval. The example has no approval.
 2. Use a clean, disposable target host with R, BiocVersion and pinned dependencies installed. Source builds execute code. From this checkout run `python3 stage.py reviewed.json package.tar.gz new-folder`. It checks the source hash and reruns index discovery, refusing duplicate, unknown and ambiguous results. Approval in the manifest is a reviewer attestation, not an automated legal determination.
 3. The tool checks R and Bioconductor, builds and installs the binary in a fresh library, loads the namespace, and writes PACKAGES, PACKAGES.gz, PACKAGES.rds and build.json under the new root. Failure during build emits a failed record on stderr. Each root is immutable and scoped to the target tuple. Keep the full corresponding source, notices and patches with the review. Test representative analyses before requesting separate release approval. Nothing uploads automatically.
-4. To try a staged root, set the custom profile above with a `file:///absolute/path/to/new-folder` URL. Use the identical host ABI and target versions. A Git-origin archive is for explicit testing and cannot stand in for an automatic restore of a Git pin.
+4. To try a staged root, set the custom profile above with a `file:///absolute/path/to/new-folder` URL. Use the identical host ABI and target versions. For a Git pin require the full commit and matching repository before using the [approved catalogue](RELEASES.md).
 
 ## Verification
 
