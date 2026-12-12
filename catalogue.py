@@ -47,6 +47,7 @@ def index(url):
         data = gzip.decompress(raw).decode()
         records = {}
         for entry in re.split(r"\n\s*\n", data.strip()):
+            entry = re.sub(r"\n[ \t]+", " ", entry)
             fields = dict(re.findall(r"^([\w.]+): (.*)$", entry, re.M))
             if "Version" not in fields or "Package" not in fields:
                 return None
@@ -107,6 +108,9 @@ def assess(req, platform, indexes):
 
 
 def survey(requests):
+    # Additional single-target requests need no platform cross-product.
+    selected = [req for req in requests if req.get("os")]
+    requests = [req for req in requests if not req.get("os")]
     urls = {(req["r"], req["bioc"], platform): providers(req["r"], req["bioc"], platform)
             for req in requests for platform in PLATFORMS}
     unique = sorted({u for group in urls.values() for u in group})
@@ -120,13 +124,19 @@ def survey(requests):
             os, arch = platform.split("-")
             rows.append(dict(**req, os=os, arch=arch,
                              distro=DISTRO[req["bioc"]] if os == "linux" else "", **result))
+    if selected:
+        from lookup import check
+        for req in selected:
+            live = check(dict(req, bioc=req["bioc"] or None))
+            rows.append({**live, **req})
     return dict(utc=datetime.now(timezone.utc).isoformat(),
                 indexes={u: len(records or {}) for u, records in indexes.items()}, rows=rows)
 
 
 def read_requests(path):
     with open(path) as f:
-        return [dict(row, r=".".join(row["r_patch"].split(".")[:2]))
+        return [dict({k: v for k, v in row.items() if v is not None},
+                     r=".".join(row["r_patch"].split(".")[:2]))
                 for row in csv.DictReader(f)]
 
 
@@ -138,8 +148,13 @@ def report(data):
     for row in data["rows"]:
         key = tuple(row[k] for k in ("r", "bioc", "os", "arch"))
         counts[key, row["outcome"]] += 1
+    outcomes = ["indexed", "review", "unknown", "gap"]
+    if any(key[1] == "published" for key in counts):
+        outcomes.append("published")
+        lines[4] += " Published |"
+        lines[5] += "---:|"
     for key in sorted(set(k for k, _ in counts)):
-        totals = [str(counts[key, x]) for x in ("indexed", "review", "unknown", "gap")]
+        totals = [str(counts[key, x]) for x in outcomes]
         lines.append("| " + " | ".join([*key, *totals]) + " |")
     return "\n".join(lines) + "\n"
 

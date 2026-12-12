@@ -1,0 +1,131 @@
+"""Offline selection, preparation and append-only publication checks."""
+import contextlib
+import csv
+import io
+import json
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import lookup
+import monthly
+import promotion
+import stage
+
+
+class Selection(unittest.TestCase):
+    def setUp(self):
+        with open("keep-latest.csv") as stream:
+            self.request = next(csv.DictReader(stream))
+        self.pin = dict(self.request, version="2.26.0")
+
+    def test_prior_release(self):
+        asset = dict(self.pin, status="published", url="fixture", sha256="a" * 64)
+        with patch("lookup.releases", return_value=dict(assets=[asset])), \
+                patch("lookup.index", return_value=None) as fetch:
+            self.assertEqual(lookup.check(self.pin)["outcome"], "published")
+            fetch.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "unknown"):
+                stage.confirmed_gap(dict(self.pin, r_patch="4.6.1"))
+            with self.assertRaisesRegex(ValueError, "published"):
+                stage.confirmed_gap(self.pin)
+
+    def test_git(self):
+        sha = "a" * 40
+        pin = dict(self.pin, source="org/pkg@" + sha)
+        entry = dict(Version=pin["version"], Built="R 4.6.2; x86_64-pc-linux-gnu; date; unix",
+                     RemoteUrl="https://github.com/org/pkg", RemoteSha="b" * 40)
+        with patch("lookup.index", return_value={("CytoML", "2.26.0"): entry}):
+            self.assertEqual(lookup.check(pin)["outcome"], "review")
+            entry["RemoteSha"] = sha
+            self.assertEqual(lookup.check(pin)["outcome"], "indexed")
+        with self.assertRaisesRegex(ValueError, "Git URL"):
+            stage.validate_source(dict(pin, revision=sha, source_url="https://example.org/pkg"))
+
+    def test_monthly(self):
+        db = {("CytoML", "2.26.1"): {}, ("CytoML", "2.27.1"): {},
+              ("CytoML", "2.26.2"): {"Depends": "methods, R (>= 4.7.0)"},
+              ("Other", "3.0.0"): {}}
+        with patch("monthly.index", return_value=db), patch("monthly.check") as lookup_one:
+            monthly.latest(self.request)
+            lookup_one.assert_called_once_with(dict(self.request, version="2.26.1"))
+        with patch("monthly.subprocess.run") as send, patch("monthly.subprocess.check_output") as issues:
+            for outcome in ("unknown", "indexed", "published", "review"):
+                monthly.propose(self.request, dict(outcome=outcome))
+            issues.assert_not_called()
+            issues.return_value = "[]"
+            result = dict(self.pin, outcome="gap")
+            monthly.propose(self.request, result)
+            send.assert_called_once()
+            issues.return_value = json.dumps([{"title": send.call_args.args[0][4]}])
+            monthly.propose(self.request, result)
+            send.assert_called_once()
+
+    @unittest.skipUnless(platform.machine() == "x86_64" and sys.platform == "linux" and
+                         shutil.which("Rscript"), "requires target R")
+    def test_approved_stage(self):
+        # Exercise review, real R CMD INSTALL, archive verification and both
+        # promotion steps. Stub only the inventory, provider and public network.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            package = root / "testasset"
+            (package / "R").mkdir(parents=True)
+            (package / "DESCRIPTION").write_text("""Package: testasset
+Version: 1.0
+Title: Offline Test
+Description: Verify promotion.
+Author: Test
+Maintainer: Test <test@example.org>
+License: CC0
+""")
+            (package / "R/f.R").write_text("f <- function() TRUE\n")
+            (package / "NAMESPACE").write_text("export(f)\n")
+            source = root / "testasset_1.0.tar.gz"
+            with tarfile.open(source, "w:gz", format=tarfile.GNU_FORMAT) as tar:
+                tar.add(package, arcname="testasset")
+            r = subprocess.check_output(["Rscript", "--vanilla", "-e",
+                                         "cat(as.character(getRversion()))"], text=True)
+            req = dict(package="testasset", version="1.0", os="linux", arch="x86_64",
+                       distro=platform.freedesktop_os_release()["VERSION_CODENAME"], bioc=None,
+                       r_patch=r, source="CRAN", revision="1.0", source_sha256=stage.sha256(source),
+                       source_url="https://example.org/testasset_1.0.tar.gz", license="CC0",
+                       authors="Test", reviewer="Test", redistribution_terms="CC0",
+                       redistribution_approved=True, patch_authors=[], justification="unit test",
+                       builder="example.invalid/builder@sha256:" + "b" * 64)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps(req))
+            stage_dir = root / "stage"
+            with patch("stage.read_requests", return_value=[req]), \
+                    patch("lookup.index", return_value={("other", "1"): {}}), \
+                    patch("lookup.inspect", return_value={"status": 404}):
+                stage.build(req.copy(), source, stage_dir)
+            output = root / "proposal"
+            args = [str(manifest), str(stage_dir), "example/fixture"]
+            with patch.object(sys, "argv", ["promotion.py", "prepare", *args, str(output)]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                promotion.main()
+            record = json.loads((output / "verified.json").read_text())
+            self.assertEqual(record["status"], "verified")
+            self.assertEqual(record["checked"]["outcome"], "gap")
+            archive = output / promotion.asset_name(record)
+            with patch("subprocess.run") as download:
+                download.side_effect = lambda cmd, **kw: shutil.copyfile(archive, cmd[-2])
+                promotion.verify_download(record)
+                with self.assertRaisesRegex(ValueError, "Public bytes"):
+                    promotion.verify_download(dict(record, sha256="0" * 64))
+            with self.assertRaisesRegex(ValueError, "immutable"):
+                promotion.verify_append(dict(assets=[]), [record])
+            with self.assertRaisesRegex(ValueError, "replaced"):
+                promotion.unique_asset(record, [record])
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                promotion.check_release(dict(record, redistribution_approved=False))
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                promotion.check_release(dict(record, fixture=True))
+            with self.assertRaisesRegex(ValueError, "revision"):
+                promotion.check_release(dict(record, revision="wrong"))

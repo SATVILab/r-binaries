@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Test a separate provisional release with mocked public downloads
+        run: python3 -m unittest test_selection
       - name: Build, reinstall and probe an offline C fixture
         run: |
           mkdir -p "$RUNNER_TEMP/fixture"
@@ -40,12 +42,24 @@ jobs:
           EOF
           docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/fixture:/output" \
             -w /producer local-builder python3 fixture.py /output/review
+      - name: Add a second target to an immutable fixture release
+        run: |
+          mkdir -p "$RUNNER_TEMP/second"
+          docker build --tag second-builder - <<'EOF'
+          FROM docker.io/rocker/r-ver:4.4.3@sha256:3dae5d2eeddf74f10e0a81fb6b7ae350295e288000304f438b844b2c1e00fe2c
+          RUN apt-get update && apt-get install -y --no-install-recommends python3
+          EOF
+          docker run --rm --network none -v "$PWD:/producer:ro" -v "$RUNNER_TEMP/second:/output" \
+            -v "$RUNNER_TEMP/fixture/review:/first:ro" -w /producer second-builder \
+            python3 fixture.py /output/review --extend /first
+          jq -e --slurpfile old "$RUNNER_TEMP/fixture/review/releases.json" \
+            '.assets[0] == $old[0].assets[0] and (.assets | length) == 2' "$RUNNER_TEMP/second/review/releases.json"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: SATVILab/devcontainers
-          ref: 3a95885bbd529ee824baf26ee3300188e6f579b2
+          ref: 8bdc2b9bcea0e8b68a5a2c33faaf7edc3a14ad63
           path: consumer
           persist-credentials: false
       - name: Exercise the normal image consumer
         working-directory: consumer
-        run: bash approved-binaries/check.sh "$RUNNER_TEMP/fixture/review"
+        run: bash approved-binaries/check.sh "$RUNNER_TEMP/second/review"

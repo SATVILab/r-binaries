@@ -1,4 +1,4 @@
-r_patch,bioc,package,version,source,locks
+r_patch,bioc,package,version,source,locks,os,distro,arch
 4.6.2,3.24,Biobase,2.74.1,Bioconductor,0
 4.6.2,3.24,COMPASS,1.52.0,Bioconductor,0
 4.6.2,3.24,ConsensusClusterPlus,1.78.0,Bioconductor,0
@@ -21,3 +21,4 @@ r_patch,bioc,package,version,source,locks
 4.6.2,3.24,MIMOSA2,0.99.0.900,RGLab/MIMOSA2@7d341920f84e86ba2b822aff1b2d101fe354c5ac,0
 4.6.2,3.24,faust,0.6.0,SATVILab/faust@ece7bc5a4fecaa20976a036a4f7193584da2af48,0
 4.6.2,3.24,scamp,0.5.0,RGLab/scamp@ef0a40b911c42b9bb5d98969d7e8da0fd9e79224,0
+4.4.2,3.20,igraph,2.2.1,CRAN,1,linux,noble,x86_64

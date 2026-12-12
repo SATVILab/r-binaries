@@ -1,4 +1,5 @@
 """Read only the three nominated slow builds from the measured StimGate lock."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,7 +10,6 @@ from pins import get
 def triage():
     lock = json.loads(Path("pins.json").read_text())["locks"]["L7"]
     raw, status = get(lock["url"])
-    import hashlib
     if status != 200 or hashlib.sha256(raw).hexdigest() != lock["sha256"]:
         raise ValueError("Expected immutable StimGate lock")
     data = json.loads(raw)

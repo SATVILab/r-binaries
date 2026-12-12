@@ -40,14 +40,16 @@ def candidate(stage, repository, destination):
                   status="verified")
     return record
 
+
 def check_release(record):
-    from lookup import validate
+    from lookup import validate, same
     from stage import validate_source
     validate(record)
     validate_source(record)
     tag = record["package"] + "-" + record["version"]
     if not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/"
-                        + re.escape(tag + "/" + asset_name(record)), record["url"]):
+                        + re.escape(tag) + r"(?:-r(?:[2-9]|[1-9][0-9]+))?/"
+                        + re.escape(asset_name(record)), record["url"]):
         raise ValueError("Unexpected release URL")
     for field in ("authors", "reviewer", "license", "redistribution_terms", "justification"):
         if not isinstance(record.get(field), str) or not record[field].strip():
@@ -57,7 +59,7 @@ def check_release(record):
             or not isinstance(record["patch_authors"], list)
             or not re.fullmatch(r"[a-zA-Z0-9._/:+-]+@sha256:[0-9a-f]{64}", record["builder"])
             or not all(re.fullmatch("[a-f0-9]{64}", record[k]) for k in ("source_sha256", "sha256"))
-            or record["checked"]["outcome"] != "gap"):
+            or record["checked"]["outcome"] != "gap" or not same(record, record["checked"])):
         raise ValueError("Incomplete or unapproved release")
 
 
@@ -99,16 +101,28 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("base", type=Path, help="Base branch releases.json")
-    for name in ("prepare", "record"):
-        command = commands.add_parser(name)
-        command.add_argument("manifest", type=Path)
-        command.add_argument("stage", type=Path)
-        command.add_argument("repository")
-        command.add_argument("directory", type=Path, help="A new directory for the reviewed asset")
+    commands.add_parser("record").add_argument("receipt", type=Path)
+    command = commands.add_parser("prepare")
+    command.add_argument("manifest", type=Path)
+    command.add_argument("stage", type=Path)
+    command.add_argument("repository")
+    command.add_argument("directory", type=Path, help="A new directory for the reviewed asset")
     args = parser.parse_args()
     data = releases()
     if args.command == "verify":
         verify_append(data, releases(args.base)["assets"])
+        return
+    if args.command == "record":
+        # Consume exactly the verified publication receipt, with no mutable
+        # manifest or staging directory in the indexing step.
+        record = json.loads(args.receipt.read_text())
+        updated = dict(schema=1, assets=[*data["assets"], record])
+        verify_append(updated, data["assets"])
+        pending = Path("releases.json.new")
+        with pending.open("x") as stream:
+            json.dump(updated, stream, indent=2)
+            stream.write("\n")
+        pending.replace("releases.json")
         return
     reviewed = json.loads(args.manifest.read_text())
     evidence = json.loads((args.stage / "build.json").read_text())
@@ -122,19 +136,9 @@ def main():
     record = candidate(args.stage, args.repository, args.directory)
     check_release(record)
     unique_asset(record, data["assets"])
-    if args.command == "record":
-        verify_download(record)
-        record["status"] = "published"
-        data["assets"].append(record)
-        pending = Path("releases.json.new")
-        with pending.open("x") as stream:
-            json.dump(data, stream, indent=2)
-            stream.write("\n")
-        pending.replace("releases.json")
     (args.directory / "verified.json").write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record))
 
 
 if __name__ == "__main__":
     main()
-

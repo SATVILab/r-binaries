@@ -73,11 +73,12 @@ class Survey(unittest.TestCase):
     def test_generated(self):
         data = json.loads(Path("catalogue.json").read_text())
         refs = catalogue.read_requests("demand.csv") + catalogue.read_requests("current.csv")
-        self.assertEqual(len(data["rows"]), len(refs) * len(catalogue.PLATFORMS))
+        self.assertEqual(len(data["rows"]), sum(1 if ref.get("os") else len(catalogue.PLATFORMS) for ref in refs))
         self.assertEqual(catalogue.report(data), Path("COVERAGE.md").read_text())
         for ref in refs:
-            self.assertIn(ref["package"], catalogue.TARGETS)
-            self.assertEqual(sum(ref.items() <= row.items() for row in data["rows"]), 4)
+            if not ref.get("os"):
+                self.assertIn(ref["package"], catalogue.TARGETS)
+            self.assertEqual(sum(ref.items() <= row.items() for row in data["rows"]), 1 if ref.get("os") else 4)
 
 
 if __name__ == "__main__":

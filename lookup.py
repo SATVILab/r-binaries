@@ -21,7 +21,9 @@ def validate(req):
     if req["source"] not in ("CRAN", "Bioconductor") and not GIT.fullmatch(req["source"]):
         raise ValueError("Use CRAN, Bioconductor or owner/repo@fullsha")
     if req["bioc"] is not None:
-        if DISTRO.get(req["bioc"]) != req["distro"]:
+        series = {"3.16": "4.2", "3.20": "4.4", "3.24": "4.6"}
+        if (DISTRO.get(req["bioc"]) != req["distro"]
+                or series.get(req["bioc"]) != req["r_patch"].rsplit(".", 1)[0]):
             raise ValueError("Incompatible Bioconductor target")
     elif req["source"] == "Bioconductor":
         raise ValueError("Missing Bioconductor release")
@@ -106,7 +108,7 @@ def check(req):
     if result["outcome"] != "gap":
         return result
     if req["source"] == "Bioconductor":
-        pin = dict(req, r=req["r_patch"], compatible=True)
+        pin = dict({k: req[k] for k in TARGET}, r=req["r_patch"], compatible=True)
         for item in json.loads(Path("pins.json").read_text())["pins"]:
             if item["compatible"] and same(dict(item, r_patch=item["r"]), req):
                 pin = item
@@ -124,9 +126,10 @@ def search(package, stage):
         if row["package"] == package:
             print(json.dumps(dict(row, status="requested")))
     if stage:
-        manifest = json.loads((stage / "build.json").read_text())
+        manifest = json.loads((stage / "verified.json" if (stage / "verified.json").is_file()
+                               else stage / "build.json").read_text())
         if manifest["package"] == package:
-            print(json.dumps(dict(manifest, status="staged")))
+            print(json.dumps(dict(manifest, status=manifest.get("status", "staged"))))
     for asset in releases()["assets"]:
         if asset["package"] == package:
             print(json.dumps(asset))
@@ -145,4 +148,3 @@ if __name__ == "__main__":
                                     distro=distro, os="linux", arch="x86_64")), indent=2))
     else:
         search(args.package, args.stage)
-

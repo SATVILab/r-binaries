@@ -4,13 +4,13 @@ import json
 import platform
 import re
 
-from lookup import GIT, check, validate
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from lookup import GIT, check, validate
 from catalogue import DISTRO, PLATFORMS, assess, index, providers, read_requests
 
 
@@ -26,9 +26,7 @@ def validate_source(request):
     git = GIT.fullmatch(request["source"])
     if git:
         repo, sha = git.groups()
-        if request["revision"] != sha or request["source_url"] not in (
-                f"https://codeload.github.com/{repo}/tar.gz/{sha}",
-                f"https://github.com/{repo}/archive/{sha}.tar.gz"):
+        if request["revision"] != sha or request["source_url"] != f"https://codeload.github.com/{repo}/tar.gz/{sha}":
             raise ValueError("Review exact Git URL and revision")
     elif (request["source"] not in ("CRAN", "Bioconductor")
           or request["revision"] not in (request["version"], request["source_sha256"])
@@ -55,12 +53,13 @@ def review(request, archive):
     validate_source(request)
     refs = read_requests("demand.csv") + read_requests("current.csv")
     for row in refs:
-        if all((row[k] or None) == request[k] for k in fields[:5]):
+        if (all((row[k] or None) == request[k] for k in fields[:5]) and
+                all(not row.get(k) or row[k] == request.get(k) for k in ("os", "distro", "arch"))):
             return row
     raise ValueError("No matching reviewed inventory request")
 
 
-def require_gap(req, target, request=None):
+def require_gap(req, target):
     urls = providers(req["r"], req["bioc"], target)
     indexes = {url: index(url) for url in urls}
     status = assess(req, target, indexes)["outcome"]
