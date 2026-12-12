@@ -81,6 +81,11 @@ def build(request, archive, destination):
             raise ValueError("Wrong Linux distribution")
         request["distro"] = codename
     request["checked"] = require_gap(req, target, request)
+    compile_verified(request, archive, destination)
+
+
+def compile_verified(request, archive, destination):
+    """Build and probe the already reviewed source in a disposable library."""
     request["utc"] = datetime.now(timezone.utc).isoformat()
     request["os_release"] = platform.release()
     request["outcome"] = "failed"
@@ -88,8 +93,9 @@ def build(request, archive, destination):
         staging = Path(temp) / "repo"
         try:
             subprocess.run(["Rscript", "--vanilla", "build.R", str(archive), str(staging),
-                            req["package"], req["version"], request["license"],
-                            req["r_patch"], req["bioc"], req["source"]], check=True)
+                            request["package"], request["version"], request["license"],
+                            request["r_patch"], request["bioc"] or "plain", request["source"],
+                            request["revision"], request["source_sha256"]], check=True)
             binary, = (p for p in staging.rglob("*") if p.name.endswith((".tar.gz", ".zip", ".tgz")))
             request.update(sha256=sha256(binary), bytes=binary.stat().st_size,
                            path=binary.relative_to(staging).as_posix(), outcome="tested")

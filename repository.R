@@ -1,5 +1,5 @@
 # Build one immutable repository snapshot from a reviewed local source archive.
-stage <- function(archive, root, package, version, license, origin = NULL) {
+stage <- function(archive, root, package, version, license, origin = NULL, provenance = NULL) {
   archive <- normalizePath(archive, mustWork = TRUE)
   stopifnot(!file.exists(root))
   work <- tempfile()
@@ -19,6 +19,20 @@ stage <- function(archive, root, package, version, license, origin = NULL) {
   binary <- list.files(pattern = "[.](tar[.]gz|tgz|zip)$", full.names = TRUE)
   stopifnot(length(binary) == 1L)
   binary <- normalizePath(binary)
+  if (!is.null(provenance) && identical(Sys.info()[["sysname"]], "Linux")) {
+    # Annotate the installed copy only. Keep source bytes and all upstream
+    # DESCRIPTION fields intact, including any upstream repository metadata.
+    setwd(build)
+    path <- file.path(package, "DESCRIPTION")
+    stopifnot(!any(names(provenance) %in% colnames(read.dcf(path))))
+    cat(paste(names(provenance), provenance, sep = ": "), file = path,
+        sep = "\n", append = TRUE)
+    meta <- file.path(package, "Meta", "package.rds")
+    info <- readRDS(meta)
+    info$DESCRIPTION <- c(info$DESCRIPTION, provenance)
+    saveRDS(info, meta)
+    utils::tar(binary, package, compression = "gzip", tar = "internal")
+  }
   setwd(old)
   dir.create(root, recursive = TRUE)
   root <- normalizePath(root, winslash = "/")
