@@ -12,6 +12,10 @@ done
 cp "$here/Dockerfile" "$here/build-deps.sh" "$context/"
 cd "$context"
 echo '1fb80e68a0ece1a419625d881ce1032c22d78171ef9a0b4f1f32ed49118c9cb1  restore.R' | sha256sum -c -
+# Loaded namespaces report their canonical directory. Verify that the
+# actual location resolves to the library entry, including cache links.
+echo '41cda5eaec60a866cf2d35761615067f93629d2d2a858e8f0dc500c117265646  validate.R' | sha256sum -c -
+sed -i 's|identical(location, file.path("/opt/cytometry/library", pkg))|identical(normalizePath(location, mustWork = TRUE), normalizePath(file.path("/opt/cytometry/library", pkg), mustWork = TRUE))|' validate.R
 # Keep the upstream dependency and snapshot checks. Drop ONLY the root
 # before planning and verify the separately locked release marker.
 # shellcheck disable=SC2016  # R field expressions are literal.
