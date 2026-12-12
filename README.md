@@ -17,11 +17,12 @@ The [approved release catalogue](releases.json) lists only published assets.
 
 ## How do I request a missing binary?
 
-[Request one exact binary](https://github.com/SATVILab/r-binaries/issues/new?template=build.yml).
-Include the package version and source, Git commit if applicable, R and
-Bioconductor versions, OS, architecture and what happened during installation.
-A public lockfile link and build time help us prioritise. Leave out credentials
-and private data. We check existing providers before building anything.
+[Run the request form](https://github.com/SATVILab/r-binaries/actions/workflows/request.yml)
+or [open an issue](https://github.com/SATVILab/r-binaries/issues/new?template=build.yml).
+For an exact project pin, choose **lock** and enter its package name and lockfile.
+For a new requirement, choose **target** and enter a name, version constraint or
+GitHub repository. [Local commands and examples](REQUEST.md) also cover source
+archives. Leave out credentials and private data. Every new build needs review.
 
 ## How will I install an approved binary?
 

@@ -1,4 +1,24 @@
-# Draft a binary request from a lockfile
+# Request a binary
+
+Choose **Run workflow** in [Request a binary](https://github.com/SATVILab/r-binaries/actions/workflows/request.yml) or use the commands below with Python 3.10+ and curl. The default **lock** mode accepts a package name and requires that exact record. **Target** mode only uses the environment and deliberately ignores recorded package pins. The form accepts public inputs only. Use the CLI for local files.
+
+```sh
+python3 prepare.py CytoML --lock L7
+python3 prepare.py scamp --lock ./renv.lock
+python3 prepare.py bioc::CytoML --target L7
+python3 prepare.py 'igraph<=2.2.1' --target 4.4.2/3.20/noble
+python3 prepare.py igraph@2.2.1 --target L7
+python3 prepare.py RGLab/scamp@master --target L4
+python3 prepare.py ./igraph_2.2.1.tar.gz --target L7
+```
+
+In target mode an unqualified name means CRAN. Use `bioc::` for Bioconductor software. Within an optional inclusive ceiling, prefer the highest approved release for this exact target, then the highest matching upstream binary index candidate, then the current or archived source. A candidate still needs exact checks. This is a request planner, not a dependency solver. It does not search every old binary archive or guarantee an older source builds. Use an exact pin if the selected candidate is unsuitable. Plain R targets look like `4.4.2/plain/noble`.
+
+Public GitHub package repositories can also be given as HTTPS URLs. A branch, tag or default HEAD resolves to one commit before reading the root DESCRIPTION. Subdirectories are unsupported. Local source tarballs must identify CRAN or Bioconductor in Repository. Only use public packages. A manifest requires byte-for-byte equality with the public source. A match in an index alone says nothing about local modifications. Local archives never leave the machine.
+
+Download **request-review** for the evidence and, on a confirmed gap, an unapproved draft. Locally the command prints evidence and uses a new `draft.json` (override with `--output`). Review the source, terms and target, then follow [the staging guide](RELEASES.md). The form cannot publish binaries or change lockfiles.
+
+## Draft a binary request from a lockfile
 
 Use Python 3.10+ and curl from this repository's root. Choose a **public package**. Live lookups disclose the requested package and repository to upstream services. Keep sensitive projects and metadata out of public logs.
 
