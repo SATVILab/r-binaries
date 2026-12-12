@@ -1,5 +1,7 @@
 name: Request a binary
 on:
+  pull_request:
+    paths: ['.github/workflows/request.yml', 'prepare.py', 'request.py']
   workflow_dispatch:
     inputs:
       package:
@@ -28,15 +30,26 @@ jobs:
           persist-credentials: false
       - name: Check providers and source without running package code
         env:
-          SPEC: ${{ inputs.package }}
-          MODE: ${{ inputs.mode }}
-          PROFILE: ${{ inputs.profile }}
+          SPEC: ${{ inputs.package || 'CytoML' }}
+          MODE: ${{ inputs.mode || 'lock' }}
+          PROFILE: ${{ inputs.profile || 'L7' }}
         run: |
           case "$MODE" in lock|target) ;; *) exit 2 ;; esac
           status=0
           python3 prepare.py --public-only "--$MODE=$PROFILE" -- "$SPEC" > evidence.json || status=$?
           test "$status" -le 1
-          jq -r '"Result for " + .checked.package + " " + .checked.version + " — " + .outcome' evidence.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '
+            .checked |
+            "Result for \(.package) \(.version) on R \(.r_patch) / \(.distro) — \(.outcome)",
+            "Source \(.source)",
+            (if .provider then "Check \(.provider)" else empty end),
+            (if .reason then .reason else empty end),
+            (.ppm[]? | select(.metadata.Built and (.issue == null)) |
+                "Posit archive for review — \(.url) (\(.metadata.Built | split(";")[0]))"),
+            (if .outcome == "gap" then "Review draft.json before staging. No redistribution approval granted."
+             elif .outcome == "published" then "Reuse this release."
+             else "No draft. Check evidence.json before considering a new build." end)
+          ' evidence.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: request-review
