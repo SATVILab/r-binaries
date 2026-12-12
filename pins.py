@@ -4,8 +4,7 @@ import io
 import json
 import re
 import tarfile
-import urllib.error
-import urllib.request
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,15 +16,18 @@ HOSTS = {"4.2.3": "3.16", "4.4.2": "3.20"}
 
 
 def get(url):
-    with urllib.request.urlopen(url, timeout=60) as response:
-        return response.read()
+    data = subprocess.check_output(["curl", "-sSL", "--proto", "=https", "--max-time", "90",
+                                    "--retry", "2", "--write-out", "%{http_code}", url])
+    return data[:-3], int(data[-3:])
 
 
 def inventory():
     locks, pins = {}, {}
     for line in Path("pins.tsv").read_text().splitlines():
         label, url = line.split()
-        raw = get(url)
+        raw, status = get(url)
+        if status != 200:
+            raise ValueError(f"{url}: HTTP {status}")
         lock = json.loads(raw)
         r, bioc = lock["R"]["Version"], lock["Bioconductor"]["Version"]
         packages = lock["Packages"]
@@ -62,10 +64,10 @@ def inventory():
 def inspect(pin, url, md5=None):
     result = dict(url=url)
     try:
-        data = get(url)
-    except urllib.error.HTTPError as e:
-        return dict(result, status=e.code)
-    except (OSError, EOFError):
+        data, status = get(url)
+        if status != 200:
+            return dict(result, status=status)
+    except (subprocess.CalledProcessError, OSError):
         return dict(result, status="unreachable")
     result.update(status=200, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     if md5 and hashlib.md5(data).hexdigest() != md5:
@@ -100,10 +102,10 @@ def audit(pin, indexes):
     evidence = {}
     for url in urls:
         db = indexes[url]
-        evidence[url] = None if db is None else db.get(pkg, {}).get("Version", "absent")
+        evidence[url] = None if db is None else sorted(v for name, v in db if name == pkg)
     binary = urls[0]
     file = f"/{pkg}_{version}.tar.gz"
-    entry = (indexes[binary] or {}).get(pkg, {})
+    entry = (indexes[binary] or {}).get((pkg, version), {})
     digest = entry.get("MD5sum") if entry.get("Version") == version else None
     archive = inspect(pin, binary + file, digest)
     row = dict(pin, indexes=evidence, binary=archive)
@@ -114,7 +116,7 @@ def audit(pin, indexes):
         if "issue" not in archive and digest:
             return dict(row, outcome="binary candidate")
     missing = archive["status"] in (404, 410) and all(
-        actual is not None and actual != version for actual in evidence.values())
+        actual is not None and version not in actual for actual in evidence.values())
     source = f"https://bioconductor.org/packages/{bioc}/bioc/src/contrib"
     row["source_archives"] = [inspect(pin, source + file)]
     if row["source_archives"][0]["status"] in (404, 410):
@@ -151,7 +153,7 @@ if __name__ == "__main__":
     locks, pins = inventory()
     urls = sorted({url for r, b in HOSTS.items() for url in providers(r.rsplit(".", 1)[0], b, "linux-x86_64")})
     with ThreadPoolExecutor(max_workers=3) as pool:
-        indexes = dict(zip(urls, pool.map(index, urls)))
+        indexes = dict(zip(urls, pool.map(lambda url: index(url, by_version=True), urls)))
         rows = list(pool.map(lambda p: audit(p, indexes), pins))
     data = dict(utc=datetime.now(timezone.utc).isoformat(), locks=locks, pins=rows)
     Path("pins.json").write_text(json.dumps(data, indent=2) + "\n")

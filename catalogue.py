@@ -40,7 +40,7 @@ def demand(paths):
     return [(*k, counts[k]) for k in sorted(counts)]
 
 
-def index(url):
+def index(url, *, by_version=False):
     try:
         raw = subprocess.check_output(["curl", "-fsSL", "--max-time", "30",
                                        "--proto", "=https", url + "/PACKAGES.gz"])
@@ -50,7 +50,8 @@ def index(url):
             fields = dict(re.findall(r"^([\w.]+): (.*)$", entry, re.M))
             if "Version" not in fields or "Package" not in fields:
                 return None
-            records[fields["Package"]] = fields
+            key = (fields["Package"], fields["Version"]) if by_version else fields["Package"]
+            records[key] = fields
         return records or None
     except (subprocess.CalledProcessError, OSError, EOFError, UnicodeError):
         return None
