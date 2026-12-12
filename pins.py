@@ -107,7 +107,11 @@ def audit(pin, indexes):
     file = f"/{pkg}_{version}.tar.gz"
     entry = (indexes[binary] or {}).get((pkg, version), {})
     digest = entry.get("MD5sum") if entry.get("Version") == version else None
-    archive = inspect(pin, binary + file, digest)
+    filename = entry.get("File", file.lstrip("/"))
+    if not re.fullmatch(r"[a-zA-Z0-9._+-]+[.]tar[.]gz", filename):
+        raise ValueError(f"Unexpected archive name {filename}")
+    archive = inspect(pin, binary + "/" + filename, digest)
+    archive["index_md5"] = digest
     row = dict(pin, indexes=evidence, binary=archive)
     if archive["status"] == 200:
         built = archive.get("metadata", {}).get("Built", "")
@@ -153,7 +157,7 @@ if __name__ == "__main__":
     locks, pins = inventory()
     urls = sorted({url for r, b in HOSTS.items() for url in providers(r.rsplit(".", 1)[0], b, "linux-x86_64")})
     with ThreadPoolExecutor(max_workers=3) as pool:
-        indexes = dict(zip(urls, pool.map(lambda url: index(url, by_version=True), urls)))
+        indexes = dict(zip(urls, pool.map(index, urls)))
         rows = list(pool.map(lambda p: audit(p, indexes), pins))
     data = dict(utc=datetime.now(timezone.utc).isoformat(), locks=locks, pins=rows)
     Path("pins.json").write_text(json.dumps(data, indent=2) + "\n")
