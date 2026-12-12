@@ -2,6 +2,8 @@
 import argparse
 import json
 import subprocess
+import tempfile
+import shutil
 from pathlib import Path
 from urllib.parse import quote
 
@@ -50,6 +52,34 @@ def release_notes(record):
     )
 
 
+def corresponding_source(directory, record):
+    """Require the reviewed bundle for AGPL builds. Never unpack in a write job."""
+    if record["license"] != "AGPL-3.0-only":
+        return {}
+    upstream = directory / "source.tar.gz"
+    bundle = directory / "corresponding-source.tar.gz"
+    digest = directory / "corresponding-source.sha256"
+    if any(p.is_symlink() or not p.is_file() for p in (upstream, bundle, digest)):
+        raise ValueError("Missing corresponding source")
+    if (sha256(upstream) != record["source_sha256"] or
+            digest.read_text().split()[:1] != [sha256(bundle)]):
+        raise ValueError("Corresponding source checksum mismatch")
+    stem = asset_name(record).removesuffix(".tar.gz")
+    return {stem + "-source.tar.gz": bundle,
+            stem + "-AGPL-3.0.txt": Path(__file__).with_name("AGPL-3.0.txt")}
+
+
+def verify_supplements(url, files):
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, path in files.items():
+            target = Path(tmp) / name
+            subprocess.run(["curl", "-q", "-fsSL", "--proto", "=https", "--max-time", "300",
+                            "--output", str(target), url.rsplit("/", 1)[0] + "/" + name],
+                           check=True)
+            if sha256(target) != sha256(path):
+                raise ValueError("Public source or licence differs from the reviewed file")
+
+
 def github(path):
     return json.loads(subprocess.check_output(["gh", "api", path]))
 
@@ -76,8 +106,29 @@ def upload(directory, repository, approved, prior):
     record["url"] = url + tag + "/" + name
     unique_asset(record, prior)
     notes = release_notes(record)
+    files = corresponding_source(directory, record)
+    if files:
+        notes += "\nCorresponding source, build instructions and licence\n\n"
+        for filename, path in files.items():
+            notes += f"- [{filename}]({url}{tag}/{filename}) SHA-256 `{sha256(path)}`\n"
+    # gh uses the basename on disk. Prepare target-specific filenames in
+    # a clean location so additional targets cannot replace earlier files.
+    extra = []
+    if files:
+        out = directory / "supplements"
+        out.mkdir()
+        for filename, path in files.items():
+            target = out / filename
+            shutil.copyfile(path, target)
+            extra.append(str(target))
+        if any(a["name"] in files for a in existing.get(tag, {}).get("assets", [])):
+            raise ValueError("Existing source asset requires review")
     if tag in existing:
         # No --clobber. Confirm public bytes before adding their provenance.
+        if extra:
+            subprocess.run(["gh", "release", "upload", tag, *extra, "--repo", repository],
+                           check=True)
+            verify_supplements(record["url"], files)
         subprocess.run(["gh", "release", "upload", tag, str(archive), "--repo", repository],
                        check=True)
         verify_download(record)
@@ -92,9 +143,10 @@ def upload(directory, repository, approved, prior):
         subprocess.run(["gh", "api", path, "-X", "PATCH", "--input", "-", "--silent"],
                        input=json.dumps({"body": updated}), text=True, check=True)
     else:
-        subprocess.run(["gh", "release", "create", tag, str(archive), "--latest=false",
+        subprocess.run(["gh", "release", "create", tag, *extra, str(archive), "--latest=false",
                         "--notes-file", "-", "--repo", repository],
                        input=notes, text=True, check=True)
+        verify_supplements(record["url"], files)
         verify_download(record)
     return dict(record, status="published")
 
