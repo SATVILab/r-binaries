@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: SATVILab/devcontainers
-          ref: 8bdc2b9bcea0e8b68a5a2c33faaf7edc3a14ad63
+          ref: 432612d213c02c3d737686377217bed40ed2a188
           path: consumer
           persist-credentials: false
       - name: Exercise the normal image consumer
