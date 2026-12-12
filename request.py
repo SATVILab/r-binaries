@@ -181,6 +181,10 @@ def draft(lock, package, distro=None, builder=None, archive=None):
         url = f"https://codeload.github.com/{git[1]}/tar.gz/{git[2]}"
         data = fetch(url)
     proof = lookup.check(req)
+    # A partial R-universe response must not hide a useful Posit archive.
+    # Additional evidence never turns an unknown result into permission to build.
+    if req["source"] == "CRAN" and proof["outcome"] in ("review", "unknown") and "ppm" not in proof:
+        proof["ppm_status"], proof["ppm"] = lookup.ppm(req)
     report = dict(outcome=proof["outcome"], checked=proof)
     if report["outcome"] != "gap":
         return report, None

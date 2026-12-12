@@ -119,6 +119,16 @@ class Request(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             request.load_lock(url)
 
+    def test_unknown_index_still_reports_posit_candidate_without_drafting(self):
+        self.lock["Packages"]["pkg"] = dict(Package="pkg", Version="1.0",
+                                            Source="Repository", Repository="CRAN")
+        self.check.return_value = dict(outcome="unknown")
+        with patch("lookup.ppm", return_value=("review", [dict(status=200)])):
+            report, manifest = request.draft(self.lock, "pkg")
+        self.assertIsNone(manifest)
+        self.assertEqual(report["checked"]["ppm_status"], "review")
+        self.assertEqual(report["outcome"], "unknown")
+
     def test_cran_archive_and_inventory_suggestion(self):
         self.lock["Packages"]["testPkg"] = dict(Package="testPkg", Version="1.0",
                                                 Source="Repository", Repository="CRAN")

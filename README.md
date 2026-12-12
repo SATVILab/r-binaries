@@ -43,3 +43,17 @@ command edits the project lockfile.
 
 [Upstream coverage](COVERAGE.md) · [Historical tests and provider setup](AUDIT.md) ·
 [Build and release guide](RELEASES.md)
+
+## How do I keep the release in my project?
+
+After explicitly installing a release binary with the URL-aware installer
+([renvvv #120](https://github.com/MiguelRodo/renvvv/pull/120)), use the package
+in your project and run `renv::snapshot()` when you want to record it.
+Review the diff for the versioned GitHub release URL. On a compatible system,
+`renv::restore()` can fetch that file directly. Native renv skips the
+catalogue's target and checksum checks. Use an immutable release for a
+long-lived project. Its notes include upstream source and binary hashes.
+
+Keep the original source records for [historical projects](HISTORICAL.md)
+and image warming. A snapshot that records a Linux binary URL ties that
+package to the matching environment.
