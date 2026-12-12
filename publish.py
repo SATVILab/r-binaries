@@ -1,9 +1,9 @@
 """Promote a reviewed artifact. Never run or extract a package in this job."""
 import argparse
 import json
-import re
 import subprocess
 from pathlib import Path
+from urllib.parse import quote
 
 from lookup import releases
 from promotion import asset_name, check_release, unique_asset, verify_download
@@ -24,6 +24,30 @@ def choose_tag(record, existing):
         i += 1
         tag = f"{base}-r{i}"
     return tag
+
+
+def release_notes(record):
+    """Render just the public provenance from a verified promotion receipt."""
+    target = "Bioconductor " + record["bioc"] if record["bioc"] else "plain R"
+    source = quote(record["source_url"], safe=":/%+@=,;&")
+    credits = [
+        "Authors: " + record["authors"],
+        "Patch authors: " + (", ".join(record["patch_authors"]) or "None recorded"),
+        "Licence: " + record["license"],
+        "Redistribution terms: " + record["redistribution_terms"],
+    ]
+    # Keep free-form attribution and notices literal, including multiline text.
+    block = "\n".join("    " + line for value in credits for line in value.splitlines())
+    return (
+        f'## {record["package"]} {record["version"]} for R {record["r_patch"]} ({target})\n\n'
+        f'- Platform: {record["os"]} {record["distro"]} {record["arch"]}\n'
+        f'- Binary: `{asset_name(record)}` ({record["bytes"]} bytes)\n'
+        f'- Binary SHA-256: `{record["sha256"]}`\n'
+        f'- Original source: `{record["source"]}` <{source}>\n'
+        f'- Source revision: `{record["revision"]}`\n'
+        f'- Source SHA-256: `{record["source_sha256"]}`\n\n'
+        f'{block}\n'
+    )
 
 
 def github(path):
@@ -51,14 +75,27 @@ def upload(directory, repository, approved, prior):
     tag = choose_tag(record, existing)
     record["url"] = url + tag + "/" + name
     unique_asset(record, prior)
+    notes = release_notes(record)
     if tag in existing:
-        command = ["upload", tag, str(archive)]  # No --clobber.
+        # No --clobber. Confirm public bytes before adding their provenance.
+        subprocess.run(["gh", "release", "upload", tag, str(archive), "--repo", repository],
+                       check=True)
+        verify_download(record)
+        previous = existing[tag]
+        path = f'repos/{repository}/releases/{previous["id"]}'
+        current = github(path)
+        if (current["tag_name"] != tag or current.get("immutable") is not False
+                or current["draft"] or current["body"] != previous["body"]):
+            raise ValueError("Release changed during upload. Review notes before indexing.")
+        body = current["body"] or ""
+        updated = body + ("\n\n" if body else "") + notes
+        subprocess.run(["gh", "api", path, "-X", "PATCH", "--input", "-", "--silent"],
+                       input=json.dumps({"body": updated}), text=True, check=True)
     else:
-        command = ["create", tag, str(archive), "--latest=false", "--notes",
-                   f'{record["authors"]}\n{record["license"]}\n{record["source_url"]}\n'
-                   f'{record["redistribution_terms"]}']
-    subprocess.run(["gh", "release", *command, "--repo", repository], check=True)
-    verify_download(record)
+        subprocess.run(["gh", "release", "create", tag, str(archive), "--latest=false",
+                        "--notes-file", "-", "--repo", repository],
+                       input=notes, text=True, check=True)
+        verify_download(record)
     return dict(record, status="published")
 
 
