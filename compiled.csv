@@ -1,0 +1,459 @@
+package,version,source,revision,r_patch,bioc,os,distro,arch,native,locks,license,method,seconds,job
+Biobase,2.58.0,Bioconductor,767f2f3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+BiocParallel,1.32.6,Bioconductor,994f4e7,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+Biostrings,2.66.0,Bioconductor,3470ca7,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,Artistic-2.0,binary,,150651466123
+COMPASS,1.36.2,Bioconductor,920d377,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,Artistic-2.0,binary,,150651466123
+CytoML,2.10.0,Bioconductor,a073fe2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,AGPL-3.0-only,binary,,150651466123
+DelayedArray,0.24.0,Bioconductor,68ee3d0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+DescTools,0.99.60,CRAN,0.99.60,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+FNN,1.1.4,CRAN,1.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+FNN,1.1.4.1,CRAN,1.1.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+FlowSOM,2.6.0,Bioconductor,3783b6c,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+GenomicRanges,1.50.2,Bioconductor,6125839,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,Artistic-2.0,binary,,150651466123
+IDPmisc,1.1.21,CRAN,1.1.21,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 3),binary,,150651466123
+IRanges,2.32.0,Bioconductor,2b5c9fc,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+KernSmooth,2.23-24,CRAN,2.23-24,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,Unlimited,binary,,150651466123
+MASS,7.3-58.1,CRAN,7.3-58.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+MASS,7.3-58.3,CRAN,7.3-58.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL-2 | GPL-3,unmeasured,,
+MASS,7.3-60,CRAN,7.3-60,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL-2 | GPL-3,unmeasured,,
+MASS,7.3-60.0.1,CRAN,7.3-60.0.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2 | GPL-3,unmeasured,,
+MCMCpack,1.7-1,CRAN,1.7-1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-3,source,174.0,150651466123
+MIMOSA,1.36.0,Bioconductor,aedd0eb,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT + file LICENSE,binary,,150651466123
+Matrix,1.5-4,CRAN,1.5-4,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL (>= 2) | file LICENCE,unmeasured,,
+Matrix,1.5-4.1,CRAN,1.5-4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2) | file LICENCE,unmeasured,,
+Matrix,1.6-0,cran/Matrix@2b05c7bd06c47eeb5939180938513da91d94b01b,2b05c7bd06c47eeb5939180938513da91d94b01b,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2) | file LICENCE,source,126.0,150651466123
+Matrix,1.6-5,CRAN,1.6-5,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2) | file LICENCE,unmeasured,,
+RBGL,1.74.0,Bioconductor,e698db8,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+RCurl,1.98-1.16,CRAN,1.98-1.16,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,BSD_3_clause + file LICENSE,binary,,150651466123
+RProtoBufLib,2.10.0,Bioconductor,5fe7496,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,BSD_3_clause,binary,,150651466123
+RSpectra,0.16-2,CRAN,0.16-2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MPL (>= 2),binary,,150651466123
+Rcpp,1.0.11,CRAN,1.0.11,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2),unmeasured,,
+Rcpp,1.0.12,CRAN,1.0.12,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+Rcpp,1.0.13-1,CRAN,1.0.13-1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+RcppAnnoy,0.0.22,CRAN,0.0.22,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,GPL (>= 2),binary,,150651466123
+RcppArmadillo,14.0.2-1,CRAN,14.0.2-1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),source,30.0,150651466123
+RcppArmadillo,14.2.0-1,CRAN,14.2.0-1,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL (>= 2),unmeasured,,
+RcppEigen,0.3.4.0.2,CRAN,0.3.4.0.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2) | file LICENSE,binary,,150651466123
+Rgraphviz,2.42.0,Bioconductor,f687744,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,EPL,binary,,150651466123
+Rhdf5lib,1.20.0,Bioconductor,7606799,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+Rtsne,0.17,CRAN,0.17,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,file LICENSE,binary,,150651466123
+S4Vectors,0.36.2,Bioconductor,1671008,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+SparseM,1.84-2,CRAN,1.84-2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+TMB,1.9.15,CRAN,1.9.15,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL-2,unmeasured,,
+XML,3.99-0.14,CRAN,3.99-0.14,4.2.3,3.16,linux,jammy,x86_64,declared,L5,BSD_3_clause + file LICENSE,unmeasured,,
+XML,3.99-0.16.1,CRAN,3.99-0.16.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,BSD_3_clause + file LICENSE,unmeasured,,
+XML,3.99-0.17,CRAN,3.99-0.17,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,BSD_3_clause + file LICENSE,binary,,150651466123
+XVector,0.38.0,Bioconductor,8cad084,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,Artistic-2.0,binary,,150651466123
+ape,5.8,CRAN,5.8,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+ash,1.0-15,CRAN,1.0-15,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+askpass,1.2.0,CRAN,1.2.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+askpass,1.2.1,CRAN,1.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+backports,1.4.1,CRAN,1.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2 | GPL-3,unmeasured,,
+backports,1.5.0,CRAN,1.5.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL-2 | GPL-3,binary,,150651466123
+base64enc,0.1-3,CRAN,0.1-3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL-2 | GPL-3,binary,,150651466123
+base64url,1.4,CRAN,1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL-3,binary,,150651466123
+bit,4.0.5,CRAN,4.0.5,4.2.3,3.16,linux,jammy,x86_64,declared,L4 L5,GPL-2 | GPL-3,unmeasured,,
+bit,4.5.0,CRAN,4.5.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+bit64,4.0.5,CRAN,4.0.5,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL-2 | GPL-3,unmeasured,,
+bit64,4.5.2,CRAN,4.5.2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+bit64,4.6.0-1,CRAN,4.6.0-1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2 | GPL-3,unmeasured,,
+bitops,1.0-9,CRAN,1.0-9,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+brio,1.1.3,CRAN,1.1.3,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+brio,1.1.4,CRAN,1.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+brio,1.1.5,CRAN,1.1.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+cachem,1.0.8,CRAN,1.0.8,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+cachem,1.1.0,CRAN,1.1.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+class,7.3-21,CRAN,7.3-21,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2 | GPL-3,unmeasured,,
+cli,3.6.1,CRAN,3.6.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+cli,3.6.2,CRAN,3.6.2,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+cli,3.6.3,CRAN,3.6.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+clue,0.3-66,CRAN,0.3-66,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL-2,binary,,150651466123
+cluster,2.1.6,CRAN,2.1.6,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+collections,0.3.7,CRAN,0.3.7,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L4,MIT + file LICENSE,unmeasured,,
+colorspace,2.1-0,CRAN,2.1-0,4.2.3,3.16,linux,jammy,x86_64,declared,L4 L5,BSD_3_clause + file LICENSE,unmeasured,,
+colorspace,2.1-1,CRAN,2.1-1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,BSD_3_clause + file LICENSE,binary,,150651466123
+commonmark,1.9.0,CRAN,1.9.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,BSD_2_clause + file LICENSE,unmeasured,,
+commonmark,1.9.2,CRAN,1.9.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,BSD_2_clause + file LICENSE,binary,,150651466123
+curl,5.2.0,CRAN,5.2.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+curl,6.0.1,CRAN,6.0.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+cytoUtils,0.1.1,RGLab/cytoUtils@5e144bebd82ef73020c5d0a5585d3a9c6cc981e8,5e144bebd82ef73020c5d0a5585d3a9c6cc981e8,4.2.3,3.16,linux,jammy,x86_64,LinkingTo only,L2 L3,GPL2,source,45.0,150651466123
+cytolib,2.10.1,Bioconductor,b293526,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,AGPL-3.0-only,binary,,150651466123
+data.table,1.14.10,CRAN,1.14.10,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MPL-2.0 | file LICENSE,unmeasured,,
+data.table,1.14.8,CRAN,1.14.8,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MPL-2.0 | file LICENSE,unmeasured,,
+data.table,1.16.2,CRAN,1.16.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MPL-2.0 | file LICENSE,binary,,150651466123
+deSolve,1.40,CRAN,1.40,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+deldir,2.0-4,CRAN,2.0-4,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+diffobj,0.3.5,CRAN,0.3.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,GPL-2 | GPL-3,binary,,150651466123
+digest,0.6.31,CRAN,0.6.31,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2),unmeasured,,
+digest,0.6.37,CRAN,0.6.37,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL (>= 2),binary,,150651466123
+dplyr,1.1.2,CRAN,1.1.2,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+dplyr,1.1.4,CRAN,1.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+dqrng,0.3.2,CRAN,0.3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L4,AGPL-3 | file LICENSE,unmeasured,,
+dqrng,0.4.1,CRAN,0.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,AGPL-3,binary,,150651466123
+e1071,1.7-16,CRAN,1.7-16,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2 | GPL-3,unmeasured,,
+ellipsis,0.3.2,CRAN,0.3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,MIT + file LICENSE,binary,,150651466123
+expm,1.0-0,CRAN,1.0-0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+fBasics,4041.97,CRAN,4041.97,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+fansi,1.0.4,CRAN,1.0.4,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL-2 | GPL-3,unmeasured,,
+fansi,1.0.6,CRAN,1.0.6,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL-2 | GPL-3,binary,,150651466123
+farver,2.1.1,CRAN,2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4 L5,MIT + file LICENSE,unmeasured,,
+farver,2.1.2,CRAN,2.1.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+fastmap,1.1.1,CRAN,1.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+fastmap,1.2.0,CRAN,1.2.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+faust,0.5.5,MiguelRodo/faust@f32a65a4eb872295d676dd2df1f9eb62ebfebf9a,f32a65a4eb872295d676dd2df1f9eb62ebfebf9a,4.2.3,3.16,linux,jammy,x86_64,LinkingTo only,L4,GPL (>= 3) + file LICENSE,unmeasured,,
+fda,6.2.0,CRAN,6.2.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+fdrtool,1.2.17,CRAN,1.2.17,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 3),unmeasured,,
+flowClust,3.36.1,Bioconductor,6db19fb,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT,binary,,150651466123
+flowCore,2.10.0,Bioconductor,2bb3556,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+flowWorkspace,4.10.1,Bioconductor,af121c6,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,AGPL-3.0-only,binary,,150651466123
+fs,1.6.1,CRAN,1.6.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+fs,1.6.3,CRAN,1.6.3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+fs,1.6.5,CRAN,1.6.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+gert,2.0.1,CRAN,2.0.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+gert,2.1.4,CRAN,2.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+ggforce,0.4.2,CRAN,0.4.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+ggrepel,0.9.6,CRAN,0.9.6,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-3 | file LICENSE,binary,,150651466123
+gld,2.6.7,CRAN,2.6.7,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+glmmTMB,1.1.10,CRAN,1.1.10,4.2.3,3.16,linux,jammy,x86_64,declared,L1,AGPL-3,unmeasured,,
+glue,1.6.2,CRAN,1.6.2,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+glue,1.7.0,CRAN,1.7.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+glue,1.8.0,CRAN,1.8.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+graph,1.76.0,Bioconductor,e3efc10,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,Artistic-2.0,binary,,150651466123
+gss,2.2-8,CRAN,2.2-8,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+gtools,3.9.5,CRAN,3.9.5,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2,binary,,150651466123
+haven,2.5.5,CRAN,2.5.5,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+hdrcde,3.4,CRAN,3.4,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-3,binary,,150651466123
+hexbin,1.28.5,CRAN,1.28.5,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2,binary,,150651466123
+htmltools,0.5.7,CRAN,0.5.7,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+htmltools,0.5.8.1,CRAN,0.5.8.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+httpgd,2.0.1,nx10/httpgd@2174dcd7c419ddf80a171fd0107a768bc710b7e8,2174dcd7c419ddf80a171fd0107a768bc710b7e8,4.2.3,3.16,linux,jammy,x86_64,LinkingTo only,L4,GPL (>= 2),unmeasured,,
+httpgd,2.0.2,CRAN,2.0.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL (>= 2),unmeasured,,
+httpuv,1.6.13,CRAN,1.6.13,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2) | file LICENSE,unmeasured,,
+httpuv,1.6.15,CRAN,1.6.15,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2) | file LICENSE,binary,,150651466123
+igraph,1.6.0,CRAN,1.6.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+igraph,2.1.1,CRAN,2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+interp,1.1-6,CRAN,1.1-6,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+irlba,2.3.5.1,CRAN,2.3.5.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,GPL-3,binary,,150651466123
+isoband,0.2.7,CRAN,0.2.7,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,MIT + file LICENSE,binary,,150651466123
+jpeg,0.1-10,CRAN,0.1-10,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+jsonlite,1.8.7,CRAN,1.8.7,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+jsonlite,1.8.8,CRAN,1.8.8,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+jsonlite,1.8.9,CRAN,1.8.9,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+kernlab,0.9-33,CRAN,0.9-33,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2,binary,,150651466123
+ks,1.14.3,CRAN,1.14.3,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+languageserver,0.3.16,CRAN,0.3.16,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L4,MIT + file LICENSE,unmeasured,,
+later,1.3.2,CRAN,1.3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,MIT + file LICENSE,source,21.0,150651466123
+later,1.4.1,CRAN,1.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1,MIT + file LICENSE,unmeasured,,
+lattice,0.21-8,CRAN,0.21-8,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2),unmeasured,,
+lattice,0.22-5,CRAN,0.22-5,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+lattice,0.22-6,CRAN,0.22-6,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+lazyeval,0.2.2,CRAN,0.2.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL-3,binary,,150651466123
+lme4,1.1-35.5,CRAN,1.1-35.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+lmom,3.2,CRAN,3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L4,Common Public License Version 1.0,unmeasured,,
+locfit,1.5-9.10,CRAN,1.5-9.10,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+lubridate,1.9.3,CRAN,1.9.3,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+magick,2.8.2,CRAN,2.8.2,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+magrittr,2.0.3,CRAN,2.0.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,MIT + file LICENSE,binary,,150651466123
+matrixStats,1.0.0,CRAN,1.0.0,4.2.3,3.16,linux,jammy,x86_64,declared,L5,Artistic-2.0,unmeasured,,
+matrixStats,1.2.0,CRAN,1.2.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,Artistic-2.0,unmeasured,,
+matrixStats,1.4.1,CRAN,1.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,Artistic-2.0,binary,,150651466123
+mclust,6.1.1,CRAN,6.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+mcmc,0.9-8,CRAN,0.9-8,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT + file LICENSE,binary,,150651466123
+mgcv,1.8-42,CRAN,1.8-42,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2),unmeasured,,
+mgcv,1.9-1,CRAN,1.9-1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL (>= 2),binary,,150651466123
+microbenchmark,1.5.0,CRAN,1.5.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,BSD_2_clause + file LICENSE,binary,,150651466123
+mime,0.12,CRAN,0.12,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,GPL,binary,,150651466123
+minqa,1.2.8,CRAN,1.2.8,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL-2,binary,,150651466123
+mnormt,2.1.1,CRAN,2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+multicool,1.0.1,CRAN,1.0.1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2,binary,,150651466123
+mvtnorm,1.3-2,CRAN,1.3-2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2,binary,,150651466123
+mvtnorm,1.3-3,CRAN,1.3-3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2,unmeasured,,
+ncdfFlow,2.44.0,Bioconductor,9d6dbfa,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,AGPL-3.0-only,binary,,150651466123
+nlme,3.1-162,CRAN,3.1-162,4.2.3,3.16,linux,jammy,x86_64,declared,L5,GPL (>= 2),unmeasured,,
+nlme,3.1-164,CRAN,3.1-164,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+nlme,3.1-166,CRAN,3.1-166,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 2),binary,,150651466123
+nloptr,2.1.1,CRAN,2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,LGPL (>= 3),binary,,150651466123
+nnet,7.3-19,CRAN,7.3-19,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL-2 | GPL-3,binary,,150651466123
+openCyto,2.10.1,Bioconductor,ad6b183,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,AGPL-3.0-only,binary,,150651466123
+openssl,2.1.1,CRAN,2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+openssl,2.2.2,CRAN,2.2.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+pak,0.8.0,https://r-lib.github.io/p/pak/stable/source/linux-gnu/x86_64,0.8.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-3,source,108.0,150651466123
+pander,0.6.5,CRAN,0.6.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,AGPL-3 | file LICENSE,binary,,150651466123
+parallelly,1.39.0,CRAN,1.39.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,LGPL (>= 2.1),binary,,150651466123
+pcaPP,2.0-5,CRAN,2.0-5,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 3),binary,,150651466123
+pdist,1.2.1,CRAN,1.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL,binary,,150651466123
+plyr,1.8.9,CRAN,1.8.9,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+png,0.1-8,CRAN,0.1-8,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+polyclip,1.10-7,CRAN,1.10-7,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,BSL,binary,,150651466123
+processx,3.8.1,CRAN,3.8.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+processx,3.8.3,CRAN,3.8.3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+processx,3.8.4,CRAN,3.8.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+profvis,0.3.8,CRAN,0.3.8,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-3 | file LICENSE,unmeasured,,
+profvis,0.4.0,CRAN,0.4.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+promises,1.2.1,CRAN,1.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+promises,1.3.0,CRAN,1.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT + file LICENSE,source,38.0,150651466123
+promises,1.3.2,CRAN,1.3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1,MIT + file LICENSE,unmeasured,,
+proxy,0.4-27,BioCcontainers,0.4-27,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL-2,unmeasured,,
+ps,1.7.5,CRAN,1.7.5,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+ps,1.7.6,CRAN,1.7.6,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+ps,1.8.1,CRAN,1.8.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+purrr,1.0.1,CRAN,1.0.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+purrr,1.0.2,CRAN,1.0.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+quantreg,5.99,CRAN,5.99,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),source,28.0,150651466123
+ragg,1.2.7,CRAN,1.2.7,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+ragg,1.3.3,CRAN,1.3.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+rappdirs,0.3.3,CRAN,0.3.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+rbibutils,2.3,CRAN,2.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL-2,unmeasured,,
+readr,2.1.4,CRAN,2.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+readr,2.1.5,CRAN,2.1.5,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+readxl,1.4.5,CRAN,1.4.5,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+reshape,0.8.9,CRAN,0.8.9,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT + file LICENSE,binary,,150651466123
+reshape2,1.4.4,CRAN,1.4.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+rlang,1.1.1,CRAN,1.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+rlang,1.1.3,CRAN,1.1.3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+rlang,1.1.4,CRAN,1.1.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+rmutil,1.1.10,CRAN,1.1.10,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+robustbase,0.99-4-1,CRAN,0.99-4-1,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+rootSolve,1.8.2.4,CRAN,1.8.2.4,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 2),unmeasured,,
+roxygen2,7.3.1,CRAN,7.3.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+roxygen2,7.3.2,CRAN,7.3.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+rpart,4.1.23,CRAN,4.1.23,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+rrcov,1.7-6,CRAN,1.7-6,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 3),binary,,150651466123
+sass,0.4.8,CRAN,0.4.8,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+sass,0.4.9,CRAN,0.4.9,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+scales,1.3.0,CRAN,1.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2,MIT + file LICENSE,unmeasured,,
+scam,1.2-17,CRAN,1.2-17,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+scamp,0.5.0,RGLab/scamp@ef0a40b911c42b9bb5d98969d7e8da0fd9e79224,ef0a40b911c42b9bb5d98969d7e8da0fd9e79224,4.2.3,3.16,linux,jammy,x86_64,LinkingTo only,L4,GPL (>= 3),unmeasured,,
+secretbase,1.0.3,CRAN,1.0.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,GPL (>= 3),binary,,150651466123
+sitmo,2.0.2,CRAN,2.0.2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+sourcetools,0.1.7-1,CRAN,0.1.7-1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+spatial,7.3-17,CRAN,7.3-17,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-2 | GPL-3,binary,,150651466123
+stable,1.1.6,CRAN,1.1.6,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 2),binary,,150651466123
+statip,0.2.3,CRAN,0.2.3,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL-3,binary,,150651466123
+stringi,1.7.12,CRAN,1.7.12,4.2.3,3.16,linux,jammy,x86_64,declared,L5,file LICENSE,unmeasured,,
+stringi,1.8.3,CRAN,1.8.3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,file LICENSE,unmeasured,,
+stringi,1.8.4,CRAN,1.8.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,file LICENSE,binary,,150651466123
+survey,4.4-2,CRAN,4.4-2,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL-2 | GPL-3,unmeasured,,
+survival,3.7-0,CRAN,3.7-0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,LGPL (>= 2),binary,,150651466123
+sys,3.4.2,CRAN,3.4.2,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+sys,3.4.3,CRAN,3.4.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+systemfonts,1.0.5,CRAN,1.0.5,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+systemfonts,1.1.0,CRAN,1.1.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+testthat,3.1.7,CRAN,3.1.7,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+testthat,3.2.1,CRAN,3.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+testthat,3.2.1.1,CRAN,3.2.1.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+textshaping,0.3.7,CRAN,0.3.7,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+textshaping,0.4.0,CRAN,0.4.0,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+tibble,3.2.1,CRAN,3.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4 L5,MIT + file LICENSE,binary,,150651466123
+tidyr,1.3.0,CRAN,1.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+tidyr,1.3.1,CRAN,1.3.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+tidyselect,1.2.1,CRAN,1.2.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+timechange,0.3.0,CRAN,0.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 3),binary,,150651466123
+triebeard,0.4.1,CRAN,0.4.1,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+tweenr,2.0.3,CRAN,2.0.3,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+tzdb,0.3.0,CRAN,0.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+tzdb,0.4.0,CRAN,0.4.0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,MIT + file LICENSE,binary,,150651466123
+tzdb,0.5.0,CRAN,0.5.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+unigd,0.1.1,nx10/unigd@b25ab9d1a06ffff14a9d939028c6abe9f0ba2c86,b25ab9d1a06ffff14a9d939028c6abe9f0ba2c86,4.2.3,3.16,linux,jammy,x86_64,LinkingTo only,L4,GPL (>= 2),unmeasured,,
+unigd,0.1.2,CRAN,0.1.2,4.2.3,3.16,linux,jammy,x86_64,declared,L1,GPL (>= 2),unmeasured,,
+urltools,1.7.3,CRAN,1.7.3,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+utf8,1.2.3,CRAN,1.2.3,4.2.3,3.16,linux,jammy,x86_64,declared,L5,Apache License (== 2.0) | file LICENSE,unmeasured,,
+utf8,1.2.4,CRAN,1.2.4,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,Apache License (== 2.0) | file LICENSE,binary,,150651466123
+uwot,0.1.16,CRAN,0.1.16,4.2.3,3.16,linux,jammy,x86_64,declared,L4,GPL (>= 3),unmeasured,,
+uwot,0.2.2,CRAN,0.2.2,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3,GPL (>= 3),binary,,150651466123
+vctrs,0.6.3,CRAN,0.6.3,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+vctrs,0.6.5,CRAN,0.6.5,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+vroom,1.6.1,CRAN,1.6.1,4.2.3,3.16,linux,jammy,x86_64,declared,L5,MIT + file LICENSE,unmeasured,,
+vroom,1.6.5,CRAN,1.6.5,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+xfun,0.41,CRAN,0.41,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+xfun,0.49,CRAN,0.49,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+xml2,1.3.6,CRAN,1.3.6,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3 L4,MIT + file LICENSE,binary,,150651466123
+yaml,2.3.10,CRAN,2.3.10,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,BSD_3_clause + file LICENSE,binary,,150651466123
+yaml,2.3.8,CRAN,2.3.8,4.2.3,3.16,linux,jammy,x86_64,declared,L4,BSD_3_clause + file LICENSE,unmeasured,,
+zip,2.3.0,CRAN,2.3.0,4.2.3,3.16,linux,jammy,x86_64,declared,L4,MIT + file LICENSE,unmeasured,,
+zip,2.3.1,CRAN,2.3.1,4.2.3,3.16,linux,jammy,x86_64,declared,L1 L2 L3,MIT + file LICENSE,binary,,150651466123
+zlibbioc,1.44.0,Bioconductor,d39f0b0,4.2.3,3.16,linux,jammy,x86_64,declared,L2 L3 L4 L5,Artistic-2.0 + file LICENSE,binary,,150651466123
+AnnotationHub,3.14.0,Bioconductor,f93a396,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+Biobase,2.66.0,Bioconductor,2cd604f,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+BiocParallel,1.40.2,Bioconductor,1.40.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,source,14.0,150651465759
+Biostrings,2.74.1,Bioconductor,b5de574,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+COMPASS,1.44.0,Bioconductor,865b5b9,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+CytoML,2.18.3,Bioconductor,fee1f6f,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3.0-only,source,66.0,150651465759
+DelayedArray,0.32.0,Bioconductor,980c34e,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+DescTools,0.99.60,CRAN,0.99.60,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+FNN,1.1.4.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1.4.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+FlowSOM,2.14.0,Bioconductor,85b1db5,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+GenomicRanges,1.58.0,Bioconductor,31ad89c,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+IDPmisc,1.1.21,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1.21,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+IRanges,2.40.1,Bioconductor,535f07e,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+KernSmooth,2.23-26,CRAN,2.23-26,4.4.2,3.20,linux,noble,x86_64,declared,L7,Unlimited,source,8.0,150651465759
+MASS,7.3-65,CRAN,7.3-65,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,source,9.1,150651465759
+MCMCpack,1.7-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.7-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+MIMOSA,1.29.1,RGLab/MIMOSA@45b5147478b1ccc9e750483a526e53d6328b20a9,45b5147478b1ccc9e750483a526e53d6328b20a9,4.4.2,3.20,linux,noble,x86_64,LinkingTo only,L7,MIT + file LICENSE,source,51.0,150651465759
+Matrix,1.7-3,CRAN,1.7-3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2) | file LICENCE,binary,,150651465759
+RBGL,1.82.0,Bioconductor,88aa55c,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+RCurl,1.98-1.17,CRAN,1.98-1.17,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_3_clause + file LICENSE,binary,,150651465759
+RProtoBufLib,2.18.0,Bioconductor,f4b0679,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_3_clause,binary,,150651465759
+RSQLite,2.4.1,CRAN,2.4.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,LGPL (>= 2.1),source,108.0,150651465759
+RSpectra,0.16-2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.16-2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MPL (>= 2),binary,,150651465759
+Rcpp,1.1.0,CRAN,1.1.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+RcppAnnoy,0.0.22,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.0.22,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+RcppArmadillo,14.2.3-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,14.2.3-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+RcppEigen,0.3.4.0.2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.3.4.0.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2) | file LICENSE,binary,,150651465759
+Rgraphviz,2.50.0,Bioconductor,afcb63b,4.4.2,3.20,linux,noble,x86_64,declared,L7,EPL,binary,,150651465759
+Rhdf5lib,1.28.0,Bioconductor,f37cb76,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+Rtsne,0.17,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.17,4.4.2,3.20,linux,noble,x86_64,declared,L7,file LICENSE,binary,,150651465759
+S4Arrays,1.6.0,Bioconductor,e100af0,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+S4Vectors,0.44.0,Bioconductor,79c3948,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+S7,0.2.0,CRAN,0.2.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+SparseArray,1.6.2,Bioconductor,89a7e4b,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+SparseM,1.84-2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.84-2,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+V8,8.0.1,CRAN,8.0.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,24.0,150651465759
+XML,3.99-0.18,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,3.99-0.18,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_3_clause + file LICENSE,binary,,150651465759
+XVector,0.46.0,Bioconductor,1c8f81d,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+ape,5.8-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,5.8-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+ash,1.0-15,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.0-15,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+askpass,1.2.1,CRAN,1.2.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+backports,1.5.0,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.5.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+base64enc,0.1-3,CRAN,0.1-3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+base64url,1.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+bit,4.6.0,CRAN,4.6.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+bit64,4.6.0-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,4.6.0-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+bitops,1.0-9,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.0-9,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+brio,1.1.5,CRAN,1.1.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+cachem,1.1.0,CRAN,1.1.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+class,7.3-23,CRAN,7.3-23,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+cli,3.6.5,CRAN,3.6.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+clue,0.3-66,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.3-66,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+cluster,2.1.8.1,CRAN,2.1.8.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+colorspace,2.1-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.1-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_3_clause + file LICENSE,binary,,150651465759
+commonmark,1.9.5,CRAN,1.9.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_2_clause + file LICENSE,source,8.8,150651465759
+curl,6.4.0,CRAN,6.4.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+cytoUtils,0.1.1,RGLab/cytoUtils@5e144bebd82ef73020c5d0a5585d3a9c6cc981e8,5e144bebd82ef73020c5d0a5585d3a9c6cc981e8,4.4.2,3.20,linux,noble,x86_64,LinkingTo only,L7,GPL2,source,54.0,150651465759
+cytolib,2.18.2,Bioconductor,77ce963,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3.0-only,binary,,150651465759
+data.table,1.17.8,CRAN,1.17.8,4.4.2,3.20,linux,noble,x86_64,declared,L7,MPL-2.0 | file LICENSE,binary,,150651465759
+deSolve,1.40,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.40,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+deldir,2.0-4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.0-4,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+diffobj,0.3.6,CRAN,0.3.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+digest,0.6.37,CRAN,0.6.37,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+diptest,0.77-2,CRAN,0.77-2,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+dplyr,1.1.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+dqrng,0.4.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.4.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3,binary,,150651465759
+e1071,1.7-16,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.7-16,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+ellipsis,0.3.2,CRAN,0.3.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+expm,1.0-0,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.0-0,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+fBasics,4041.97,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,4041.97,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+fansi,1.0.6,CRAN,1.0.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+farver,2.1.2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.1.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+fastmap,1.2.0,CRAN,1.2.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+faust,0.5.5,RGLab/faust@f900614e98b3fb39c55c9b4f47f632cba4a9bd20,f900614e98b3fb39c55c9b4f47f632cba4a9bd20,4.4.2,3.20,linux,noble,x86_64,LinkingTo only,L7,GPL (>= 3) + file LICENSE,source,90.0,150651465759
+fdrtool,1.2.18,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.2.18,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+filelock,1.0.3,CRAN,1.0.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+flowClust,3.44.0,Bioconductor,7fe1c3c,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT,binary,,150651465759
+flowCore,2.18.0,Bioconductor,b94a145,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+flowWorkspace,4.18.0,Bioconductor,58cdf1d,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3.0-only,binary,,150651465759
+foreign,0.8-87,CRAN,0.8-87,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),unmeasured,,
+fs,1.6.6,CRAN,1.6.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+gert,2.1.5,CRAN,2.1.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+ggforce,0.5.0,CRAN,0.5.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,45.0,150651465759
+ggrepel,0.9.6,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.9.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3 | file LICENSE,binary,,150651465759
+gld,2.6.8,CRAN,2.6.8,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+glue,1.8.0,CRAN,1.8.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+graph,1.84.1,Bioconductor,41ac6e9,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+gss,2.2-8,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.2-8,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+gtools,3.9.5,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,3.9.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+haven,2.5.5,CRAN,2.5.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,27.0,150651465759
+hdrcde,3.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,3.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+hexbin,1.28.5,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.28.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+htmltools,0.5.8.1,CRAN,0.5.8.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+httpuv,1.6.16,CRAN,1.6.16,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2) | file LICENSE,source,72.0,150651465759
+igraph,2.2.1,CRAN,2.2.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),source,192.0,150651465759
+interp,1.1-6,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1-6,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+irlba,2.3.5.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.3.5.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+isoband,0.2.7,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.2.7,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+jpeg,0.1-11,CRAN,0.1-11,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+jsonlite,2.0.0,CRAN,2.0.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+kernlab,0.9-33,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.9-33,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+ks,1.15.1,CRAN,1.15.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+later,1.4.2,CRAN,1.4.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+lattice,0.22-7,CRAN,0.22-7,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+lazyeval,0.2.2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.2.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+lme4,1.1-36,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1-36,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+lmom,3.2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,3.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,Common Public License Version 1.0,binary,,150651465759
+locfit,1.5-9.12,CRAN,1.5-9.12,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+lubridate,1.9.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.9.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+magrittr,2.0.3,CRAN,2.0.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+matrixStats,1.5.0,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.5.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0,binary,,150651465759
+mclust,6.1.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,6.1.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+mcmc,0.9-8,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.9-8,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+mgcv,1.9-3,CRAN,1.9-3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+microbenchmark,1.5.0,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.5.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_2_clause + file LICENSE,binary,,150651465759
+mime,0.13,CRAN,0.13,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL,binary,,150651465759
+minqa,1.2.8,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.2.8,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+mnormt,2.1.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.1.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+multicool,1.0.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.0.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+mvtnorm,1.3-3,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.3-3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+ncdfFlow,2.52.1,Bioconductor,e9b6fb5,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3.0-only,binary,,150651465759
+nlme,3.1-168,CRAN,3.1-168,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+nloptr,2.1.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.1.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,LGPL (>= 3),binary,,150651465759
+nnet,7.3-20,CRAN,7.3-20,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,source,13.0,150651465759
+openCyto,2.18.0,Bioconductor,dc6d560,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3.0-only,binary,,150651465759
+openssl,2.3.3,CRAN,2.3.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+pander,0.6.6,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.6.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,AGPL-3 | file LICENSE,binary,,150651465759
+parallelly,1.45.0,CRAN,1.45.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,LGPL (>= 2.1),source,17.0,150651465759
+pcaPP,2.0-5,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.0-5,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+pdist,1.2.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.2.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL,binary,,150651465759
+plyr,1.8.9,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.8.9,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+png,0.1-8,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.1-8,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,binary,,150651465759
+polyclip,1.10-7,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.10-7,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSL,binary,,150651465759
+processx,3.8.6,CRAN,3.8.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,18.0,150651465759
+profvis,0.4.0,CRAN,0.4.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+promises,1.3.3,CRAN,1.3.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,12.0,150651465759
+proxy,0.4-27,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.4-27,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+ps,1.9.1,CRAN,1.9.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+purrr,1.1.0,CRAN,1.1.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+quantreg,6.00,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,6.00,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+ragg,1.4.0,CRAN,1.4.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+rappdirs,0.3.3,CRAN,0.3.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+rbibutils,2.3,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2,binary,,150651465759
+readr,2.1.5,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.1.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+readxl,1.4.5,CRAN,1.4.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,19.0,150651465759
+reshape,0.8.9,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.8.9,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+reshape2,1.4.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.4.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+rlang,1.1.6,CRAN,1.1.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+rmutil,1.1.10,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1.10,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+robustbase,0.99-4-1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.99-4-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+rootSolve,1.8.2.4,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.8.2.4,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+roxygen2,7.3.2,CRAN,7.3.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+rpart,4.1.24,CRAN,4.1.24,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,source,14.0,150651465759
+rrcov,1.7-7,CRAN,1.7-7,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+sass,0.4.10,CRAN,0.4.10,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+scam,1.2-19,CRAN,1.2-19,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+scamp,0.5.0,RGLab/scamp@ef0a40b911c42b9bb5d98969d7e8da0fd9e79224,ef0a40b911c42b9bb5d98969d7e8da0fd9e79224,4.4.2,3.20,linux,noble,x86_64,LinkingTo only,L7,GPL (>= 3),source,72.0,150651465759
+secretbase,1.0.5,CRAN,1.0.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+sitmo,2.0.2,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.0.2,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+sourcetools,0.1.7-1,CRAN,0.1.7-1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+spatial,7.3-18,CRAN,7.3-18,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-2 | GPL-3,source,12.0,150651465759
+stable,1.1.6,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.1.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 2),binary,,150651465759
+statip,0.2.3,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.2.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL-3,binary,,150651465759
+stringi,1.8.7,CRAN,1.8.7,4.4.2,3.20,linux,noble,x86_64,declared,L7,file LICENSE,binary,,150651465759
+survival,3.8-3,CRAN,3.8-3,4.4.2,3.20,linux,noble,x86_64,declared,L7,LGPL (>= 2),binary,,150651465759
+sys,3.4.3,CRAN,3.4.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+systemfonts,1.2.3,CRAN,1.2.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,40.0,150651465759
+testthat,3.2.3,CRAN,3.2.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,36.0,150651465759
+textshaping,1.0.1,CRAN,1.0.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+tibble,3.3.0,CRAN,3.3.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+tidyr,1.3.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.3.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+tidyselect,1.2.1,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,1.2.1,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+timechange,0.3.0,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.3.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+tweenr,2.0.3,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,2.0.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+tzdb,0.5.0,CRAN,0.5.0,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+utf8,1.2.6,CRAN,1.2.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,Apache License (== 2.0) | file LICENSE,binary,,150651465759
+uwot,0.2.3,https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker,0.2.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,GPL (>= 3),binary,,150651465759
+vctrs,0.6.5,CRAN,0.6.5,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,27.0,150651465759
+vroom,1.6.6,CRAN,1.6.6,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,source,96.0,150651465759
+xfun,0.52,CRAN,0.52,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+xml2,1.3.8,CRAN,1.3.8,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+yaml,2.3.10,CRAN,2.3.10,4.4.2,3.20,linux,noble,x86_64,declared,L7,BSD_3_clause + file LICENSE,binary,,150651465759
+zip,2.3.3,CRAN,2.3.3,4.4.2,3.20,linux,noble,x86_64,declared,L7,MIT + file LICENSE,binary,,150651465759
+zlibbioc,1.52.0,Bioconductor,88140a7,4.4.2,3.20,linux,noble,x86_64,declared,L7,Artistic-2.0 + file LICENSE,binary,,150651465759
