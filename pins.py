@@ -1,0 +1,159 @@
+"""Read-only inspection of the exact Linux archive requests for the two projects."""
+import hashlib
+import io
+import json
+import re
+import tarfile
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+from catalogue import DISTRO, index, providers
+
+TARGETS = ("CytoML", "flowWorkspace", "ncdfFlow", "flowCore", "cytolib", "COMPASS")
+HOSTS = {"4.2.3": "3.16", "4.4.2": "3.20"}
+
+
+def get(url):
+    with urllib.request.urlopen(url, timeout=60) as response:
+        return response.read()
+
+
+def inventory():
+    locks, pins = {}, {}
+    for line in Path("pins.tsv").read_text().splitlines():
+        label, url = line.split()
+        raw = get(url)
+        lock = json.loads(raw)
+        r, bioc = lock["R"]["Version"], lock["Bioconductor"]["Version"]
+        packages = lock["Packages"]
+        marker = packages["BiocVersion"]["Version"]
+        compatible = HOSTS.get(r) == bioc and marker.startswith(bioc + ".")
+        locks[label] = dict(url=url, sha256=hashlib.sha256(raw).hexdigest(), r=r,
+                            bioc=bioc, marker=marker, compatible=compatible)
+        for package in TARGETS:
+            if package not in packages:
+                continue
+            record = packages[package]
+            version = record["Version"]
+            if record["Source"] == "Bioconductor":
+                source = "Bioconductor"
+                if record.get("RemoteSha", version) != version:
+                    raise ValueError(f"Unexpected pin in {label}: {package}")
+            elif record["Source"] == "GitHub" and re.fullmatch("[0-9a-f]{40}", record.get("RemoteSha", "")):
+                source = f'{record["RemoteUsername"]}/{record["RemoteRepo"]}@{record["RemoteSha"]}'
+            else:
+                raise ValueError(f"Review the origin of {package} in {label}")
+            key = (r, bioc, package, version, source, compatible)
+            pin = pins.setdefault(key, dict(package=package, version=version, source=source, r=r,
+                                             bioc=bioc, locks=[], compatible=compatible))
+            pin["locks"].append(label)
+            if "git_last_commit" in record:
+                revision = record["git_last_commit"]
+                if pin.setdefault("revision", revision) != revision:
+                    raise ValueError(f"Conflicting release revisions for {key}")
+            if compatible:
+                pin.update(os="linux", distro=DISTRO[bioc], arch="x86_64")
+    return locks, sorted(pins.values(), key=lambda p: (p["bioc"], TARGETS.index(p["package"])))
+
+
+def inspect(pin, url, md5=None):
+    result = dict(url=url)
+    try:
+        data = get(url)
+    except urllib.error.HTTPError as e:
+        return dict(result, status=e.code)
+    except (OSError, EOFError):
+        return dict(result, status="unreachable")
+    result.update(status=200, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+    if md5 and hashlib.md5(data).hexdigest() != md5:
+        return dict(result, issue="index checksum mismatch")
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+            member = tar.getmember(pin["package"] + "/DESCRIPTION")
+            if not member.isfile() or member.size > 1024 * 1024:
+                return dict(result, issue="invalid DESCRIPTION")
+            desc = tar.extractfile(member).read().decode()
+    except (tarfile.TarError, KeyError, UnicodeError, EOFError, OSError):
+        return dict(result, issue="invalid package archive")
+    fields = dict(re.findall(r"^([\w.]+): (.*)$", desc, re.M))
+    result["metadata"] = {k: fields[k] for k in ("Package", "Version", "Built", "License",
+                                               "git_branch", "git_last_commit", "NeedsCompilation")
+                          if k in fields}
+    if fields.get("Package") != pin["package"] or fields.get("Version") != pin["version"]:
+        return dict(result, issue="package or version mismatch")
+    if fields.get("git_branch") != "RELEASE_" + pin["bioc"].replace(".", "_"):
+        return dict(result, issue="unverified Bioconductor release")
+    if "revision" in pin and not fields.get("git_last_commit", "").startswith(pin["revision"]):
+        return dict(result, issue="unverified revision")
+    return result
+
+
+def audit(pin, indexes):
+    if not pin["compatible"] or pin["source"] != "Bioconductor":
+        return dict(pin, outcome="review")
+    pkg, version, bioc = pin["package"], pin["version"], pin["bioc"]
+    r = pin["r"].rsplit(".", 1)[0]
+    urls = providers(r, bioc, "linux-x86_64")
+    evidence = {}
+    for url in urls:
+        db = indexes[url]
+        evidence[url] = None if db is None else db.get(pkg, {}).get("Version", "absent")
+    binary = urls[0]
+    file = f"/{pkg}_{version}.tar.gz"
+    entry = (indexes[binary] or {}).get(pkg, {})
+    digest = entry.get("MD5sum") if entry.get("Version") == version else None
+    archive = inspect(pin, binary + file, digest)
+    row = dict(pin, indexes=evidence, binary=archive)
+    if archive["status"] == 200:
+        built = archive.get("metadata", {}).get("Built", "")
+        if not re.match(rf"^R {re.escape(r)}\.\d+; x86_64-[\w-]*linux-gnu; .*; unix$", built):
+            archive.setdefault("issue", "unverified binary platform")
+        if "issue" not in archive and digest:
+            return dict(row, outcome="binary candidate")
+    missing = archive["status"] in (404, 410) and all(
+        actual is not None and actual != version for actual in evidence.values())
+    source = f"https://bioconductor.org/packages/{bioc}/bioc/src/contrib"
+    row["source_archives"] = [inspect(pin, source + file)]
+    if row["source_archives"][0]["status"] in (404, 410):
+        row["source_archives"].append(inspect(pin, source + "/Archive/" + pkg + file))
+    last = row["source_archives"][-1]
+    if missing and last["status"] == 200 and "issue" not in last and not last["metadata"].get("Built"):
+        return dict(row, outcome="gap with source")
+    return dict(row, outcome="review")
+
+
+def report(data):
+    lines = ["# Historical Linux pin audit", "", f"Inspected {data['utc']}.",
+             "", "Each row combines lockfiles requesting the same pin on the same target. "
+             "A candidate passed archive checks only. A gap requires an absent exact binary, readable indexes "
+             "and an exact source archive. This audit performs no installs, compilation or publication.",
+             "", "| R | Bioc | Ubuntu amd64 | Pin | Locks | Binary HTTP | Outcome |",
+             "|---|---|---|---|---|---|---|"]
+    for p in data["pins"]:
+        cells = [p["r"], p["bioc"], p.get("distro", "unresolved"),
+                 p["package"] + " " + p["version"], ", ".join(p["locks"]),
+                 str(p.get("binary", {}).get("status", "—")), p["outcome"]]
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "## Inputs", ""])
+    for label, lock in data["locks"].items():
+        url = lock["url"].replace("raw.githubusercontent.com", "github.com").replace(
+            "Cells/", "Cells/blob/", 1).replace("StimGate/", "StimGate/blob/", 1)
+        note = "" if lock["compatible"] else (
+            f" — **review** declares {lock['bioc']}, pins BiocVersion {lock['marker']}. No host selected.")
+        lines.append(f"- [{label}]({url}) {url.split('/')[4]} / {url.split('/')[-2]}{note}")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    locks, pins = inventory()
+    urls = sorted({url for r, b in HOSTS.items() for url in providers(r.rsplit(".", 1)[0], b, "linux-x86_64")})
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        indexes = dict(zip(urls, pool.map(index, urls)))
+        rows = list(pool.map(lambda p: audit(p, indexes), pins))
+    data = dict(utc=datetime.now(timezone.utc).isoformat(), locks=locks, pins=rows)
+    Path("pins.json").write_text(json.dumps(data, indent=2) + "\n")
+    Path("PINS.md").write_text(report(data))
+    print(report(data))

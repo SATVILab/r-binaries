@@ -1,0 +1,21 @@
+name: Historical pins
+on:
+  pull_request:
+    paths: ['pins*', 'catalogue.py', '.github/workflows/pins.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 pins.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pins
+          path: |
+            pins.json
+            PINS.md
