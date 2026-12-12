@@ -15,7 +15,7 @@ from stage import validate_source
 
 def fetch(url):
     """Read a caller-validated public URL without credentials or redirects."""
-    if not re.fullmatch(r"https://(?:raw\.githubusercontent\.com|codeload\.github\.com|"
+    if not re.fullmatch(r"https://(?:raw\.githubusercontent\.com|api\.github\.com|codeload\.github\.com|"
                         r"cran\.r-project\.org|bioconductor\.org)/[A-Za-z0-9_./-]+", url):
         raise ValueError("Unsupported public URL")
     raw = subprocess.check_output(["curl", "-q", "-s", "--proto", "=https", "--max-time", "60",
@@ -198,7 +198,7 @@ def draft(lock, package, distro=None, builder=None, archive=None):
     manifest = dict(req, source_url=url, source_sha256=digest,
                     revision=revision(req, rec, fields, proof, digest),
                     authors=authors, license=fields["License"], patch_authors=[], builder=builder or "",
-                    justification="Exact lockfile pin missing from the checked upstream providers.",
+                    justification="Exact package pin missing from the checked upstream providers.",
                     reviewer="", redistribution_terms="", redistribution_approved=False)
     validate_source(manifest)
     inventory = read_requests("demand.csv") + read_requests("current.csv")

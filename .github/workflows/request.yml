@@ -1,0 +1,46 @@
+name: Request a binary
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Public package (locked name, cran::pkg, bioc::pkg@version, pkg<=version or owner/repo@ref)'
+        required: true
+        type: string
+      mode:
+        description: 'Use the exact lock pin or only its target environment'
+        type: choice
+        options: [lock, target]
+        required: true
+      profile:
+        description: 'Survey label or pinned raw GitHub renv.lock URL. Target mode also accepts 4.4.2/3.20/noble.'
+        default: L7
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check providers and source without running package code
+        env:
+          SPEC: ${{ inputs.package }}
+          MODE: ${{ inputs.mode }}
+          PROFILE: ${{ inputs.profile }}
+        run: |
+          case "$MODE" in lock|target) ;; *) exit 2 ;; esac
+          status=0
+          python3 prepare.py --public-only "--$MODE=$PROFILE" -- "$SPEC" > evidence.json || status=$?
+          test "$status" -le 1
+          jq -r '"Result for " + .checked.package + " " + .checked.version + " — " + .outcome' evidence.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: request-review
+          path: |
+            evidence.json
+            draft.json
+          retention-days: 7
