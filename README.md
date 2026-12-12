@@ -1,5 +1,8 @@
 # SATVI R binaries
 
+See the [compiled dependency audit](COMPILED.md) for all seven project lockfiles.
+It ranks measured cold source installs separately from current archive checks.
+
 ## What can I download today?
 
 **There are no published binaries in this repository yet.** Keep using
