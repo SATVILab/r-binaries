@@ -2,7 +2,7 @@
 
 ## CytoML publication status
 
-SATVILab/r-binaries is public. The [catalogue](releases.json) is empty.
+SATVILab/r-binaries is public. The [catalogue](releases.json) contains the verified CytoML receipt.
 Public distribution is authorised for CytoML 2.18.3 on R 4.4.2,
 Bioconductor 3.20 and Ubuntu noble x86_64. Use the [reviewed build](stimgate/approved-CytoML-2.18.3.json).
 The original request is retained unchanged. Run the workflow with upload disabled
@@ -14,6 +14,12 @@ Cytolib in Exhibit A. The exact cytolib 2.18.2 source declares AGPL-3.0-only
 after the [upstream licence change](https://github.com/RGLab/cytolib/commit/80822f4ab3e2e86c7d65ab326cfb93e5708f6159).
 Preserve both original notices and the protocol sources. Exclude the prebuilt
 dependency shared library. Reassess any change to these source archives.
+
+The maintainer explicitly approved a [single-target publication](https://github.com/SATVILab/r-binaries/actions/runs/49013013307)
+for the [tested build](https://github.com/SATVILab/r-binaries/actions/runs/49012052121).
+The one-time workflow was confined to a separate branch, the initial empty
+archive, the specific stage run, exact commit and binary digest. Future
+releases use the normal publisher.
 
 - Configure an independent required reviewer for the protected
   `approved-binary-publication` environment. Review the new build and digest
@@ -38,7 +44,7 @@ python3 lookup.py faust --target 0.5.5 RGLab/faust@f900614e98b3fb39c55c9b4f47f63
 |---|---:|---|
 | igraph 2.2.1 | 3.2 min | Reuse the [5,845,419-byte Posit archive](https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/igraph/igraph_2.2.1.tar.gz) first. Built with R 4.4.0 for Linux x86_64. [Tested on R 4.4.2](HISTORICAL.md). |
 | RGLab/faust 0.5.5 at f900614 | 1.5 min | RGLab index unavailable. SATVI lists 0.6.0. Neither a confirmed gap nor an exact Git match. |
-| CytoML 2.18.3 | 1.1 min | Confirmed gap with source. The [manifest](pins-CytoML-2.18.3.json) is pending licence and scientific review. |
+| CytoML 2.18.3 | 1.1 min | Confirmed gap with source. The [approved target](stimgate/approved-CytoML-2.18.3.json) is now published. |
 
 Run `python3 triage.py` to refresh from the immutable lock. An indexed binary is a candidate for testing. Prefer the original provider, including your R-universe registry when its release, Git identity and ABI match. `unknown` means an index failed, `review` means unresolved evidence, and `gap` requires actual absence on the checked paths. The stage command repeats discovery and stops for anything except a confirmed gap. An inventory match alone never approves redistribution.
 
@@ -62,7 +68,7 @@ python3 -m unittest test_selection
 3. Dispatch the read-only [stage workflow](.github/workflows/stage.yml) from the default branch. It runs `python3 stage.py reviewed.json source.tar.gz /out/stage`, checks the host, builds the package, stamps provenance on the installed copy, indexes it, reinstalls it and loads the namespace. `promotion.py prepare` checks the manifest against the resulting target, digest and archive metadata. It emits a `verified` artifact containing the proposed asset and `verified.json`.
 
 ```sh
-gh workflow run stage.yml -R OWNER/REPO -f manifest=reviewed.json
+gh workflow run stage.yml -R OWNER/REPO -f manifest=reviewed.json -f upload=true
 gh run download STAGE_RUN_ID -R OWNER/REPO -n verified -D review
 sha256sum review/*.tar.gz
 ```
