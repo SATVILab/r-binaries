@@ -1,6 +1,24 @@
 # Request, stage and publish one Linux binary
 
-A release maintainer can follow this workflow in any **asset-owning** repository. Keep the scripts, inventories, workflows and [versioned catalogue](releases.json) together there. No public SATVI builds are currently approved here. Do not change the visibility of the private infrastructure repository. Any decision to use another public release repository or expose metadata needs separate approval.
+## CytoML publication status
+
+SATVILab/r-binaries is public. The [catalogue](releases.json) is empty.
+Public distribution is authorised for CytoML 2.18.3 on R 4.4.2,
+Bioconductor 3.20 and Ubuntu noble x86_64. **Hold staging and publication**
+until the following conditions are met.
+
+- Complete the source and licence review, including RProtoBufLib and its
+  bundled code. Verify notices and corresponding source for all linked code.
+  Record actual clearance in the [manifest](pins-CytoML-2.18.3.json).
+- Verify that staging delivers the [required source files](#corresponding-source-for-agpl-30-only-builds)
+  alongside the reviewed binary. Public Actions artifacts can be downloaded
+  before a release is published.
+- Configure an independent required reviewer for the protected
+  `approved-binary-publication` environment. Review the new build and digest
+  there before publishing.
+
+Other organisations should keep these scripts, workflows, inventories and
+catalogue in their own public asset repository and obtain their own approvals.
 
 ## Triage a measured restore
 
@@ -16,7 +34,7 @@ python3 lookup.py faust --target 0.5.5 RGLab/faust@f900614e98b3fb39c55c9b4f47f63
 
 | Pin | Source build | Decision |
 |---|---:|---|
-| igraph 2.2.1 | 3.2 min | Review the [5,845,419-byte Posit archive](https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/igraph/igraph_2.2.1.tar.gz) first. Built with R 4.4.0 for Linux x86_64. Verify usability on 4.4.2 before claiming coverage. |
+| igraph 2.2.1 | 3.2 min | Reuse the [5,845,419-byte Posit archive](https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/igraph/igraph_2.2.1.tar.gz) first. Built with R 4.4.0 for Linux x86_64. [Tested on R 4.4.2](HISTORICAL.md). |
 | RGLab/faust 0.5.5 at f900614 | 1.5 min | RGLab index unavailable. SATVI lists 0.6.0. Neither a confirmed gap nor an exact Git match. |
 | CytoML 2.18.3 | 1.1 min | Confirmed gap with source. The [manifest](pins-CytoML-2.18.3.json) is pending licence and scientific review. |
 
@@ -75,12 +93,12 @@ Only a merged index PR exposes the new pin to consumers of the default branch. K
 
 ## Consumers and other organisations
 
-Use the API in [renvvv #109](https://github.com/MiguelRodo/renvvv/pull/109) once available. Substitute the trusted owner and asset repository. The examples illustrate the interface for a future approved CytoML release. No CytoML release is claimed.
+See the [installation guide](README.md#check-for-a-compatible-build) for a compatible version of renvvv. Substitute your trusted owner and asset repository. Choose one install command after a compatible release appears.
 
 ```r
-renvvv::renvvv_github_release_binaries("CytoML", repo = "SATVILab/r-binaries")
-renvvv::renvvv_install_github_release_binary("CytoML@2.18.3", repo = "SATVILab/r-binaries")
-renvvv::renvvv_install_github_release_binary("CytoML@latest", repo = "SATVILab/r-binaries")
+renvvv::renv3_github_release_binaries("CytoML", repo = "SATVILab/r-binaries")
+renvvv::renv3_install_github_release_binary("CytoML@2.18.3", repo = "SATVILab/r-binaries")
+renvvv::renv3_install_github_release_binary("CytoML@latest", repo = "SATVILab/r-binaries")
 ```
 
 The owner publishes a root `releases.json` with `schema` 1 and an `assets` array at `https://raw.githubusercontent.com/OWNER/REPO/HEAD/releases.json`. Each entry is an approved receipt with the source pin and archive URL, source and binary SHA256, target tuple, licence, review, `status` set to `published` and one direct GitHub release asset URL. Standard R repositories still use their own PACKAGES indexes. For a one-off `renv::install(approved$url)`, independently verify the exact target, origin and bytes first. A direct URL bypasses the helper's checks.
@@ -89,24 +107,18 @@ For an organisation image, set `RENVVV_RELEASE_CATALOGUE` once to the trusted ca
 
 The [monthly workflow](.github/workflows/monthly.yml) reads only [keep-latest.csv](keep-latest.csv). The first row selects stable CytoML for R 4.6.2, Bioconductor 3.24 and Ubuntu resolute x86_64. `python3 monthly.py` and manual dispatch are read-only. Only a scheduled confirmed gap can create an issue, with duplicate suppression. Source release and R requirements narrow the candidate. Verify the full dependency closure during review. No scheduled build, release, lock update or platform expansion occurs.
 
-## Private StimGate review
+## Historical StimGate trial
 
-The manual [StimGate trial](.github/workflows/stimgate.yml) is available only
-on the private default branch. It checks upstream before building and again
-at staging. A disposable official Bioconductor 3.20 image provides the
-locked dependency closure for CytoML 2.18.3. The producer compiles the
-checksum-pinned source once. Two disconnected consumers test the indexed
-binary and cache separately with compilers blocked and compare the FlowJo
-results to the recorded reference. This is a package-level test, not a
-full StimGate restore. No existing image is updated.
+The [trial](https://github.com/SATVILab/r-binaries/actions/runs/49002419442)
+compiled CytoML 2.18.3 once in a disposable Bioconductor 3.20 environment.
+Two disconnected consumers reproduced 24 FlowJo counts with compilers
+blocked, first from the binary and then from cache. This tested a package
+and its dependencies. The full StimGate project was outside this trial.
 
-The builder ID is local to the run. The private artifact expires after
-seven days. A failed consumer test may still leave evidence for diagnosis.
-This is **not a release input**. Promotion rejects trial records even if
-someone changes the approval flag. Before a release, agree a public asset
-owner, review the AGPL obligations, bundled code, attribution, corresponding
-source and scientific results, then follow the reviewed build procedure
-above with a pinned reproducible builder. Review the resulting digest.
+The [trial workflow](.github/workflows/stimgate.yml) runs only in private
+repositories and is disabled here by its visibility check. The private
+trial artifacts were removed. Build a fresh candidate using the reviewed
+procedure above. Promotion rejects trial records.
 
 ## Corresponding source for AGPL-3.0-only builds
 
