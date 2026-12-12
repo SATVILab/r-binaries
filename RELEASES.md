@@ -107,3 +107,13 @@ someone changes the approval flag. Before a release, agree a public asset
 owner, review the AGPL obligations, bundled code, attribution, corresponding
 source and scientific results, then follow the reviewed build procedure
 above with a pinned reproducible builder. Review the resulting digest.
+
+## Corresponding source for AGPL-3.0-only builds
+
+Review the linked code as well as the package. The verified artifact must
+include the original `source.tar.gz`, a `corresponding-source.tar.gz` bundle
+with the exact package, linked dependency sources, notices and build scripts,
+and its `corresponding-source.sha256`. Inspect the bundle before approving the
+deployment. The publisher checks both hashes without extracting the bundle,
+includes a target-specific source archive and AGPL text alongside the binary,
+and checks their anonymous downloads before indexing.

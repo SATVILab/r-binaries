@@ -27,6 +27,33 @@ class Selection(unittest.TestCase):
             self.request = next(csv.DictReader(stream))
         self.pin = dict(self.request, version="2.26.0")
 
+    def test_corresponding_source(self):
+        record = json.loads(Path("pins-CytoML-2.18.3.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                publish.corresponding_source(root, record)
+            upstream = root / "source.tar.gz"
+            upstream.write_bytes(b"Original")
+            record["source_sha256"] = stage.sha256(upstream)
+            bundle = root / "corresponding-source.tar.gz"
+            bundle.write_bytes(b"Includes linked dependencies and build scripts")
+            (root / "corresponding-source.sha256").write_text(stage.sha256(bundle))
+            assets = publish.corresponding_source(root, record)
+            self.assertEqual(len(assets), 2)
+            self.assertIn(bundle, assets.values())
+            with patch("subprocess.run") as get:
+                get.side_effect = lambda cmd, **kw: shutil.copyfile(
+                    assets[cmd[-1].split("/")[-1]], cmd[-2])
+                publish.verify_supplements("https://example.org/tag/binary", assets)
+                self.assertEqual(get.call_count, 2)
+                get.side_effect = lambda cmd, **kw: Path(cmd[-2]).write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "Public source"):
+                    publish.verify_supplements("https://example.org/tag/binary", assets)
+            bundle.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                publish.corresponding_source(root, record)
+
     def test_bioc_release_notes_keep_notices_literal(self):
         record = json.loads(Path("pins-CytoML-2.18.3.json").read_text())
         record.update(sha256="b" * 64, bytes=1024, patch_authors=["A", "B"],
