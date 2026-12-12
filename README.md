@@ -1,6 +1,6 @@
 # SATVI R binaries
 
-**This public archive has no published binaries yet.** Check the
+**[CytoML 2.18.3](https://github.com/SATVILab/r-binaries/releases/tag/CytoML-2.18.3) is available.** Check the
 [release catalogue](releases.json) or [GitHub Releases](https://github.com/SATVILab/r-binaries/releases).
 Use [Bioconductor](https://bioconductor.org/), CRAN and
 [SATVI R-universe](https://satvilab.r-universe.dev/) where they supply a
@@ -8,10 +8,12 @@ compatible build. This archive fills verified gaps without mirroring upstream.
 
 ## Can I install CytoML 2.18.3?
 
-For StimGate on R 4.4.2, Bioconductor 3.20 and Ubuntu 24.04 x86_64, the
-[upstream survey](PINS.md) found no matching binary. Use the locked source
-for now. Public distribution of this target has been authorised, but
-[publication](RELEASES.md#cytoml-publication-status) still requires the verified release and index entry.
+Use **R 4.4.2, Bioconductor 3.20 and Ubuntu 24.04 x86-64** with the
+matching dependencies already installed. The [release](https://github.com/SATVILab/r-binaries/releases/tag/CytoML-2.18.3)
+includes the binary, corresponding source and licence. The [offline replay](https://github.com/SATVILab/r-binaries/actions/runs/49012052121)
+matched all 24 primary reference counts on both launches with one BLAS
+and OpenMP thread. See [historical differences](https://github.com/SATVILab/r-binaries/issues/2#issuecomment-7650666139)
+before comparing with earlier analyses.
 
 ## Check for a compatible build
 

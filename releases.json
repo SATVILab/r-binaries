@@ -1,4 +1,126 @@
 {
   "schema": 1,
-  "assets": []
+  "assets": [
+    {
+      "package": "CytoML",
+      "version": "2.18.3",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "arch": "x86_64",
+      "distro": "noble",
+      "source": "Bioconductor",
+      "source_url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+      "source_sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+      "revision": "fee1f6f77fb66a28f90bacb007f62713f1166ff9",
+      "authors": "Mike Jiang, Jake Wagner",
+      "license": "AGPL-3.0-only",
+      "patch_authors": [],
+      "justification": "Comp24StimGate requires the exact version missing from the Bioconductor 3.20 Linux index. Posit delivered source.",
+      "reviewer": "MiguelRodo",
+      "builder": "stimgate-deps@sha256:5137a8475a56fedc1c1b8fbf92497ec4ff9af666c50119269706f81c0aaf9ed4",
+      "redistribution_terms": "MiguelRodo approved public redistribution of this exact unpatched target under AGPL-3.0-only. Retain upstream attribution and notices. Provide the AGPLv3 licence and complete corresponding source alongside the binary in the same release, including the exact original CytoML archive and build scripts.",
+      "redistribution_approved": true,
+      "builder_files": {
+        "Dockerfile": "257ead58ee1518c4012d0f9157a4c0e0aa047fda00b431f7a2ba252a00ec2590",
+        "build.sh": "7ac12b3fb8d5b3b9eac9f63e4740440ae56598c0c1b0f8bc1c5c36956e59adbc",
+        "build-deps.sh": "8a70859d6007b7bd9187b3724599567a1709fd5608405e5e5a4d1b0a0f43ba03"
+      },
+      "builder_base": "docker.io/bioconductor/bioconductor_docker:RELEASE_3_20@sha256:5053f59de1c1a79b5a05d820ba722bae62ded0c1042e547189aa0226f111ea7e",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "builder_commit": "e1815aa7269c8b70d71304bf86867637c819a07d",
+      "checked": {
+        "package": "CytoML",
+        "version": "2.18.3",
+        "source": "Bioconductor",
+        "r_patch": "4.4.2",
+        "bioc": "3.20",
+        "os": "linux",
+        "distro": "noble",
+        "arch": "x86_64",
+        "evidence": {
+          "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+            "2.18.1"
+          ],
+          "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+            "2.26.0"
+          ],
+          "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+        },
+        "outcome": "gap",
+        "archive": {
+          "package": "CytoML",
+          "version": "2.18.3",
+          "source": "Bioconductor",
+          "r": "4.4.2",
+          "bioc": "3.20",
+          "locks": [
+            "L7"
+          ],
+          "compatible": true,
+          "revision": "fee1f6f",
+          "os": "linux",
+          "distro": "noble",
+          "arch": "x86_64",
+          "indexes": {
+            "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+              "2.18.1"
+            ],
+            "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+              "2.26.0"
+            ],
+            "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+          },
+          "binary": {
+            "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3_R_x86_64-pc-linux-gnu.tar.gz",
+            "status": 404,
+            "index_md5": null
+          },
+          "plain_filename": {
+            "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3.tar.gz",
+            "status": 404
+          },
+          "ppm": {
+            "url": "https://packagemanager.posit.co/bioconductor/__linux__/noble/latest/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+            "status": 200,
+            "bytes": 8435565,
+            "sha256": "0a187d2c0c1f461d1ef1aea37dedca0371edfbeac531b98c38659d71f7a3e079",
+            "metadata": {
+              "Package": "CytoML",
+              "Version": "2.18.3",
+              "License": "AGPL-3.0-only",
+              "git_branch": "RELEASE_3_20",
+              "git_last_commit": "fee1f6f",
+              "NeedsCompilation": "yes"
+            }
+          },
+          "source_archives": [
+            {
+              "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+              "status": 200,
+              "bytes": 8445817,
+              "sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+              "metadata": {
+                "Package": "CytoML",
+                "Version": "2.18.3",
+                "License": "AGPL-3.0-only",
+                "git_branch": "RELEASE_3_20",
+                "git_last_commit": "fee1f6f",
+                "NeedsCompilation": "yes"
+              }
+            }
+          ],
+          "outcome": "gap with source"
+        }
+      },
+      "utc": "2026-12-12T18:53:30.719569+00:00",
+      "os_release": "7.0.0-1020-azure",
+      "outcome": "tested",
+      "sha256": "90e4bed940a752d1f97976a5bee6569e9268dbb984a474293335ca9825a12e24",
+      "bytes": 26202644,
+      "path": "src/contrib/CytoML_2.18.3.tar.gz",
+      "url": "https://github.com/SATVILab/r-binaries/releases/download/CytoML-2.18.3/CytoML_2.18.3-linux-noble-x86_64-R4.4.2-Bioc3.20.tar.gz",
+      "status": "published"
+    }
+  ]
 }
