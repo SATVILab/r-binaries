@@ -1,0 +1,21 @@
+{
+  "package": "CytoML",
+  "version": "2.18.3",
+  "r_patch": "4.4.2",
+  "bioc": "3.20",
+  "os": "linux",
+  "arch": "x86_64",
+  "distro": "noble",
+  "source": "Bioconductor",
+  "source_url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+  "source_sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+  "revision": "fee1f6f77fb66a28f90bacb007f62713f1166ff9",
+  "authors": "Mike Jiang, Jake Wagner",
+  "license": "AGPL-3.0-only",
+  "patch_authors": [],
+  "justification": "Comp24StimGate requires the exact version missing from the Bioconductor 3.20 Linux index. Posit delivered source.",
+  "reviewer": "",
+  "builder": "",
+  "redistribution_terms": "",
+  "redistribution_approved": false
+}

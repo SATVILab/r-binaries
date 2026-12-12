@@ -1,6 +1,6 @@
 # Historical Linux pin audit
 
-Inspected 2026-12-12T10:53:26.021985+00:00.
+Inspected 2026-12-12T10:55:04.572962+00:00.
 
 Each row combines lockfiles requesting the same pin on the same target. A candidate passed archive checks only. A gap requires an absent exact binary, readable indexes and an exact source archive. This audit performs no installs, compilation or publication.
 

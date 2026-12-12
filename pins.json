@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-12T10:53:26.021985+00:00",
+  "utc": "2026-12-12T10:55:04.572962+00:00",
   "locks": {
     "L1": {
       "url": "https://raw.githubusercontent.com/SATVILab/CompACSCyTOFTCells/8ed33b304fc75c73010a5b1abdcfc5575c6e6865/.devcontainer/renv/AnalysisACSCyTOFCytokinesTCells-flowsom_branch/renv.lock",
@@ -399,9 +399,13 @@
         "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
       },
       "binary": {
-        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3.tar.gz",
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3_R_x86_64-pc-linux-gnu.tar.gz",
         "status": 404,
         "index_md5": null
+      },
+      "plain_filename": {
+        "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3.tar.gz",
+        "status": 404
       },
       "ppm": {
         "url": "https://packagemanager.posit.co/bioconductor/__linux__/noble/latest/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
