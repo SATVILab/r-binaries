@@ -16,15 +16,23 @@ target$Packages <- lock$Packages[c(deps, pkgs)]
 for (pkg in pkgs) {
   pin <- lock$Packages[[pkg]]
   if (cold) {
-    target$Packages[[pkg]] <- list(Package = pkg, Version = pin$Version,
-      Source = "Local", Path = normalizePath(files[[pkg]]))
+    pin$Path <- normalizePath(files[[pkg]])
+    pin$Hash <- NULL
+    if (pkg == "igraph") {
+      pin$RemoteType <- "standard"
+      pin$RemoteReposName <- pin$Repository
+    }
+    target$Packages[[pkg]] <- pin
   } else {
     hash <- readLines(paste0(pkg, ".hash"))
     stopifnot(length(hash) == 1L, grepl("^[a-f0-9]{32}$", hash))
     target$Packages[[pkg]]$Hash <- hash
   }
 }
-time <- system.time(renv::restore(project = getwd(), library = lib, lockfile = target,
+time <- system.time(if (cold) {
+  renv::install(target$Packages[pkgs], project = getwd(), library = lib,
+                dependencies = FALSE, prompt = FALSE, transactional = FALSE)
+} else renv::restore(project = getwd(), library = lib, lockfile = target,
   packages = pkgs, exclude = deps, prompt = FALSE, transactional = FALSE,
   retry = FALSE, strict = TRUE))
 .libPaths(c(lib, .Library))
