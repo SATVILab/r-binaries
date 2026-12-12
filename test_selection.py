@@ -38,6 +38,27 @@ class Selection(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "published"):
                 stage.confirmed_gap(self.pin)
 
+    def test_private_trial_cannot_be_promoted(self):
+        req = json.loads(Path("pins-CytoML-2.18.3.json").read_text())
+        req["builder"] = "trial@sha256:" + "f" * 64
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            src = root / "source"
+            src.write_bytes(b"fixture")
+            with self.assertRaisesRegex(ValueError, "Required strings"):
+                stage.review(req, src)
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                stage.review(req, src, private_trial=True)
+            req["source_sha256"] = stage.sha256(src)
+            stage.review(req, src, private_trial=True)
+            self.assertTrue(req["private_trial"])
+            req.update(outcome="tested", redistribution_approved=True)
+            (root / "build.json").write_text(json.dumps(req))
+            with self.assertRaisesRegex(ValueError, "reviewed"):
+                promotion.candidate(root, "org/repo", root / "dist")
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                stage.review(req, src, private_trial=True)
+
     def test_git(self):
         sha = "a" * 40
         pin = dict(self.pin, source="org/pkg@" + sha)

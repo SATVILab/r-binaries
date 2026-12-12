@@ -1,6 +1,6 @@
 # Exact binary survey
 
-Checked 2026-12-12T10:52:40.116344+00:00. See [definitions](README.md#coverage).
+Checked 2026-12-12T10:52:40.116344+00:00. See [definitions](AUDIT.md#coverage).
 
 | R | Bioc | OS | Arch | Indexed | Review | Unknown | Gap |
 |---|---|---|---|---:|---:|---:|---:|

@@ -36,14 +36,19 @@ def validate_source(request):
         raise ValueError("Review source URL")
 
 
-def review(request, archive):
+def review(request, archive, *, private_trial=False):
     fields = ("r_patch", "bioc", "package", "version", "source", "os", "arch",
-              "source_url", "revision", "authors", "license", "builder", "reviewer",
-              "redistribution_terms", "justification")
+              "source_url", "revision", "authors", "license", "builder", "justification")
+    if private_trial:
+        if request.get("redistribution_approved") is not False:
+            raise ValueError("Private trial requires an explicitly unapproved manifest")
+        request["private_trial"] = True
+    else:
+        fields += ("reviewer", "redistribution_terms")
     if any(not isinstance(request.get(k), str) or not request[k].strip()
            for k in fields if not (k == "bioc" and request[k] is None)):
         raise ValueError(f"Required strings: {fields}")
-    if request.get("redistribution_approved") is not True or not isinstance(request.get("patch_authors"), list):
+    if (not private_trial and request.get("redistribution_approved") is not True) or not isinstance(request.get("patch_authors"), list):
         raise ValueError("Review redistribution terms and record patch authors")
     if sha256(archive) != request["source_sha256"]:
         raise ValueError("Source checksum mismatch")
@@ -81,10 +86,10 @@ def confirmed_gap(request):
     return proof
 
 
-def build(request, archive, destination):
+def build(request, archive, destination, *, private_trial=False):
     if destination.exists():
         raise FileExistsError(destination)
-    req = review(request, archive)
+    req = review(request, archive, private_trial=private_trial)
     host = {"Darwin": "macos", "Windows": "windows", "Linux": "linux"}[platform.system()]
     machine = platform.machine().lower()
     arch = {"amd64": "x86_64", "aarch64": "arm64"}.get(machine, machine)

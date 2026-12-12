@@ -84,3 +84,22 @@ The owner publishes a root `releases.json` with `schema` 1 and an `assets` array
 For an organisation image, set `RENVVV_RELEASE_CATALOGUE` once to the trusted catalogue URL in the [image configuration](https://github.com/SATVILab/devcontainers/pull/30). Set `RENVVV_PROVIDER_PROFILE=custom` and `RENVVV_PROVIDER_URLS=https://YOUR-ORG.r-universe.dev` to select your registry. Leave the catalogue unset and select `none` to opt out of extras. Docker and Codespaces can share the image. Apptainer can reuse its prewarmed cache without a release token. Standard upstream providers remain available. The image helper tries original lockfile pins first. For remaining gaps it can warm compatible newer cache entries or ordinary provider binaries. Set `RENVVV_PREWARM_RELAXED=false` to disable the second pass. Inspect `report$exact` and `report$results` for deviations, source builds and failures. Git pins stay fixed. A manual `@latest` selects the highest approved compatible version, regardless of tag dates. It never changes a project lockfile.
 
 The [monthly workflow](.github/workflows/monthly.yml) reads only [keep-latest.csv](keep-latest.csv). The first row selects stable CytoML for R 4.6.2, Bioconductor 3.24 and Ubuntu resolute x86_64. `python3 monthly.py` and manual dispatch are read-only. Only a scheduled confirmed gap can create an issue, with duplicate suppression. Source release and R requirements narrow the candidate. Verify the full dependency closure during review. No scheduled build, release, lock update or platform expansion occurs.
+
+## Private StimGate review
+
+The manual [StimGate trial](.github/workflows/stimgate.yml) is available only
+on the private default branch. It checks upstream before building and again
+at staging. A disposable official Bioconductor 3.20 image provides the
+locked dependency closure for CytoML 2.18.3. The producer compiles the
+checksum-pinned source once. Two disconnected consumers test the indexed
+binary and cache separately with compilers blocked and compare the FlowJo
+results to the recorded reference. This is a package-level test, not a
+full StimGate restore. No existing image is updated.
+
+The builder ID is local to the run. The private artifact expires after
+seven days. A failed consumer test may still leave evidence for diagnosis.
+This is **not a release input**. Promotion rejects trial records even if
+someone changes the approval flag. Before a release, agree a public asset
+owner, review the AGPL obligations, bundled code, attribution, corresponding
+source and scientific results, then follow the reviewed build procedure
+above with a pinned reproducible builder. Review the resulting digest.

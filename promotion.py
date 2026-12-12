@@ -49,7 +49,8 @@ def candidate(stage, repository, destination):
     record = json.loads((stage / "build.json").read_text())
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repository):
         raise ValueError("Expected owner/repository")
-    if record.get("outcome") != "tested" or record.get("redistribution_approved") is not True:
+    if (record.get("private_trial") or record.get("outcome") != "tested"
+            or record.get("redistribution_approved") is not True):
         raise ValueError("Requires a reviewed and tested stage")
     binary = (stage / record["path"]).resolve()
     if not binary.is_relative_to(stage.resolve()) or sha256(binary) != record["sha256"]:
@@ -77,7 +78,7 @@ def check_release(record):
     for field in ("authors", "reviewer", "license", "redistribution_terms", "justification"):
         if not isinstance(record.get(field), str) or not record[field].strip():
             raise ValueError("Missing approval or provenance: " + field)
-    if (record.get("fixture") or record["outcome"] != "tested"
+    if (record.get("fixture") or record.get("private_trial") or record["outcome"] != "tested"
             or record["redistribution_approved"] is not True
             or not isinstance(record["patch_authors"], list)
             or not re.fullmatch(r"[a-zA-Z0-9._/:+-]+@sha256:[0-9a-f]{64}", record["builder"])

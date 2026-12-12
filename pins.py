@@ -164,7 +164,7 @@ def report(data):
         lines.append("| " + " | ".join(cells) + " |")
     lines.extend(["", "See [pins.json](pins.json) for source and binary URLs, HTTP results, "
                   "checksums, byte counts, release branches and platform metadata. "
-                  "See [validation and publication notes](README.md#historical-cytometry-pins) "
+                  "See [validation and publication notes](AUDIT.md#historical-cytometry-pins) "
                   "before considering a build.", "", "## Inputs", ""])
     for label, lock in data["locks"].items():
         repo, revision, path = lock["url"].split("/", 6)[4:]

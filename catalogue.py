@@ -141,7 +141,7 @@ def read_requests(path):
 
 
 def report(data):
-    lines = ["# Exact binary survey", "", f'Checked {data["utc"]}. See [definitions](README.md#coverage).',
+    lines = ["# Exact binary survey", "", f'Checked {data["utc"]}. See [definitions](AUDIT.md#coverage).',
              "", "| R | Bioc | OS | Arch | Indexed | Review | Unknown | Gap |",
              "|---|---|---|---|---:|---:|---:|---:|"]
     counts = Counter()

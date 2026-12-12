@@ -1,0 +1,54 @@
+name: Private StimGate CytoML candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: stimgate-candidate
+jobs:
+  trial:
+    if: github.event.repository.private && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Confirm the historical binary gap before building dependencies
+        run: |
+          python3 - <<'PY'
+          import json, stage
+          print(json.dumps(stage.confirmed_gap(json.load(open("pins-CytoML-2.18.3.json")))))
+          PY
+      - name: Prepare the pinned StimGate dependency image without CytoML
+        run: bash stimgate/build.sh
+      - name: Compile and check the single private binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir input output
+          cp -- *.py *.R *.csv pins*.json releases.json input/
+          curl -qfsSL --retry 2 --proto '=https' --max-time 300 "$(jq -er .source_url pins-CytoML-2.18.3.json)" -o input/source.tar.gz
+          image=$(docker image inspect --format '{{.Id}}' stimgate-deps)
+          docker run --rm -i --platform linux/amd64 --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -e BUILDER="stimgate-deps@$image" -v "$PWD/input:/producer:ro" -v "$PWD/output:/out" \
+            -w /producer --entrypoint python3 "$image" - <<'PY'
+          from pathlib import Path
+          import json, os, stage, promotion
+          request = json.loads(Path("pins-CytoML-2.18.3.json").read_text())
+          request["builder"] = os.environ["BUILDER"]
+          root = Path("/out/stage")
+          stage.build(request, Path("/producer/source.tar.gz"), root, private_trial=True)
+          promotion.verify_binary(root / request["path"], request)
+          print(json.dumps(request))
+          PY
+          docker run --rm --entrypoint cat "$image" /opt/stimgate/packages.csv > output/dependencies.csv
+      - name: Discover the binary and replay FlowJo in two disconnected containers
+        run: bash stimgate/consumer.sh
+      - name: Retain private evidence and candidate separately from approved releases
+        if: always() && hashFiles('output/stage/build.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unapproved-stimgate-review
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
