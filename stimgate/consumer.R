@@ -51,7 +51,7 @@ if (cold) {
 }
 urls <- plan$repositories
 urls["BioCsoft"] <- "https://bioconductor.org/packages/3.20/bioc"
-options(pkgType = "source", renv.config.install.shortcuts = FALSE,
+options(renv.cache.linkable = TRUE, pkgType = "source", renv.config.install.shortcuts = FALSE,
         renv.bioconductor.repos = urls["BioCsoft"], renv.config.pak.enabled = FALSE)
 renv::restore(project = getwd(), library = lib, lockfile = target, packages = pkg,
               exclude = deps, repos = urls, strict = TRUE, prompt = FALSE,
