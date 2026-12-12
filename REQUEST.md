@@ -1,6 +1,6 @@
 # Request a binary
 
-Choose **Run workflow** in [Request a binary](https://github.com/SATVILab/r-binaries/actions/workflows/request.yml) or use the commands below with Python 3.10+ and curl. The default **lock** mode accepts a package name and requires that exact record. **Target** mode only uses the environment and deliberately ignores recorded package pins. The form accepts public inputs only. Use the CLI for local files.
+Anyone can [open a public request](https://github.com/SATVILab/r-binaries/issues/new?template=build.yml) or use the local commands below with Python 3.10+ and curl. Maintainers can choose **Run workflow** in [Request a binary](https://github.com/SATVILab/r-binaries/actions/workflows/request.yml). The default **lock** mode accepts a package name and requires that exact record. **Target** mode only uses the environment and deliberately ignores recorded package pins. The form accepts public inputs only. Use the CLI for local files.
 
 ```sh
 python3 prepare.py CytoML --lock L7
