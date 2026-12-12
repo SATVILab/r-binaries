@@ -166,6 +166,112 @@ def write_csv(rows):
         writer.writerows(rows)
 
 
+def assessment(record):
+    if record["source"] == PAK:
+        return "r-lib channel review"
+    if record.get("ppm"):
+        archive = record["ppm"][-1]
+        built = archive.get("metadata", {}).get("Built", "")
+        if archive.get("issue") or archive["status"] != 200:
+            return "Review archive" if record["outcome"] != "unknown" else "Unavailable"
+        if re.match(r"R \d+\.\d+\.\d+; x86_64-[^;]*linux-gnu;", built):
+            return f"[PPM {built.split(';')[0]}]({archive['url']})"
+        if not built and record["outcome"] == "gap":
+            return "Source only at PPM"
+    if record.get("candidates"):
+        return "Verify index hit"
+    if record["outcome"] == "gap":
+        if "@" in record["source"]:
+            return "Git pin absent from indexes"
+        return "Gap on checked paths"
+    return {"unknown": "Unavailable", "review": "Verify provenance",
+            "indexed": "Review binary", "published": "Published"}[record["outcome"]]
+
+
+def report(locks, rows, evidence):
+    from lookup import same
+    measured = [r for r in rows if r["method"] == "source"]
+    methods = Counter(r["method"] for r in rows)
+    ppm = sum(assessment(result).startswith("[PPM ") for result in evidence["records"])
+    n = sum(len(r["locks"].split()) for r in rows)
+    lines = ["# Compiled dependencies in the project lockfiles", "",
+             f"{n} occurrences yield **{len(rows)} distinct targets**. The exact cold jobs recorded "
+             f"{methods['binary']} binary installations and {len(measured)} source installations in this set. "
+             f"{methods['unmeasured']} targets lack a successful install observation. "
+             "A source installation alone does not prove native compilation or a missing upstream binary.", "",
+             "[All exact targets](compiled.csv) · [Archive evidence](compiled-upstream.json) · "
+             "[Job observations](compiled-observed.json) · [Immutable locks](compiled-locks.tsv)", "",
+             "## Lock coverage", "",
+             "| Lock | Profile | R | Bioc declared / marker | Platform | Native signals / records |",
+             "|---|---|---|---|---|---:|"]
+    for label, lock in locks.items():
+        records = lock["records"]
+        name = lock["url"].split("/")[-2] if "/.devcontainer/" in lock["url"] else "Comp24StimGate"
+        distro = DISTRO[lock["bioc"]] + " x86_64" if lock["compatible"] else "**Review, excluded**"
+        count = str(sum(bool(native(r)) for r in records.values())) if lock["compatible"] else "unknown"
+        lines.append(f'| {label} | [{name}]({lock["url"]}) | {lock["r_patch"]} | '
+                     f'{lock["bioc"]} / {lock["marker"]} | {distro} | {count} / {len(records)} |')
+    lines.extend(["", "The ACS report (L6) declares 3.15 but pins BiocVersion 3.16.0. "
+                  "Its package records lack compilation flags. Resolve the release conflict before choosing an image. "
+                  "No lock was edited.", "",
+                  "## Measured source installs", "",
+                  f'Archive check at {evidence["checked"]}. Only these measured targets were queried. '
+                  "Check the linked observations for HTTP status, metadata, digests and exact endpoints. "
+                  f"The {ppm} PPM links point to Posit archives with matching package versions and Linux architecture. "
+                  "Their R patch may differ from the requested patch. Verify the ABI and load the exact package before relying on it. "
+                  "Unavailable means at least one relevant index could not be read. "
+                  "Review includes missing archive identity, release or Git evidence. No row grants approval to publish.", ""])
+    for label, (job, _) in JOBS.items():
+        candidates = [r for r in measured if r["job"] == job]
+        lock = locks[label]
+        lines.extend([f'### [{label} benchmark]({RUN}/job/{job})', "",
+                      f'R {lock["r_patch"]}, Bioconductor {lock["bioc"]}, Ubuntu '
+                      f'{DISTRO.get(lock["bioc"], "unresolved")} x86_64.', "",
+                      "| Pin | Source | Locks | Build seconds | Licence from lock | Current evidence |",
+                      "|---|---|---|---:|---|---|"])
+        for row in sorted(candidates, key=lambda r: (-(r["seconds"] or 0), r["package"])):
+            record, = [candidate for candidate in evidence["records"] if same(row, candidate)]
+            name = f'{row["package"]} {row["version"]}'
+            source = row["source"]
+            if "@" in source:
+                repo, sha = source.split("@")
+                source = f"[{repo}@{sha[:8]}](https://github.com/{repo}/tree/{sha})"
+            if source == PAK:
+                source = "r-lib (exception)"
+            if row["native"] == "LinkingTo only":
+                name += " †"
+            license = row["license"].replace("|", "\\|")
+            seconds = f'{row["seconds"]:g}' if row["seconds"] is not None else "unknown"
+            lines.append(f'| {name} | {source} | {row["locks"]} | {seconds} | {license} | {assessment(record)} |')
+        lines.append("")
+    lines.extend(["## Interpretation and reproduction", "",
+                  "The [historical run](" + RUN + ") used the archive-cran-pak scope and exact cold policy. "
+                  "L3 installed 303 packages but failed two project packages. L7 installed 347. "
+                  "The table uses only logged successes with an identical lock SHA256. "
+                  "Multiple lock IDs indicate potential reuse. Each duration comes from one job. "
+                  "Times use the rounded installer output converted to seconds. Parallel times overlap.", "",
+                  "The [benchmark script](https://github.com/SATVILab/devcontainers/blob/"
+                  "79518275edbcf434982885df4dbc012ffb9a161e/benchmark/archive.R) "
+                  "explicitly substituted archived CRAN source for the retired pak 0.8.0 binary. "
+                  "The table keeps the original r-lib pin visible. Do not infer source equivalence.", "",
+                  "A dagger marks likely native code inferred from LinkingTo when NeedsCompilation is absent. "
+                  "All other selected records declare NeedsCompilation yes. Entries without either signal may also "
+                  "contain native code. The CSV deduplicates by origin, package version, source revision, R patch and "
+                  "Bioconductor release on the listed Linux x86_64 images. Standard CRAN aliases share one origin. "
+                  "Git pins use the full commit, including forks. Arbitrary repository URLs remain distinct.", "",
+                  "The [private CytoML 2.18.3 trial](https://github.com/SATVILab/r-binaries/actions/runs/49002419442/job/150722259430) "
+                  "passed cold and warm offline replay of 24 counts. Its candidate remains unapproved. "
+                  "See the separate [scamp and igraph trial](https://github.com/SATVILab/r-binaries/pull/11) "
+                  "for installation tests beyond this read-only inspection. "
+                  "Review licensing, provenance and scientific evidence separately for every target.", "",
+                  "Run `python3 compiled.py` for the frozen lock snapshot. Use `--head` with authenticated gh to enumerate "
+                  "every project renv.lock, or `--probe` to refresh the upstream metadata. "
+                  "To re-extract the observations, place plain job logs in a private directory as "
+                  "`150651466123.log` and `150651465759.log` and pass `--logs DIRECTORY` with the original locks. "
+                  "The read-only workflow never extracts package trees, runs their code or restores a project."])
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--head", action="store_true", help="Discover all renv.lock paths via gh")
@@ -184,6 +290,8 @@ def main():
     if args.probe:
         from compiled_probe import probe
         probe(rows)
+    data = json.loads(Path("compiled-upstream.json").read_text())
+    Path("COMPILED.md").write_text(report(locks, rows, data))
 
 
 if __name__ == "__main__":

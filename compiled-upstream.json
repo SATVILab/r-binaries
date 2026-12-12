@@ -1,0 +1,1188 @@
+{
+  "checked": "2026-12-12T17:42:27.575108+00:00",
+  "records": [
+    {
+      "package": "MCMCpack",
+      "version": "1.7-1",
+      "source": "CRAN",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "1.7-2"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "gap",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/MCMCpack_1.7-1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/Archive/MCMCpack/MCMCpack_1.7-1.tar.gz",
+          "status": 200,
+          "bytes": 736095,
+          "sha256": "fa8dfd6f5d0a551d84f9f23b24928b790ef8f0d3042d7905d78f98f40845b63f",
+          "metadata": {
+            "Package": "MCMCpack",
+            "Version": "1.7-1",
+            "License": "GPL-3",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "Matrix",
+      "version": "1.6-0",
+      "source": "cran/Matrix@2b05c7bd06c47eeb5939180938513da91d94b01b",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "1.7-7"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "gap"
+    },
+    {
+      "package": "RcppArmadillo",
+      "version": "14.0.2-1",
+      "source": "CRAN",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "15.8.0-1"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/RcppArmadillo_14.0.2-1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/Archive/RcppArmadillo/RcppArmadillo_14.0.2-1.tar.gz",
+          "status": 200,
+          "bytes": 1060980,
+          "sha256": "0563683d03b68ced25bed877223fdbee61c030a0aab026a9c922f80ac27dad25",
+          "metadata": {
+            "Package": "RcppArmadillo",
+            "Version": "14.0.2-1",
+            "Built": "R 4.2.0; x86_64-pc-linux-gnu; 2024-09-13 04:50:07 UTC; unix",
+            "License": "GPL (>= 2)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "cytoUtils",
+      "version": "0.1.1",
+      "source": "RGLab/cytoUtils@5e144bebd82ef73020c5d0a5585d3a9c6cc981e8",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://rglab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": null,
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "unknown"
+    },
+    {
+      "package": "later",
+      "version": "1.3.2",
+      "source": "CRAN",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "1.4.8"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/later_1.3.2.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/Archive/later/later_1.3.2.tar.gz",
+          "status": 200,
+          "bytes": 130069,
+          "sha256": "b01ad0cba8a9d77be03ab0dc55c8d4d0aca4a5023df19d8daa3a448d1c6806eb",
+          "metadata": {
+            "Package": "later",
+            "Version": "1.3.2",
+            "Built": "R 4.2.0; x86_64-pc-linux-gnu; 2023-12-07 11:14:46 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "pak",
+      "version": "0.8.0",
+      "source": "https://r-lib.github.io/p/pak/stable/source/linux-gnu/x86_64",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "outcome": "review",
+      "reason": "Dedicated pak channel. Check platform and bundled dependencies.",
+      "evidence": {
+        "https://r-lib.github.io/p/pak/stable/source/linux-gnu/x86_64/src/contrib": [
+          "0.11.2"
+        ]
+      }
+    },
+    {
+      "package": "promises",
+      "version": "1.3.0",
+      "source": "CRAN",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "1.5.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/promises_1.3.0.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/Archive/promises/promises_1.3.0.tar.gz",
+          "status": 200,
+          "bytes": 1656215,
+          "sha256": "25142965cdc59137eb855dad554cc49ad20f09a91facb6ef3a3910e8a9b5201f",
+          "metadata": {
+            "Package": "promises",
+            "Version": "1.3.0",
+            "Built": "R 4.2.0; x86_64-pc-linux-gnu; 2024-04-06 04:04:58 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "quantreg",
+      "version": "5.99",
+      "source": "CRAN",
+      "r_patch": "4.2.3",
+      "bioc": "3.16",
+      "os": "linux",
+      "distro": "jammy",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": [
+          "6.1"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/jammy-x86_64/4.2/src/contrib": []
+      },
+      "outcome": "gap",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/quantreg_5.99.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/jammy/latest/src/contrib/Archive/quantreg/quantreg_5.99.tar.gz",
+          "status": 200,
+          "bytes": 1027363,
+          "sha256": "9da6c61eeab92df77cd43e2d8d905b6ea3fd579e78982d9d7929a5b991fe8fdf",
+          "metadata": {
+            "Package": "quantreg",
+            "Version": "5.99",
+            "License": "GPL (>= 2)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "BiocParallel",
+      "version": "1.40.2",
+      "source": "Bioconductor",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "1.40.0"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.48.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "archive": {
+        "package": "BiocParallel",
+        "version": "1.40.2",
+        "source": "Bioconductor",
+        "r_patch": "4.4.2",
+        "bioc": "3.20",
+        "os": "linux",
+        "distro": "noble",
+        "arch": "x86_64",
+        "r": "4.4.2",
+        "compatible": true,
+        "indexes": {
+          "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+            "1.40.0"
+          ],
+          "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+            "1.48.0"
+          ],
+          "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+        },
+        "binary": {
+          "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/BiocParallel_1.40.2_R_x86_64-pc-linux-gnu.tar.gz",
+          "status": 404,
+          "index_md5": null
+        },
+        "plain_filename": {
+          "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/BiocParallel_1.40.2.tar.gz",
+          "status": 404
+        },
+        "ppm": {
+          "url": "https://packagemanager.posit.co/bioconductor/__linux__/noble/latest/packages/3.20/bioc/src/contrib/BiocParallel_1.40.2.tar.gz",
+          "status": 200,
+          "bytes": 995988,
+          "sha256": "0fcd0e8d36162653db8096a3c09adc0eefd2b2a503270314a0a06da04fa6de0a",
+          "metadata": {
+            "Package": "BiocParallel",
+            "Version": "1.40.2",
+            "License": "GPL-2 | GPL-3",
+            "NeedsCompilation": "yes"
+          },
+          "issue": "unverified Bioconductor release"
+        },
+        "source_archives": [
+          {
+            "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/BiocParallel_1.40.2.tar.gz",
+            "status": 200,
+            "bytes": 999454,
+            "sha256": "c1f51f8af74504197b2cf6509a676bc5e20ac6c999727c3448db3128543f9f0e",
+            "metadata": {
+              "Package": "BiocParallel",
+              "Version": "1.40.2",
+              "License": "GPL-2 | GPL-3",
+              "NeedsCompilation": "yes"
+            },
+            "issue": "unverified Bioconductor release"
+          }
+        ],
+        "outcome": "review"
+      }
+    },
+    {
+      "package": "CytoML",
+      "version": "2.18.3",
+      "source": "Bioconductor",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+          "2.18.1"
+        ],
+        "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.26.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "gap",
+      "archive": {
+        "package": "CytoML",
+        "version": "2.18.3",
+        "source": "Bioconductor",
+        "r": "4.4.2",
+        "bioc": "3.20",
+        "locks": [
+          "L7"
+        ],
+        "compatible": true,
+        "revision": "fee1f6f",
+        "os": "linux",
+        "distro": "noble",
+        "arch": "x86_64",
+        "indexes": {
+          "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib": [
+            "2.18.1"
+          ],
+          "https://bioc-release.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+            "2.26.0"
+          ],
+          "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+        },
+        "binary": {
+          "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3_R_x86_64-pc-linux-gnu.tar.gz",
+          "status": 404,
+          "index_md5": null
+        },
+        "plain_filename": {
+          "url": "https://bioconductor.org/packages/3.20/container-binaries/bioconductor_docker/src/contrib/CytoML_2.18.3.tar.gz",
+          "status": 404
+        },
+        "ppm": {
+          "url": "https://packagemanager.posit.co/bioconductor/__linux__/noble/latest/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+          "status": 200,
+          "bytes": 8435565,
+          "sha256": "0a187d2c0c1f461d1ef1aea37dedca0371edfbeac531b98c38659d71f7a3e079",
+          "metadata": {
+            "Package": "CytoML",
+            "Version": "2.18.3",
+            "License": "AGPL-3.0-only",
+            "git_branch": "RELEASE_3_20",
+            "git_last_commit": "fee1f6f",
+            "NeedsCompilation": "yes"
+          }
+        },
+        "source_archives": [
+          {
+            "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/CytoML_2.18.3.tar.gz",
+            "status": 200,
+            "bytes": 8445817,
+            "sha256": "8d9eb04679cded746cb138e548673231f7f801310561a569f227db7f2acbcebe",
+            "metadata": {
+              "Package": "CytoML",
+              "Version": "2.18.3",
+              "License": "AGPL-3.0-only",
+              "git_branch": "RELEASE_3_20",
+              "git_last_commit": "fee1f6f",
+              "NeedsCompilation": "yes"
+            }
+          }
+        ],
+        "outcome": "gap with source"
+      }
+    },
+    {
+      "package": "KernSmooth",
+      "version": "2.23-26",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.23-27"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/KernSmooth_2.23-26.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/KernSmooth/KernSmooth_2.23-26.tar.gz",
+          "status": 200,
+          "bytes": 91936,
+          "sha256": "eca693954100252b7a4d2e740bb6aea5aa56be8db609a1a0d4266482b30117e9",
+          "metadata": {
+            "Package": "KernSmooth",
+            "Version": "2.23-26",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:29 UTC; unix",
+            "License": "Unlimited",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "MASS",
+      "version": "7.3-65",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "7.3-66"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/MASS_7.3-65.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/MASS/MASS_7.3-65.tar.gz",
+          "status": 200,
+          "bytes": 1135954,
+          "sha256": "ad4a7bc85c4b2c4fabb622749a1b7c34df50fb78ebbb36b5d0fe5ea5eaf49220",
+          "metadata": {
+            "Package": "MASS",
+            "Version": "7.3-65",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-03-01 04:30:33 UTC; unix",
+            "License": "GPL-2 | GPL-3",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "MIMOSA",
+      "version": "1.29.1",
+      "source": "RGLab/MIMOSA@45b5147478b1ccc9e750483a526e53d6328b20a9",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://rglab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": null,
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.38.0"
+        ]
+      },
+      "outcome": "unknown"
+    },
+    {
+      "package": "RSQLite",
+      "version": "2.4.1",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "3.54.1"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/RSQLite_2.4.1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/RSQLite/RSQLite_2.4.1.tar.gz",
+          "status": 200,
+          "bytes": 1348177,
+          "sha256": "56bd37335676ef6eaecdceebbe2fbf8f4978acab3891b5f2b8a4811c9403c712",
+          "metadata": {
+            "Package": "RSQLite",
+            "Version": "2.4.1",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-06-09 04:17:54 UTC; unix",
+            "License": "LGPL (>= 2.1)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "V8",
+      "version": "8.0.1",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "8.3.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/V8_8.0.1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/V8/V8_8.0.1.tar.gz",
+          "status": 200,
+          "bytes": 12158415,
+          "sha256": "ab70905669a9369605e7ca38e80db7b88fe3f9c2fc00fd45ba73e8bde8acf2f3",
+          "metadata": {
+            "Package": "V8",
+            "Version": "8.0.1",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-10-11 04:24:37 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "commonmark",
+      "version": "1.9.5",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.0.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/commonmark_1.9.5.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/commonmark/commonmark_1.9.5.tar.gz",
+          "status": 200,
+          "bytes": 147872,
+          "sha256": "869c20f4701d660034b8be714f26f1ab01d65fcfea454b9b7223f9f5193a02db",
+          "metadata": {
+            "Package": "commonmark",
+            "Version": "1.9.5",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-03-18 05:31:18 UTC; unix",
+            "License": "BSD_2_clause + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "cytoUtils",
+      "version": "0.1.1",
+      "source": "RGLab/cytoUtils@5e144bebd82ef73020c5d0a5585d3a9c6cc981e8",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://rglab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": null,
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "unknown"
+    },
+    {
+      "package": "faust",
+      "version": "0.5.5",
+      "source": "RGLab/faust@f900614e98b3fb39c55c9b4f47f632cba4a9bd20",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://rglab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": null,
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "0.6.0"
+        ]
+      },
+      "outcome": "unknown"
+    },
+    {
+      "package": "ggforce",
+      "version": "0.5.0",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "0.6.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/ggforce_0.5.0.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/ggforce/ggforce_0.5.0.tar.gz",
+          "status": 200,
+          "bytes": 1953479,
+          "sha256": "7a5e1c211ddc598a2fe82a3c2bf57ff07868042a7170e7cbaf15663f5452c9c1",
+          "metadata": {
+            "Package": "ggforce",
+            "Version": "0.5.0",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-06-19 04:20:21 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "haven",
+      "version": "2.5.5",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.6.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/haven_2.5.5.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/haven/haven_2.5.5.tar.gz",
+          "status": 200,
+          "bytes": 393780,
+          "sha256": "45d35d1d6769f7421fd0351f0dbdbd16e4c0f9070dcb8afb29372a0fab2615fe",
+          "metadata": {
+            "Package": "haven",
+            "Version": "2.5.5",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-05-31 04:32:19 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "httpuv",
+      "version": "1.6.16",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.6.17"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/httpuv_1.6.16.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/httpuv/httpuv_1.6.16.tar.gz",
+          "status": 200,
+          "bytes": 656249,
+          "sha256": "652b535fadcbfc3fa6b0d31826af6be50ffa6becdb5988ff0c30c67097ce5b94",
+          "metadata": {
+            "Package": "httpuv",
+            "Version": "1.6.16",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-04-17 04:22:44 UTC; unix",
+            "License": "GPL (>= 2) | file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "igraph",
+      "version": "2.2.1",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "2.3.4"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/igraph_2.2.1.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/igraph/igraph_2.2.1.tar.gz",
+          "status": 200,
+          "bytes": 5845419,
+          "sha256": "401cca1eefed9040686b984215067b05426634ad3157235316dd0bdc660488ec",
+          "metadata": {
+            "Package": "igraph",
+            "Version": "2.2.1",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-10-28 18:28:28 UTC; unix",
+            "License": "GPL (>= 2)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "nnet",
+      "version": "7.3-20",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "7.3-21"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/nnet_7.3-20.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/nnet/nnet_7.3-20.tar.gz",
+          "status": 200,
+          "bytes": 111120,
+          "sha256": "767526aacb8c7562886c43b874677f482e129fe79c915ea3ac41b66ad31164a9",
+          "metadata": {
+            "Package": "nnet",
+            "Version": "7.3-20",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-01-02 04:05:13 UTC; unix",
+            "License": "GPL-2 | GPL-3",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "parallelly",
+      "version": "1.45.0",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.50.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/parallelly_1.45.0.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/parallelly/parallelly_1.45.0.tar.gz",
+          "status": 200,
+          "bytes": 570993,
+          "sha256": "31a65a9b41cf328bb2e63a686b0643f6b69e30d7f956842180492dc8aab92b42",
+          "metadata": {
+            "Package": "parallelly",
+            "Version": "1.45.0",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-06-03 04:45:03 UTC; unix",
+            "License": "LGPL (>= 2.1)",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "processx",
+      "version": "3.8.6",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "3.10.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/processx_3.8.6.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/processx/processx_3.8.6.tar.gz",
+          "status": 200,
+          "bytes": 337081,
+          "sha256": "1e342a24b56192770bae632cb83d6ed79383e167566593783b7960d01f465f8e",
+          "metadata": {
+            "Package": "processx",
+            "Version": "3.8.6",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-02-22 04:20:53 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "promises",
+      "version": "1.3.3",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.5.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/promises_1.3.3.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/promises/promises_1.3.3.tar.gz",
+          "status": 200,
+          "bytes": 1676285,
+          "sha256": "e6111929010c7e379d56840f2c7bdd7ffeaec103c12bbe621688da29901804cd",
+          "metadata": {
+            "Package": "promises",
+            "Version": "1.3.3",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-05-30 04:22:34 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "readxl",
+      "version": "1.4.5",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.6.0"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/readxl_1.4.5.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/readxl/readxl_1.4.5.tar.gz",
+          "status": 200,
+          "bytes": 412387,
+          "sha256": "5ae5c9c9176dd984f31e877bfeff1f102223029b222e585ce0664bc32c0f8ac2",
+          "metadata": {
+            "Package": "readxl",
+            "Version": "1.4.5",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-03-08 04:18:39 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "rpart",
+      "version": "4.1.24",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "4.1.27"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/rpart_4.1.24.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/rpart/rpart_4.1.24.tar.gz",
+          "status": 200,
+          "bytes": 697677,
+          "sha256": "acd6799d56c1d78dcf3b12a802418ac837a816c20334a95b52742c758869b893",
+          "metadata": {
+            "Package": "rpart",
+            "Version": "4.1.24",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-01-08 11:56:37 UTC; unix",
+            "License": "GPL-2 | GPL-3",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "scamp",
+      "version": "0.5.0",
+      "source": "RGLab/scamp@ef0a40b911c42b9bb5d98969d7e8da0fd9e79224",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://rglab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": null,
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "0.5.0"
+        ]
+      },
+      "candidates": {
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": {
+          "SHA256": "c6f8d19e5882602d5c6db63b961e8e470dbbede8a47ee0dd600bc5ce3aca98af"
+        }
+      },
+      "outcome": "review",
+      "provider": "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib",
+      "reason": "Check exact patch and archive"
+    },
+    {
+      "package": "spatial",
+      "version": "7.3-18",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "7.3-19"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/spatial_7.3-18.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/spatial/spatial_7.3-18.tar.gz",
+          "status": 200,
+          "bytes": 134916,
+          "sha256": "5fa9da3d4d18acd61fa2f3173f560e91dd489088f0db0ccbc11f49e141d2a6e6",
+          "metadata": {
+            "Package": "spatial",
+            "Version": "7.3-18",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-01-02 04:05:15 UTC; unix",
+            "License": "GPL-2 | GPL-3",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "systemfonts",
+      "version": "1.2.3",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.3.6"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/systemfonts_1.2.3.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/systemfonts/systemfonts_1.2.3.tar.gz",
+          "status": 200,
+          "bytes": 350576,
+          "sha256": "cb56bba92cc4006710cef42924863443f3d20de1f5b144a54b3000c13cd9c324",
+          "metadata": {
+            "Package": "systemfonts",
+            "Version": "1.2.3",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-05-01 04:48:52 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "testthat",
+      "version": "3.2.3",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "3.3.2"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/testthat_3.2.3.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/testthat/testthat_3.2.3.tar.gz",
+          "status": 200,
+          "bytes": 1898547,
+          "sha256": "bc0e99b170530108e5d6d809fa81bcf32d1d5436bd8b09a0f5866d128184e294",
+          "metadata": {
+            "Package": "testthat",
+            "Version": "3.2.3",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-01-14 05:12:32 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "vctrs",
+      "version": "0.6.5",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "0.7.4"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/vctrs_0.6.5.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/vctrs/vctrs_0.6.5.tar.gz",
+          "status": 200,
+          "bytes": 1313013,
+          "sha256": "7ae63342cfbd700ed5d27f6d302564f4748429942c4417120000e60cf9a28e1f",
+          "metadata": {
+            "Package": "vctrs",
+            "Version": "0.6.5",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2024-04-25 19:47:14 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "package": "vroom",
+      "version": "1.6.6",
+      "source": "CRAN",
+      "r_patch": "4.4.2",
+      "bioc": "3.20",
+      "os": "linux",
+      "distro": "noble",
+      "arch": "x86_64",
+      "evidence": {
+        "https://cran.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": [
+          "1.7.1"
+        ],
+        "https://satvilab.r-universe.dev/bin/linux/noble-x86_64/4.4/src/contrib": []
+      },
+      "outcome": "review",
+      "ppm": [
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/vroom_1.6.6.tar.gz",
+          "status": 404
+        },
+        {
+          "url": "https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/Archive/vroom/vroom_1.6.6.tar.gz",
+          "status": 200,
+          "bytes": 960423,
+          "sha256": "05eb5984a0808ecc5d3c7b65e900db6e04bc5fe5deee8286c401e6ea3122a703",
+          "metadata": {
+            "Package": "vroom",
+            "Version": "1.6.6",
+            "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2025-09-20 05:42:41 UTC; unix",
+            "License": "MIT + file LICENSE",
+            "NeedsCompilation": "yes"
+          }
+        }
+      ]
+    }
+  ]
+}
