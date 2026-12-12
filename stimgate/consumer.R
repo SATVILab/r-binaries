@@ -1,5 +1,9 @@
 # Follow the historical native restore path. Reuse only the pinned upstream
 # dependencies from the base. The two containers share only the CytoML cache.
+# Both containers run with --network none. Avoid curl's exponential retry
+# backoff on unavailable repository metadata while retaining locked origins.
+options(renv.config.connect.retry = 0L, renv.config.connect.timeout = 1L)
+Sys.setenv(BIOCONDUCTOR_ONLINE_VERSION_DIAGNOSIS = "FALSE")
 cold <- identical(Sys.getenv("PHASE"), "cold")
 lib <- normalizePath("library")
 lock <- renv::lockfile_read("renv.lock")
@@ -57,6 +61,7 @@ urls <- plan$repositories
 urls["BioCsoft"] <- "https://bioconductor.org/packages/3.20/bioc"
 options(renv.cache.linkable = TRUE, pkgType = "source", renv.config.install.shortcuts = FALSE,
         renv.bioconductor.repos = urls["BioCsoft"], renv.config.pak.enabled = FALSE)
+cat("Starting offline native restore", Sys.getenv("PHASE"), "\n")
 renv::restore(project = getwd(), library = lib, lockfile = target, packages = pkg,
               exclude = deps, repos = urls, strict = TRUE, prompt = FALSE,
               transactional = FALSE, retry = FALSE)
