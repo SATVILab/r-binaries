@@ -59,6 +59,19 @@ class Selection(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unapproved"):
                 stage.review(req, src, private_trial=True)
 
+    def test_git_source_fallback_and_empty_universe(self):
+        pin = dict(self.pin, source="org/pkg@" + "a" * 40)
+        row = {("CytoML", "2.26.0"): {"Version": "2.26.0", "SHA256": "b" * 64}}
+        def idx(url):
+            return None if "org.r-universe" in url else row
+        with patch("lookup.index", side_effect=idx), patch("lookup.get") as get:
+            get.return_value = (b"[]", 503)
+            self.assertEqual(lookup.check(pin)["outcome"], "unknown")
+            get.return_value = (b"[]", 200)
+            self.assertEqual(lookup.check(pin)["outcome"], "gap")
+            get.return_value = (b'["pkg"]', 200)
+            self.assertEqual(lookup.check(pin)["outcome"], "unknown")
+
     def test_git(self):
         sha = "a" * 40
         pin = dict(self.pin, source="org/pkg@" + sha)

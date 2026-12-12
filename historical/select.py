@@ -40,9 +40,6 @@ def select(label, image):
         fetch(request["source_url"], request["source_sha256"], root / "source.tar.gz")
         (root / "request.json").write_text(json.dumps(request))
     else:
-        for endpoint in ("https://rglab.r-universe.dev/api/ls", "https://rglab.r-universe.dev/api/packages/scamp"):
-            raw, status = get(endpoint)
-            print(endpoint, status, raw[:180], flush=True)
         print("No build permitted for scamp:", report["scamp"]["outcome"])
     if label == "L7":
         if records["igraph"]["Version"] != "2.2.1" or records["igraph"]["Repository"] != "RSPM":

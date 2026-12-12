@@ -12,7 +12,7 @@ sha256sum -c lock.sha256
 curl -qfsSL --retry 3 https://raw.githubusercontent.com/SATVILab/devcontainers/680e0500055577e223fd6c29328701837a0b26b0/cytometry/restore.R -o restore.R
 echo '1fb80e68a0ece1a419625d881ce1032c22d78171ef9a0b4f1f32ed49118c9cb1  restore.R' | sha256sum -c -
 sed -i '
-  s/^pkgs <- "CytoML"$/pkgs <- c("BiocVersion", if (file.exists("request.json")) "scamp", if (file.exists("igraph_2.2.1.tar.gz")) "igraph")/
+  s/^pkgs <- "CytoML"$/pkgs <- c("BiocVersion", "BiocManager", if (file.exists("request.json")) "scamp", if (file.exists("igraph_2.2.1.tar.gz")) "igraph")/
   /^stopifnot(all(c("flowCore"/c\pkgs <- setdiff(pkgs, c("scamp", "igraph"))
 ' restore.R
 grep -Fq 'pkgs <- setdiff(pkgs, c("scamp", "igraph"))' restore.R

@@ -1,11 +1,12 @@
 """Check one exact Linux request. A missing index never authorises a build."""
 import argparse
+import subprocess
 import json
 import re
 from pathlib import Path
 
 from catalogue import DISTRO, assess, index, providers
-from pins import audit, inspect
+from pins import audit, inspect, get
 
 TARGET = ("package", "version", "source", "r_patch", "bioc", "os", "distro", "arch")
 GIT = re.compile(r"([a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+)@([0-9a-f]{40})")
@@ -73,6 +74,32 @@ def ppm(req):
     return "gap", observations
 
 
+def git_indexes(req, indexes, evidence):
+    """Some Linux R-universe indexes serve the source blob as a fallback."""
+    key = req["package"], req["version"]
+    for url, records in list(indexes.items()):
+        base = url.split("/bin/")[0]
+        if records is None:
+            # A missing index alone proves nothing. Only an explicit empty
+            # package list can establish that this universe publishes nothing.
+            try:
+                data, status = get(base + "/api/ls")
+                if status == 200 and json.loads(data) == []:
+                    evidence[url] = {"empty_universe": True}
+                    indexes[url] = {}
+            except (OSError, ValueError, subprocess.CalledProcessError):
+                pass
+            continue
+        row = records.get(key, {})
+        digest = row.get("SHA256", "")
+        if row.get("Built") or not re.fullmatch("[a-f0-9]{64}", digest):
+            continue
+        source = (index(base + "/src/contrib") or {}).get(key, {})
+        if source.get("SHA256") == digest and not source.get("Built"):
+            evidence[url] = {"source_only_sha256": digest}
+            indexes[url] = {k: v for k, v in records.items() if k != key}
+
+
 def check(req):
     validate(req)
     result = {k: req[k] for k in TARGET}
@@ -84,6 +111,8 @@ def check(req):
     indexes = {url: index(url) for url in urls}
     result["evidence"] = {url: None if db is None else
                           sorted(v for p, v in db if p == req["package"]) for url, db in indexes.items()}
+    if GIT.fullmatch(req["source"]):
+        git_indexes(req, indexes, result["evidence"])
     survey = assess(dict(req, r=r), "linux-x86_64", indexes)
     for url, db in indexes.items():
         if not db:
