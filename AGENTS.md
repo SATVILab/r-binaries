@@ -5,3 +5,7 @@
 - Preserve the distinction between demand, verified availability and release approval. Regenerate derived reports with their scripts. Preserve existing release receipts and checksums. A successful stage or a test fixture does not authorize publication.
 - Verify the source, licence, notices, authors and local changes. Record the reviewer, builder digest and toolchain. Keep a scientific validation record for analysis-sensitive changes. Run installation code without publishing credentials in an isolated builder.
 - For selection changes use `python3 -m unittest test_catalogue test_pins test_selection test_compiled test_prepare test_request`. For staging or promotion exercise the offline rehearsal in `RELEASES.md`, including clean reinstallation and namespace loading. State which platforms and exact package versions were exercised.
+
+## Coding and review
+
+For coding and code review, read `.agents/skills/ponytail/SKILL.md` and use full mode by default. Use ultra only when explicitly requested. Repository-specific requirements for correctness, reproducibility, security and validation take precedence.
